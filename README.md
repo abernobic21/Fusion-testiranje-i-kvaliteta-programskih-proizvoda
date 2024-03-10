@@ -27,8 +27,10 @@ Povratnu informaciju na samu prijavu tima i projekta, kao i na završnu predaju 
 
 Ime i prezime | E-mail adresa (FOI) | JMBAG | Github korisničko ime
 ------------  | ------------------- | ----- | ---------------------
-Ime i prezime | mojaadresa@foi.hr | 000000000 | githubuser
-Ime i prezime | ... | ... | ...
+Petra Hajdarović | phajdarov21@foi.hr | 0016153197 | phajdarov21
+Antonio Bernobić | abernobic21@foi.hr | 0016155214 | abernobic21
+Karlo Miloš | kmilos21@foi.hr | 0016152280 | kmilos-foi
+Nino Lončar | nloncar21@foi.hr | 0016153176 | nloncar-foi
 
 ## Specifikacija projekta
 Ovdje navedite funkcionalne i nefunkcionalne zahtjeve koje je vaš projekt do sada obuhvaćao:
