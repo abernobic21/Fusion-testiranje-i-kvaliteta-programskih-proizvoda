@@ -15,13 +15,13 @@ Sav programski kod i testove je potrebno verzionirati u glavnoj **master** grani
 Povratnu informaciju na samu prijavu tima i projekta, kao i na završnu predaju ćete od nastavnika dobiti kroz sekciju Discussions (također dostupnu na GitHubu vašeg projekta). A sada, vrijeme je da prijavite vaš projekt. Za prijavu vašeg projektnog prijedloga molimo vas koristite **predložak** koji je naveden u nastavku, a započnite tako da kliknete na *olovku* u desnom gornjem kutu ovoga dokumenta :) 
 
 # Naziv projekta
-(u redak iznad navedite kratki proizvoljni naziv projekta prikladan akademskoj zajednici, a ovaj tekst obrišite)
+Fusion
 
 ## Model rada na projektu
-(Ovdje navedite model rada na projektu, pri čemu su dostupne opcije: (1) Nastavak rada na projektu iz kolegija "Naziv kolegija", (2) Rad na projektu u suradnji s nastavnicima, (3) Rad na projektu u suradnji s industrijom.
+Nastavak rada na projektu iz kolegija Razvoj programskih proizvoda.
 
 ## Opis projekta
-(Ovdje ukratko opišite projekt na kojem radite, uključujući temu i domenu projekta, kolegij na kojem ste inicijalno započeli projekt, te inicijalne tehnologije koje ste koristili za prethodnu izradu projekta.)
+Fusion je softver koji korisnicima omogućuje upravljanje projektima što uključuje: kreiranje projektnog tima, dodjelu zadataka članovima projektnog tima, praćenje projektne statistike, generiranje izvještaja, organiziranje sastanaka... Softver je izrađen u sklopu kolegija Razvoj programskih proizvoda. Softver je izrađen u C# i .Netu.
 
 ## Projektni tim
 
@@ -33,13 +33,20 @@ Karlo Miloš | kmilos21@foi.hr | 0016152280 | kmilos-foi
 Nino Lončar | nloncar21@foi.hr | 0016153176 | nloncar-foi
 
 ## Specifikacija projekta
-Ovdje navedite funkcionalne i nefunkcionalne zahtjeve koje je vaš projekt do sada obuhvaćao:
 
-Oznaka | Naziv | Kratki opis | Odgovorni član tima
------- | ----- | ----------- | -------------------
-F01 | Login | Sustav omogućava prijavu korisnika ... | Ivan Horvat
-F02 | Registracija | Sustav omogućava registraciju novog korisnika... | Pero Perić
-...
+Oznaka | Naziv | Kratki opis | 
+------ | ----- | ----------- |
+F01 | Registracija | Za prvi pristup aplikaciji potrebna je registracija korisnika pomoću e-maila, korisničkog imena i lozinke. Potrebno je potvrditi registraciju sa kodom koji će biti poslan korisniku na mail. |
+F02 | Prijava | Nakon što se korisnik registrirao, može se prijaviti u aplikaciju i koristiti sve njezine funkcionalnosti. Da bi se uspješno prijavio, korisnik mora upisati svoju lozinku i svoj e-mail ili korisničko ime. | 
+F03 | Upravljanje projektima | Korisnik će moći kreirati novi projekt prilikom čega mora navesti osnovne informacije o istom: naziv, opis, rok. Kreator projekta će isti moći obrisati ili mijenjati podatke o njemu. | 
+F04 | Upravljanje projektnim timom | Kreator će projekta u projektni tim moći dodavati druge korisnike na način da ih pronađe po njihovom korisničkom imenu nakon čega oni moraju potvrditi dodavanje u projektni tim. Kreator projekta može i izbacivati članove iz tima. | 
+F05 | Upravljanje zadacima vođe projekta |Kreator će projekta moći kreirati nove zadatke unutar projekta te ih dodjeljivati članovima tima.Prilikom kreiranja mora se odrediti naziv, opis, rok završetka te prioritet. Vođa projekta može brisati zadatke. Kreator projekta će moći filtrirati zadatke po završenosti i po vlasništvu zadataka. | 
+F06 | Upravljanje zadacima članova tima | Članovi će tima moći vidjeti zadatke koji su im dodijeljeni, pisati komentare vezane uz zadatak te označiti zadatak kao završen. Svaki član tima će moći filtrirati zadatke prema njihovoj završenosti i tome jesu li ti zadaci dodijeljeni njemu. |
+F07 |Grafički prikaz podataka o projektu |Korisnik će moći pregledavati generirane grafičke prikaze podataka, npr. stupčasti dijagram prikaz o izvršenosti zadataka. Zadatak može biti u fazi izrade, uspješno završen ili zakašnjeli.| 
+F08 | Generiranje pdf dokumenta | Korisnik će moći generirati PDF izvještaj o projektu. Izvještaj će sadržavati naziv projekta, članove tima, datum početka i datum završetka te zadatke iz projekta. | 
+F09 | Upravljanje korisničkim profilom | Korisnik će na svome profilu moći mijenjati lozinku te status o tome želi li da ga drugi korisnici mogu dodavati u projektne timove. Na profilu će biti prikazani projekti na kojima je korisnik sudjelovao. | 
+F10 | Upravljanje sastancima | Kreator projekta će moći stvoriti sastanak tako što odabere članove tima na projektu.Svaki će korisnik moći vidjeti predstojeće kojih je dio. | 
+
 
 ## Tehnologije i oprema
-Ovdje opišite tehnologije i alate koje koje ćete koristit u realizaciji projekta na kolegiju Testiranje i kvaliteta programskih proizvoda. Naravno, ovu sekciju možete naknadno i ažurirati. 
+Github, C#, .Net
