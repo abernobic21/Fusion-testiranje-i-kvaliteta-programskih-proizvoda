@@ -1,0 +1,7 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/Projekt/v17
+/AcceptanceTests/.vs/AcceptanceTests
+/AcceptanceTests/AcceptanceTests/obj
