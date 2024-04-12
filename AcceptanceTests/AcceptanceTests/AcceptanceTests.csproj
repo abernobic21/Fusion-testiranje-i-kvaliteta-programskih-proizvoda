@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <Folder Include="Drivers\" />
+    <Folder Include="Features\" />
   </ItemGroup>
 
 </Project>
