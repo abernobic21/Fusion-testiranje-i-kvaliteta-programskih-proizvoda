@@ -6,16 +6,8 @@ using TechTalk.SpecFlow;
 namespace AcceptanceTests.StepDefinitions
 {
     [Binding]
-    public class UpdatingUsername
+    public class ChangingUsername
     {
-        [When(@"I click the My profile option in the main menu")]
-        [Given(@"I am on the My profile window")]
-        public void WhenIClickTheMyProfileOptionInTheMainMenu()
-        {
-            var driver = GuiDriver.GetDriver();
-            var btnProfile = driver.FindElementByAccessibilityId("btnProfile");
-            btnProfile.Click();
-        }
 
         [Then(@"I should see my profile")]
         public void ThenIShouldSeeMyProfile()
@@ -57,8 +49,8 @@ namespace AcceptanceTests.StepDefinitions
             btnSaveUsername.Click();
         }
 
-        [Then(@"I should see (.*) error message")]
-        public void ThenIShouldSeePopunitePoljaErrorMessage(string message)
+        [Then(@"I should see (.*) error message for username changing")]
+        public void ThenIShouldSeeErrorMessageForUsernameChanging(string message)
         {
             var driver = GuiDriver.GetDriver();
             var lblError = driver.FindElementByAccessibilityId("lblSaveUsername");
@@ -121,7 +113,7 @@ namespace AcceptanceTests.StepDefinitions
             Assert.IsTrue(notOverMax);
         }
 
-        [AfterScenario("failedUsernameUpdating", "successfulUsernameUpdating", "longUsername", Order =0)]
+        [AfterScenario("failedUsernameChanging", "successfulUsernameChanging", "longUsername", Order =0)]
         public void ResetUsername()
         {
             var driver = GuiDriver.GetDriver();

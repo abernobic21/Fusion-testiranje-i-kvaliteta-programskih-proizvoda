@@ -25,10 +25,22 @@ namespace AcceptanceTests.StepDefinitions
             loginButton.Click();
     
         }
+
+
         [AfterScenario(Order = 1000)]
         public void CloseApplication()
         {
             GuiDriver.Dispose();
+        }
+
+
+        [When(@"I click the My profile option in the main menu")]
+        [Given(@"I am on the My profile window")]
+        public void WhenIClickTheMyProfileOptionInTheMainMenu()
+        {
+            var driver = GuiDriver.GetDriver();
+            var btnProfile = driver.FindElementByAccessibilityId("btnProfile");
+            btnProfile.Click();
         }
 
     }

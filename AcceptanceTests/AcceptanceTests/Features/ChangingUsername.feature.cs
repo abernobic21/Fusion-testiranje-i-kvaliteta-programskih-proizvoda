@@ -20,7 +20,7 @@ namespace AcceptanceTests.Features
     [System.CodeDom.Compiler.GeneratedCodeAttribute("TechTalk.SpecFlow", "3.9.0.0")]
     [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute()]
-    public partial class UpdatingUsernameFeature
+    public partial class ChangingUsernameFeature
     {
         
         private static TechTalk.SpecFlow.ITestRunner testRunner;
@@ -29,7 +29,7 @@ namespace AcceptanceTests.Features
         
         private string[] _featureTags = ((string[])(null));
         
-#line 1 "UpdatingUsername.feature"
+#line 1 "ChangingUsername.feature"
 #line hidden
         
         public virtual Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext
@@ -48,7 +48,7 @@ namespace AcceptanceTests.Features
         public static void FeatureSetup(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext testContext)
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
-            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "UpdatingUsername", "As a user\r\nI want to be able to change my username ", ProgrammingLanguage.CSharp, ((string[])(null)));
+            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "ChangingUsername", "As a user\r\nI want to be able to change my username ", ProgrammingLanguage.CSharp, ((string[])(null)));
             testRunner.OnFeatureStart(featureInfo);
         }
         
@@ -63,9 +63,9 @@ namespace AcceptanceTests.Features
         public virtual void TestInitialize()
         {
             if (((testRunner.FeatureContext != null) 
-                        && (testRunner.FeatureContext.FeatureInfo.Title != "UpdatingUsername")))
+                        && (testRunner.FeatureContext.FeatureInfo.Title != "ChangingUsername")))
             {
-                global::AcceptanceTests.Features.UpdatingUsernameFeature.FeatureSetup(null);
+                global::AcceptanceTests.Features.ChangingUsernameFeature.FeatureSetup(null);
             }
         }
         
@@ -102,7 +102,7 @@ namespace AcceptanceTests.Features
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("User profile display")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "UpdatingUsername")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ChangingUsername")]
         public virtual void UserProfileDisplay()
         {
             string[] tagsOfScenario = ((string[])(null));
@@ -144,7 +144,7 @@ this.FeatureBackground();
         public virtual void FailedUsernameUpdating(string username, string message, string[] exampleTags)
         {
             string[] @__tags = new string[] {
-                    "failedUsernameUpdating"};
+                    "failedUsernameChanging"};
             if ((exampleTags != null))
             {
                 @__tags = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(@__tags, exampleTags));
@@ -190,7 +190,7 @@ this.FeatureBackground();
  testRunner.And("I click the button for saving username", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 19
- testRunner.Then(string.Format("I should see {0} error message", message), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.Then(string.Format("I should see {0} error message for username changing", message), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -198,8 +198,8 @@ this.FeatureBackground();
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Failed username updating: ")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "UpdatingUsername")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("failedUsernameUpdating")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ChangingUsername")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("failedUsernameChanging")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:username", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:message", "Popunite polje")]
         public virtual void FailedUsernameUpdating_()
@@ -211,8 +211,8 @@ this.FailedUsernameUpdating("", "Popunite polje", ((string[])(null)));
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Failed username updating: ZauzetoIme")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "UpdatingUsername")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("failedUsernameUpdating")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ChangingUsername")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("failedUsernameChanging")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "ZauzetoIme")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:username", "ZauzetoIme")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:message", "Korisničko ime je zauzeto")]
@@ -225,8 +225,8 @@ this.FailedUsernameUpdating("ZauzetoIme", "Korisničko ime je zauzeto", ((string
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Failed username updating: *\\-Ime-/*")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "UpdatingUsername")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("failedUsernameUpdating")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ChangingUsername")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("failedUsernameChanging")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "*\\-Ime-/*")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:username", "*\\-Ime-/*")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:message", "Korisničko ime ne smije sadržavati posebne znakove")]
@@ -239,12 +239,12 @@ this.FailedUsernameUpdating("*\\-Ime-/*", "Korisničko ime ne smije sadržavati 
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Successful username updating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "UpdatingUsername")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("successfulUsernameUpdating")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ChangingUsername")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("successfulUsernameChanging")]
         public virtual void SuccessfulUsernameUpdating()
         {
             string[] tagsOfScenario = new string[] {
-                    "successfulUsernameUpdating"};
+                    "successfulUsernameChanging"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Successful username updating", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 28
@@ -294,7 +294,7 @@ this.FeatureBackground();
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Long new username")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "UpdatingUsername")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ChangingUsername")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("longUsername")]
         public virtual void LongNewUsername()
         {

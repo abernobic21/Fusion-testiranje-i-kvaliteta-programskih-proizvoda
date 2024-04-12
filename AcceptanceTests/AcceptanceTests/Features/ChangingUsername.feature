@@ -1,4 +1,4 @@
-﻿Feature: UpdatingUsername
+﻿Feature: ChangingUsername
 
 As a user
 I want to be able to change my username 
@@ -10,13 +10,13 @@ Scenario: User profile display
 	When I click the My profile option in the main menu
 	Then I should see my profile
 
-@failedUsernameUpdating
+@failedUsernameChanging
 Scenario: Failed username updating
 	Given I am on the My profile window
 	When I click the button for changing username
 	And I input <username> into the text box for changing username
 	And I click the button for saving username
-	Then I should see <message> error message
+	Then I should see <message> error message for username changing
 
 	Examples: 
 	| username   | message                   |
@@ -24,7 +24,7 @@ Scenario: Failed username updating
 	| ZauzetoIme | Korisničko ime je zauzeto |
 	|*\-Ime-/*   |Korisničko ime ne smije sadržavati posebne znakove|
 
-@successfulUsernameUpdating
+@successfulUsernameChanging
 Scenario: Successful username updating
 	Given I am on the My profile window
 	When I click the button for changing username
