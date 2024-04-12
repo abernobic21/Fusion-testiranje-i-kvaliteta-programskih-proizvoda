@@ -1,4 +1,5 @@
 ﻿using AcceptanceTests.Support;
+using FluentAssertions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,7 +14,7 @@ namespace AcceptanceTests.StepDefinitions
     public class SharedStepDefinitions
     {
         [Given(@"I have logged in using my (.*) username and (.*) password")]
-        public void GivenIHaveLoggedInUsingMyUsernameAndPassword(string username, string password)
+        public static void Login(string username, string password)
         {
             var driver = GuiDriver.GetOrCreateDriver();
             var txtUsername = driver.FindElementByAccessibilityId("txtUsername");
@@ -28,7 +29,7 @@ namespace AcceptanceTests.StepDefinitions
 
 
         [AfterScenario(Order = 1000)]
-        public void CloseApplication()
+        public static void CloseApplication()
         {
             GuiDriver.Dispose();
         }
@@ -41,6 +42,26 @@ namespace AcceptanceTests.StepDefinitions
             var driver = GuiDriver.GetDriver();
             var btnProfile = driver.FindElementByAccessibilityId("btnProfile");
             btnProfile.Click();
+        }
+
+        [AfterScenario("publicVisibility", Order = 0)]
+        public void DeleteAllUsersInvites()
+        {
+            var driver = GuiDriver.GetDriver();
+            var btnPendingInvites = driver.FindElementByAccessibilityId("btnCalls");
+            btnPendingInvites.Click();
+
+            var dgInvitations = driver.FindElementByAccessibilityId("dgInvitations");
+            var rows = dgInvitations.FindElementsByClassName("DataGridRow");
+
+            var btnDenyInvite = driver.FindElementByAccessibilityId("btnRejectInvitation");
+
+            foreach ( var row in rows )
+            {
+                row.Click();
+                btnDenyInvite.Click();
+            }
+
         }
 
     }
