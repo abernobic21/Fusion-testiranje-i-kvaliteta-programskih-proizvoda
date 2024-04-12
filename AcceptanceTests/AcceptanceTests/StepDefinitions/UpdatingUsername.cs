@@ -113,9 +113,15 @@ namespace AcceptanceTests.StepDefinitions
         }
 
 
+        [Then(@"I shouldn't be able to input more than (.*) characters")]
+        public void ThenIShouldntBeAbleToInputMoreThanCharacter(int max)
+        {
+            var driver = GuiDriver.GetDriver();
+            bool notOverMax = driver.FindElementByAccessibilityId("lblUsername").Text.Length <= max;
+            Assert.IsTrue(notOverMax);
+        }
 
-
-        [AfterScenario("failedUsernameUpdating", "successfulUsernameUpdating", Order =0)]
+        [AfterScenario("failedUsernameUpdating", "successfulUsernameUpdating", "longUsername", Order =0)]
         public void ResetUsername()
         {
             var driver = GuiDriver.GetDriver();
@@ -133,6 +139,7 @@ namespace AcceptanceTests.StepDefinitions
             var btnSaveUsername = driver.FindElementByAccessibilityId("btnSaveUsername");
             btnSaveUsername.Click();
         }
+
 
 
     }

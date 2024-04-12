@@ -28,11 +28,19 @@ Scenario: Failed username updating
 Scenario: Successful username updating
 	Given I am on the My profile window
 	When I click the button for changing username
-	And I input <username> into the text box for changing username
+	And I input NovoIme into the text box for changing username
 	And I click the button for saving username
 	Then the controls for updating username should dissapear
-	And the new username <username> should be displayed
+	And the new username NovoIme should be displayed
 
-		Examples: 
-	| username | 
-	| NovoIme | 
+ 
+ 
+@longUsername
+Scenario: Long new username
+Given I am on the My profile window
+	When I click the button for changing username
+	And I input NovoKorisnickoImeSJakoPunoZnakova into the text box for changing username
+	And I click the button for saving username
+	Then I shouldn't be able to input more than 30 characters
+	Then the controls for updating username should dissapear
+	And the new username NovoKorisnickoImeSJakoPunoZnak should be displayed
