@@ -33,16 +33,16 @@ namespace AcceptanceTests.Support
             return wd;
         }
 
-        public static void Dispose()
-        {
-            foreach (var wh in driver.WindowHandles)
-            {
-                driver.SwitchTo().Window(wh);
-                driver.CloseApp();
+        public static void Dispose() {
+            if (driver != null) {
+                foreach (var wh in driver.WindowHandles) {
+                    driver.SwitchTo().Window(wh);
+                    driver.CloseApp();
+                }
+                driver.Quit();
+                driver.Dispose();
+                driver = null;
             }
-            driver.Quit();
-            driver.Dispose();
-            driver = null;
         }
     }
 }
