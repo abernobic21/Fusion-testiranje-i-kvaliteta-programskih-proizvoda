@@ -11,5 +11,12 @@ Background:
 Scenario: Changing visibility of user profile to public
 	Given I am on the My profile window
 	When I check the checkbox for profile visibility
-	Then other users should be able to invite me to their projects
-	And I should be able to see the invite in my Pending invites window
+	Then other users should see the Zahtjev poslan! message when trying to invite me to their project
+	And I should have 1 new pending invites in my Pending invites window
+
+@privateVisibility
+Scenario: Changing visibility of user profile to private
+	Given I am on the My profile window
+	When I uncheck the checkbox for profile visibility
+	Then other users should see the Korisnik ne postoji! message when trying to invite me to their project
+	And I should have 0 new pending invites in my Pending invites window

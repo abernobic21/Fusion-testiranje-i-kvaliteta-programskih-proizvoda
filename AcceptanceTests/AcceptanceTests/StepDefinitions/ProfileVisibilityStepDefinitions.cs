@@ -8,22 +8,26 @@ namespace AcceptanceTests.StepDefinitions
     [Binding]
     public class ProfileVisibilityStepDefinitions
     {
-        [When(@"I check the checkbox for profile visibility")]
-        public void WhenICheckTheCheckboxForProfileVisibility()
+        [When(@"I (check|uncheck) the checkbox for profile visibility")]
+        public void WhenICheckTheCheckboxForProfileVisibility(string action)
         {
             var driver = GuiDriver.GetDriver();
 
             var checkBox = driver.FindElementByAccessibilityId("cbxOpenProfile");
             bool isChecked = checkBox.Selected;
 
-            if(!isChecked )
+            if(!isChecked && action=="check" )
+            {
+                checkBox.Click();
+            }
+            else if(isChecked && action == "uncheck")
             {
                 checkBox.Click();
             }
         }
 
-        [Then(@"other users should be able to invite me to their projects")]
-        public void ThenOtherUsersShouldBeAbleToInviteMeToTheirProjects()
+        [Then(@"other users should see the (.*) message when trying to invite me to their project")]
+        public void ThenOtherUsersShouldBeAbleToInviteMeToTheirProjects(string message)
         {
             SharedStepDefinitions.CloseApplication();
             SharedStepDefinitions.Login("Korisnik2", "Password123");
@@ -47,12 +51,12 @@ namespace AcceptanceTests.StepDefinitions
             btnAddMember.Click();
 
             var lblMessage = driver.FindElementByAccessibilityId("lblMessage");
-            bool isInvited = lblMessage.Text == "Zahtjev poslan!";
+            bool isInvited = lblMessage.Text == message;
             Assert.IsTrue(isInvited);
         }
 
-        [Then(@"I should be able to see the invite in my Pending invites window")]
-        public void ThenIShouldBeAbleToSeeTheInvitesInMyPendingInvitesWindow()
+        [Then(@"I should have (\d+) new pending invites in my Pending invites window")]
+        public void ThenIShouldBeAbleToSeeTheInvitesInMyPendingInvitesWindow(int numberOfInvites)
         {
             SharedStepDefinitions.CloseApplication();
             SharedStepDefinitions.Login("Korisnik", "Password123");
@@ -64,7 +68,7 @@ namespace AcceptanceTests.StepDefinitions
             var dgInvitations = driver.FindElementByAccessibilityId("dgInvitations");
             var rows = dgInvitations.FindElementsByClassName("DataGridRow");
 
-            bool hasInvite = rows.Count == 1;
+            bool hasInvite = rows.Count == numberOfInvites;
 
             Assert.IsTrue(hasInvite);
         }

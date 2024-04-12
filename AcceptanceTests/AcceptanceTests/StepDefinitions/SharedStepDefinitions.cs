@@ -44,7 +44,7 @@ namespace AcceptanceTests.StepDefinitions
             btnProfile.Click();
         }
 
-        [AfterScenario("publicVisibility", Order = 0)]
+        [AfterScenario("publicVisibility", "privateVisibility", Order = 0)]
         public void DeleteAllUsersInvites()
         {
             var driver = GuiDriver.GetDriver();
