@@ -36,3 +36,9 @@ So that I can manage my projects
 		And I enter one the following: project name TKPPprojekt, budget 300, deadline 1.1.2029. and description FOI
 		And I click Create project button
 		Then I should see the My projects window
+		When I click on the project
+		And I click Open project button
+		Then Project data window opens
+		And I click icon Delete project
+		And I should see an confirmation window for deleting a project
+		And I click option Yes
