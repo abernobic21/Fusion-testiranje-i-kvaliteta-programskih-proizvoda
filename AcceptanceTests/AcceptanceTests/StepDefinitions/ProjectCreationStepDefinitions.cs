@@ -102,10 +102,36 @@ namespace AcceptanceTests.StepDefinitions
             Assert.IsTrue(isMyProjectWindowOpened == true);
         }
 
+        [Then(@"the created project should be visible in the data grid")]
+        public void ThenTheCreatedProjectShouldBeVisibleInTheDataGrid() {
+            var driver = GuiDriver.GetDriver();
+            var projectsDataGrid = driver.FindElementByAccessibilityId("dgProjects");
+            var firstRowExists = projectsDataGrid.FindElementsByClassName("DataGridRow")[0] != null;
+            Assert.IsTrue(firstRowExists == true);
+        }
 
         [AfterScenario]
         public void CloseApplication() {
             GuiDriver.Dispose();
         }
+
+        [AfterScenario("CreateProject1", "CreateProject2", "CreateProject3", "UpdateProject1","UpdateProject2", "UpdateProject3", "DeleteProject1", "DeleteProject2", "DeleteProject3", Order = 0)]
+        public void DeleteAllUserProjects() {
+            var driver = GuiDriver.GetDriver();
+            var myProjectsButton = driver.FindElementByAccessibilityId("btnProjects");
+            myProjectsButton.Click();
+            var dataGrid = driver.FindElementByAccessibilityId("dgProjects");
+            var rows = dataGrid.FindElementsByClassName("DataGridRow");
+            var openProjectButton = driver.FindElementByAccessibilityId("btnOpenProject");
+            foreach (var row in rows) {
+                row.Click();
+                openProjectButton.Click();
+                var icons = driver.FindElementsByClassName("Image");
+                icons.ElementAt(2).Click();
+                var yesButton = driver.FindElementByAccessibilityId("6");
+                yesButton.Click();
+            }
+        }
+
     }
 }

@@ -6,25 +6,29 @@ I want to delete my projects
 
 	Background: 
 		Given I am logged in with username usertest and password 123
+		And I am leading a project
+		And I am on My Projects window
 	
-	Scenario: 3 Project Deletion confiramtion comfirmal
-		When I click on the project
+	@DeleteProject1	
+	Scenario: Project Deletion confiramtion box visibility
+		When I select the project
 		And I click Open project button
-		Then Project data window opens
 		And I click icon Delete project
-		And I should see an confirmation window for deleting a project
+		Then I should see a confirmation window for deleting a project
+	
+	@DeleteProject2
+	Scenario: Confirm project deletion
+		When I select the project
+		And I click Open project button
+		And I click icon Delete project
 		And I click option Yes
-
-	
-	Scenario: 2 Project Deletion confiramtion refusal
-		Given I am on My Projects window
-		When I click Create project button
-		And I enter one the following: project name TKPPprojekt, budget 300, deadline 1.1.2029. and description FOI
-		And I click Create project button
 		Then I should see the My projects window
-		When I click on the project
+		And the project should not exist in the data grid
+
+	@DeleteProject3	
+	Scenario: Cancel project deletion
+		When I select the project
 		And I click Open project button
-		Then Project data window opens
 		And I click icon Delete project
-		And I should see an confirmation window for deleting a project
 		And I click option No
+		Then I should be back on the Project details window

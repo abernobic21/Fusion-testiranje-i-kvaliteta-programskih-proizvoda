@@ -9,7 +9,7 @@ namespace AcceptanceTests.StepDefinitions
     [Binding]
     public class ProjectDeletionStepDefinitions
     {
-        [When(@"I click on the project")]
+        [When(@"I select the project")]
         public void WhenIClickOnTheProject() {
             var driver = GuiDriver.GetDriver();
             var projectsDataGrid = driver.FindElementByAccessibilityId("dgProjects");
@@ -25,7 +25,7 @@ namespace AcceptanceTests.StepDefinitions
             btnOpenProject.Click();
         }
 
-        [Then(@"Project data window opens")]
+        [Then(@"Project data window should open")]
         public void ThenProjectDataWindowOpens()
         {
             var driver = GuiDriver.GetDriver();
@@ -41,12 +41,14 @@ namespace AcceptanceTests.StepDefinitions
             icons.ElementAt(2).Click();
         }
 
-        [Then(@"I should see an confirmation window for deleting a project")]
+        [Then(@"I should see a confirmation window for deleting a project")]
         public void ThenIShouldSeeAnConfirmationWindowForDeletingAProject()
         {
             var driver = GuiDriver.GetDriver();
             var confirmationWindow = driver.FindElementByClassName("#32770") != null;
             Assert.IsTrue(confirmationWindow == true);
+            var yesButton = driver.FindElementByAccessibilityId("6");
+            yesButton.Click();
         }
 
         [When(@"I click icon Delete project")]
@@ -56,18 +58,35 @@ namespace AcceptanceTests.StepDefinitions
             icons.ElementAt(2).Click();
         }
 
-        [Then(@"I click option No")]
+        [When(@"I click option No")]
         public void ThenIClickOptionNo() {
             var driver = GuiDriver.GetDriver();
             var noButton = driver.FindElementByAccessibilityId("7");
             noButton.Click();
        }
 
-        [Then(@"I click option Yes")]
+        [When(@"I click option Yes")]
         public void ThenIClickOptionYes() {
             var driver = GuiDriver.GetDriver();
             var yesButton = driver.FindElementByAccessibilityId("6");
             yesButton.Click();
         }
+
+        [Then(@"the project should not exist in the data grid")]
+        public void ThenTheProjectShouldNotExistInTheDataGrid() {
+            var driver = GuiDriver.GetDriver();
+            var projectsDataGrid = driver.FindElementByAccessibilityId("dgProjects");
+            var rows = projectsDataGrid.FindElementsByClassName("DataGridRow");
+            bool gridIsEmpty = rows.Count == 0;
+            Assert.IsTrue(gridIsEmpty);
+        }
+
+        [Then(@"I should be back on the Project details window")]
+        public void ThenIShouldBeBack() {
+            var driver = GuiDriver.GetDriver();
+            var openedProjectDataWindow = driver.FindElementByClassName("ProjectDetailsUserControl") != null;
+            Assert.IsTrue(openedProjectDataWindow);
+        }
+
     }
 }
