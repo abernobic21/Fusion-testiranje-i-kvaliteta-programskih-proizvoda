@@ -1,7 +1,7 @@
-﻿Feature: UpdatingUserData
+﻿Feature: UpdatingUsername
 
 As a user
-I want to be able to change my username and  password
+I want to be able to change my username 
 
 Background:
 	Given I have logged in using my Korisnik username and Password123 password
@@ -23,3 +23,16 @@ Scenario: Failed username updating
 	|            | Popunite polje            |
 	| ZauzetoIme | Korisničko ime je zauzeto |
 	|*\-Ime-/*   |Korisničko ime ne smije sadržavati posebne znakove|
+
+@successfulUsernameUpdating
+Scenario: Successful username updating
+	Given I am on the My profile window
+	When I click the button for changing username
+	And I input <username> into the text box for changing username
+	And I click the button for saving username
+	Then the controls for updating username should dissapear
+	And the new username <username> should be displayed
+
+		Examples: 
+	| username | 
+	| NovoIme | 

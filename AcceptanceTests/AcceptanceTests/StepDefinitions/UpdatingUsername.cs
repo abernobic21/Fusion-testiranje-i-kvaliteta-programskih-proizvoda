@@ -6,22 +6,8 @@ using TechTalk.SpecFlow;
 namespace AcceptanceTests.StepDefinitions
 {
     [Binding]
-    public class UpdatingUserDataStepDefinitions
+    public class UpdatingUsername
     {
-
-        [Given(@"I have logged in using my (.*) username and (.*) password")]
-        public void GivenIHaveLoggedInUsingMyUsernameAndPassword(string username, string password)
-        {
-            var driver = GuiDriver.GetOrCreateDriver();
-            var txtUsername = driver.FindElementByAccessibilityId("txtUsername");
-            var txtPassword = driver.FindElementByAccessibilityId("txtPassword");
-            var loginButton = driver.FindElementByAccessibilityId("btnLogin");
-            txtUsername.SendKeys(username);
-            txtPassword.SendKeys(password);
-
-            loginButton.Click();
-        }
-
         [When(@"I click the My profile option in the main menu")]
         [Given(@"I am on the My profile window")]
         public void WhenIClickTheMyProfileOptionInTheMainMenu()
@@ -76,13 +62,60 @@ namespace AcceptanceTests.StepDefinitions
         {
             var driver = GuiDriver.GetDriver();
             var lblError = driver.FindElementByAccessibilityId("lblSaveUsername");
-            string givenMessage = lblError.Text;
             bool isCorrectMessage = lblError.Text == message;
             Assert.IsTrue(isCorrectMessage);
         }
 
+        [Then(@"the controls for updating username should dissapear")]
+        public void ThenTheControlsForUpdatingUsernameShouldDissapear()
+        {
+            var driver = GuiDriver.GetDriver();
 
-        [AfterScenario("failedUsernameUpdating")]
+            bool btnChangeUsernameIsInvisible=false;
+            bool btnCancelIsInvisible = false;
+            bool txtUsernameIsInvisible = false;
+            try
+            {
+                 driver.FindElementByAccessibilityId("btnSaveUsername");
+            }
+            catch
+            {
+                btnChangeUsernameIsInvisible = true;
+            }
+            try
+            {
+                driver.FindElementByAccessibilityId("btnCancel");
+
+            }
+            catch
+            {
+                btnCancelIsInvisible = true;
+            }
+            try
+            {
+                driver.FindElementByAccessibilityId("txtUsername");
+            }
+            catch
+            {
+                txtUsernameIsInvisible = true;
+            }
+
+
+            Assert.IsTrue(btnChangeUsernameIsInvisible && btnCancelIsInvisible && txtUsernameIsInvisible);
+        }
+
+        [Then(@"the new username (.*) should be displayed")]
+        public void ThenTheNewUsernameNovoImeShouldBeDisplayed(string newUsername)
+        {
+            var driver = GuiDriver.GetDriver();
+            bool isDisplayed = driver.FindElementByAccessibilityId("lblUsername").Text == newUsername;
+            Assert.IsTrue(isDisplayed);
+        }
+
+
+
+
+        [AfterScenario("failedUsernameUpdating", "successfulUsernameUpdating", Order =0)]
         public void ResetUsername()
         {
             var driver = GuiDriver.GetDriver();
@@ -100,10 +133,7 @@ namespace AcceptanceTests.StepDefinitions
             var btnSaveUsername = driver.FindElementByAccessibilityId("btnSaveUsername");
             btnSaveUsername.Click();
         }
-        [AfterScenario]
-        public void CloseApplication()
-        {
-            GuiDriver.Dispose();
-        }
+
+
     }
 }
