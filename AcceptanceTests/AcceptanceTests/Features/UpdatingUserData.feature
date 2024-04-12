@@ -10,5 +10,16 @@ Scenario: User profile display
 	When I click the My profile option in the main menu
 	Then I should see my profile
 
+@failedUsernameUpdating
+Scenario: Failed username updating
+	Given I am on the My profile window
+	When I click the button for changing username
+	And I input <username> into the text box for changing username
+	And I click the button for saving username
+	Then I should see <message> error message
 
-	
+	Examples: 
+	| username   | message                   |
+	|            | Popunite polje            |
+	| ZauzetoIme | Korisničko ime je zauzeto |
+	|*\-Ime-/*   |Korisničko ime ne smije sadržavati posebne znakove|
