@@ -165,17 +165,8 @@ namespace AcceptanceTests.StepDefinitions
             var lblWarning = driver.FindElementByAccessibilityId("lblWarning");
 
             string errorMassage = lblWarning.Text;
+
             Assert.AreEqual("Kod nije ispravan", errorMassage);
-        }
-
-
-
-
-
-
-        [AfterScenario(Order = 1)]
-        public void CloseApplication() {
-            GuiDriver.Dispose();
         }
     }
 }
