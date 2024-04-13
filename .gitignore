@@ -5,3 +5,6 @@
 /.vs/Projekt/v17
 /AcceptanceTests/.vs/AcceptanceTests
 /AcceptanceTests/AcceptanceTests/obj
+/.vs
+/AcceptanceTests/.vs/ProjectEvaluation
+/AcceptanceTests/AcceptanceTests/bin/Debug/net48
