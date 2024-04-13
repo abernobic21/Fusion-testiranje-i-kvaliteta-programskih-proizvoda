@@ -1,0 +1,44 @@
+using AcceptanceTests.Support;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium.Support.UI;
+using System;
+using TechTalk.SpecFlow;
+
+namespace AcceptanceTests.StepDefinitions
+{
+    [Binding]
+    public class TaskFilteringStepDefinitions
+    {
+        [When(@"I choose (.*) status")]
+        public void WhenIChooseStatusStatus(string status)
+        {
+            var driver = GuiDriver.GetDriver();
+            var comboBox = driver.FindElementByAccessibilityId("cboTaskStatus");
+            comboBox.Click();
+            var statusOption = driver.FindElementByName(status);
+            statusOption.Click();
+        }
+
+        [When(@"I click Filter button")]
+        public void WhenIClickFilterButton()
+        {
+            var driver = GuiDriver.GetDriver();
+            var btnFilter = driver.FindElementByName("Filtriraj");
+            btnFilter.Click();
+        }
+
+        [Then(@"I should see (\d+) tasks")]
+        public void ThenIShouldSeeNumberTasks(int nubmerOfTasks)
+        {
+            var driver = GuiDriver.GetDriver();
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+
+            bool correctAmount = rows.Count == nubmerOfTasks;
+
+            Assert.IsTrue(correctAmount);
+
+
+        }
+    }
+}

@@ -1,0 +1,19 @@
+﻿Feature: TaskFiltering
+
+As a user
+I want to be able to filter tasks by status 
+And if they are assigned to me
+
+Background: 		
+		Given I have logged in using my KorisnikSaZadacima username and Password123 password 
+		And I am on a Project details screen
+
+Scenario: Filtering tasks by status
+	When I choose <status> status
+	And I click Filter button
+	Then I should see <number> tasks
+	Examples: 
+	| status       | number |
+	| Nije započet | 1      |
+	| U tijeku     | 2      |
+	| Završen      | 1      |
