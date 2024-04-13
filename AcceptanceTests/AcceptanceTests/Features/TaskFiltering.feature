@@ -27,3 +27,15 @@ Scenario: Removing status filter
 	Given the tasks are filtered by U tijeku status
 	When I click the icon for removing filter
 	Then I should see 5 tasks
+
+Scenario: Filtering by status and filtering tasks that are assigned to me
+	When I choose Nije započet status
+	And I click Filter button
+	And I check the checkbox for filtering tasks by assignment
+	Then I should see 1 tasks
+
+	Scenario: Filtering tasks that are assigned to me and filtering by status
+	When I check the checkbox for filtering tasks by assignment
+	And I choose U tijeku status
+	And I click Filter button
+	Then I should see 1 tasks
