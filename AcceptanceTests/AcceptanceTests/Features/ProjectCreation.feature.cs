@@ -97,7 +97,7 @@ namespace AcceptanceTests.Features
 #line 8
  #line hidden
 #line 9
-  testRunner.Given("I am logged in with username usertest and password 123", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+  testRunner.Given("I have logged in using my usertest username and 123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 10
   testRunner.And("I am on My Projects window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");

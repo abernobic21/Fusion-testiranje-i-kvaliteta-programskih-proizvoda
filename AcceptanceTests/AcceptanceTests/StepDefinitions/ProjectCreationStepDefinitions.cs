@@ -9,17 +9,6 @@ namespace AcceptanceTests.StepDefinitions
     [Binding]
     public class ProjectCreationStepDefinitions
     {
-        [Given(@"I am logged in with username (.*) and password (.*)")]
-        public void GivenIAmLoggedInWithUsernameAndPassword(string username, string password)
-        {
-            var driver = GuiDriver.GetOrCreateDriver();
-            var txtUsername = driver.FindElementByAccessibilityId("txtUsername");
-            var txtPassword = driver.FindElementByAccessibilityId("txtPassword");
-            txtUsername.SendKeys(username);
-            txtPassword.SendKeys(password);
-            var btnLogin = driver.FindElementByAccessibilityId("btnLogin");
-            btnLogin.Click();
-        }
 
         [Given(@"I am on My Projects window")]
         public void GivenIAmOnMyProjectsWindow()
@@ -110,10 +99,6 @@ namespace AcceptanceTests.StepDefinitions
             Assert.IsTrue(firstRowExists == true);
         }
 
-        [AfterScenario]
-        public void CloseApplication() {
-            GuiDriver.Dispose();
-        }
 
         [AfterScenario("CreateProject1", "CreateProject2", "CreateProject3", "UpdateProject1","UpdateProject2", "UpdateProject3", "DeleteProject1", "DeleteProject2", "DeleteProject3", Order = 0)]
         public void DeleteAllUserProjects() {

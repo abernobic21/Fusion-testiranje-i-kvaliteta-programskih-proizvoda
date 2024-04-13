@@ -5,7 +5,7 @@ As I project leader
 I want to delete my projects
 
 	Background: 
-		Given I am logged in with username usertest and password 123
+		Given I have logged in using my usertest username and 123 password 
 		And I am leading a project
 		And I am on My Projects window
 	
