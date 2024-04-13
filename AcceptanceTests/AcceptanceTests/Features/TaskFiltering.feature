@@ -17,3 +17,9 @@ Scenario: Filtering tasks by status
 	| Nije započet | 1      |
 	| U tijeku     | 2      |
 	| Završen      | 1      |
+
+
+Scenario: Filtering tasks that are assigned to me
+	When I check the checkbox for filtering tasks by assignment
+	Then I should see 5 tasks
+

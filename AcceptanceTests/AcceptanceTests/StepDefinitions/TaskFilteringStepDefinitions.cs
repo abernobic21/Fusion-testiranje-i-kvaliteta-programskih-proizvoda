@@ -40,5 +40,15 @@ namespace AcceptanceTests.StepDefinitions
 
 
         }
+
+        [When(@"I check the checkbox for filtering tasks by assignment")]
+        public void WhenICheckTheCheckboxForFilteringTasksByAssignment()
+        {
+            var driver = GuiDriver.GetDriver();
+            var checkbox = driver.FindElementByAccessibilityId("chbShowMyTasks");
+            if(!checkbox.Selected)
+                checkbox.Click();
+        }
+
     }
 }
