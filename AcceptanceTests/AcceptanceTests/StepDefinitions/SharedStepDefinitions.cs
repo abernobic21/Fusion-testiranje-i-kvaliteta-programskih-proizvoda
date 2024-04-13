@@ -31,7 +31,12 @@ namespace AcceptanceTests.StepDefinitions
         [AfterScenario(Order = 1000)]
         public static void CloseApplication()
         {
-            GuiDriver.Dispose();
+            var driver = GuiDriver.GetDriver();
+            if (driver != null)
+            {
+                GuiDriver.Dispose();
+            }
+
         }
 
 

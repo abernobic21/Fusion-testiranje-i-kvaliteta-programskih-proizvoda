@@ -10,7 +10,7 @@ namespace AcceptanceTests.StepDefinitions
     public class TaskFilteringStepDefinitions
     {
         [When(@"I choose (.*) status")]
-        public void WhenIChooseStatusStatus(string status)
+        public void WhenIChooseStatus(string status)
         {
             var driver = GuiDriver.GetDriver();
             var comboBox = driver.FindElementByAccessibilityId("cboTaskStatus");
