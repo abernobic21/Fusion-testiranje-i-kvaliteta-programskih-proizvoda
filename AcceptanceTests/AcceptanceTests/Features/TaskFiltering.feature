@@ -21,5 +21,9 @@ Scenario: Filtering tasks by status
 
 Scenario: Filtering tasks that are assigned to me
 	When I check the checkbox for filtering tasks by assignment
-	Then I should see 5 tasks
+	Then I should see 2 tasks
 
+Scenario: Removing status filter
+	Given the tasks are filtered by U tijeku status
+	When I click the icon for removing filter
+	Then I should see 5 tasks

@@ -50,5 +50,26 @@ namespace AcceptanceTests.StepDefinitions
                 checkbox.Click();
         }
 
+        [Given(@"the tasks are filtered by (.*) status")]
+        public void GivenTheTasksAreFilteredByStatus(string status)
+        {
+            var driver = GuiDriver.GetDriver();
+            var comboBox = driver.FindElementByAccessibilityId("cboTaskStatus");
+            comboBox.Click();
+            var statusOption = driver.FindElementByName(status);
+            statusOption.Click();
+            var btnFilter = driver.FindElementByName("Filtriraj");
+            btnFilter.Click();
+        }
+
+        [When(@"I click the icon for removing filter")]
+        public void WhenIClickTheIconForRemovingFilter()
+        {
+            var driver = GuiDriver.GetDriver();
+            var icon = driver.FindElementByAccessibilityId("btnClearFilter");
+            icon.Click();
+        }
+
+
     }
 }
