@@ -35,12 +35,13 @@ namespace AcceptanceTests.StepDefinitions
 
             var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
             var row = dgTasks.FindElementsByClassName("DataGridRow")[0];
-            
+
             row.Click();
 
             var btnOpenTask = driver.FindElementByAccessibilityId("btnOpenTask");
             btnOpenTask.Click();
         }
+
 
         [When(@"I input (.*) into the comment textbox")]
         public void WhenIInputTextIntoTheCommentTextbox(string commmentText)
