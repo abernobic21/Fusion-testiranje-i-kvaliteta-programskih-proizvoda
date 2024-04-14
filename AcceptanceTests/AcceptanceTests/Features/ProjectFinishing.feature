@@ -45,6 +45,7 @@ Scenario: Finished project window display
 	When I click My finished projects button
 	And I select the finished project
 	And I click Open finished project button
+	Then I should see Finished project details window
 
 @FinishedProjectsCount
 Scenario: Number of finished projects
