@@ -59,14 +59,14 @@ namespace AcceptanceTests.StepDefinitions
             btnAddComment.Click();
         }
 
-        [Then(@"the number of comments should be increased by (\d+)")]
-        public void ThenTheNumberOfCommentsShouldBeIncreasedBy(int increaseAmount)
+        [Then(@"the number of comments should be (\d+)")]
+        public void ThenTheNumberOfCommentsShouldBeIncreasedBy(int expextedNumberOfRows)
         {
             var driver = GuiDriver.GetDriver();
             var dgComment = driver.FindElementByAccessibilityId("dgComments");
             var currentNumberOfrows = dgComment.FindElementsByClassName("DataGridRow").Count;
 
-            Assert.IsTrue(currentNumberOfrows == initalNumberOfComments+ increaseAmount);
+            Assert.AreEqual(currentNumberOfrows, expextedNumberOfRows);
         }
 
         [BeforeStep("AddingAProgressComment")]

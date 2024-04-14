@@ -96,10 +96,13 @@ namespace AcceptanceTests.Features
 #line 6
 #line hidden
 #line 7
-  testRunner.Given("I have logged in using my KorisnikSaZadacima username and Password123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+  testRunner.Given("there is a task assigned to me", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 8
-  testRunner.And("I am on the details screen of a task assigned to me", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+  testRunner.Given("I have logged in using my ClanProjekta username and Password123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+#line hidden
+#line 9
+  testRunner.And("I am on the details screen of the task", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
         }
         
@@ -116,7 +119,7 @@ namespace AcceptanceTests.Features
             argumentsOfScenario.Add("text", text);
             argumentsOfScenario.Add("n", n);
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Adding a progress comment", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 11
+#line 12
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
@@ -139,14 +142,17 @@ this.ScenarioInitialize(scenarioInfo);
 #line 6
 this.FeatureBackground();
 #line hidden
-#line 12
- testRunner.When(string.Format("I input {0} into the comment textbox", text), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
-#line hidden
 #line 13
- testRunner.And("I click the button for commenting", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.Given("the task is in progress", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 14
- testRunner.Then(string.Format("the number of comments should be increased by {0}", n), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.When(string.Format("I input {0} into the comment textbox", text), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line hidden
+#line 15
+ testRunner.And("I click the button for commenting", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 16
+ testRunner.Then(string.Format("the number of comments should be {0}", n), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -161,7 +167,7 @@ this.FeatureBackground();
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:n", "1")]
         public virtual void AddingAProgressComment_Text()
         {
-#line 11
+#line 12
 this.AddingAProgressComment("Text", "1", ((string[])(null)));
 #line hidden
         }
@@ -174,7 +180,7 @@ this.AddingAProgressComment("Text", "1", ((string[])(null)));
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:n", "0")]
         public virtual void AddingAProgressComment_()
         {
-#line 11
+#line 12
 this.AddingAProgressComment("", "0", ((string[])(null)));
 #line hidden
         }
