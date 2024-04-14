@@ -27,7 +27,8 @@ namespace AcceptanceTests.Features
         
         private Microsoft.VisualStudio.TestTools.UnitTesting.TestContext _testContext;
         
-        private string[] _featureTags = ((string[])(null));
+        private string[] _featureTags = new string[] {
+                "ProjectCreationFeature"};
         
 #line 1 "ProjectCreation.feature"
 #line hidden
@@ -49,7 +50,8 @@ namespace AcceptanceTests.Features
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
             TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "ProjectCreation", "As a user\r\nI want to be able to create new project\r\nSo that I can manage my proje" +
-                    "cts", ProgrammingLanguage.CSharp, ((string[])(null)));
+                    "cts", ProgrammingLanguage.CSharp, new string[] {
+                        "ProjectCreationFeature"});
             testRunner.OnFeatureStart(featureInfo);
         }
         
@@ -94,28 +96,29 @@ namespace AcceptanceTests.Features
         
         public virtual void FeatureBackground()
         {
-#line 8
- #line hidden
 #line 9
-  testRunner.Given("I have logged in using my usertest username and 123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 10
-  testRunner.And("I am on My Projects window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.Given("I have logged in using my usertest username and 123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+#line hidden
+#line 11
+ testRunner.And("I am on My Projects window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Project Creation window display")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject1")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProjectWindow")]
         public virtual void ProjectCreationWindowDisplay()
         {
             string[] tagsOfScenario = new string[] {
-                    "CreateProject1"};
+                    "CreateProjectWindow"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Project Creation window display", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 13
- this.ScenarioInitialize(scenarioInfo);
+#line 14
+this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
             bool isFeatureIgnored = default(bool);
@@ -134,14 +137,14 @@ namespace AcceptanceTests.Features
             else
             {
                 this.ScenarioStart();
-#line 8
- this.FeatureBackground();
-#line hidden
-#line 14
-  testRunner.When("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line 9
+this.FeatureBackground();
 #line hidden
 #line 15
-  testRunner.Then("I should see the Project Creation window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.When("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line hidden
+#line 16
+ testRunner.Then("I should see the Project Creation window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -150,7 +153,7 @@ namespace AcceptanceTests.Features
         public virtual void InvalidProjectDetails(string txtName, string txtBudget, string pART_TextBox, string[] exampleTags)
         {
             string[] @__tags = new string[] {
-                    "CreateProject2"};
+                    "FailedProjectCreation"};
             if ((exampleTags != null))
             {
                 @__tags = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(@__tags, exampleTags));
@@ -161,8 +164,8 @@ namespace AcceptanceTests.Features
             argumentsOfScenario.Add("txtBudget", txtBudget);
             argumentsOfScenario.Add("PART_TextBox", pART_TextBox);
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Invalid project details", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 18
- this.ScenarioInitialize(scenarioInfo);
+#line 19
+this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
             bool isFeatureIgnored = default(bool);
@@ -181,21 +184,21 @@ namespace AcceptanceTests.Features
             else
             {
                 this.ScenarioStart();
-#line 8
- this.FeatureBackground();
-#line hidden
-#line 19
-  testRunner.When("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line 9
+this.FeatureBackground();
 #line hidden
 #line 20
-  testRunner.And(string.Format("I do not enter one of the following: project name \"{0}\", budget \"{1}\", or deadlin" +
-                            "e \"{2}\"", txtName, txtBudget, pART_TextBox), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.When("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 21
-  testRunner.And("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.And(string.Format("I do not enter one of the following: project name \"{0}\", budget \"{1}\", or deadlin" +
+                            "e \"{2}\"", txtName, txtBudget, pART_TextBox), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 22
-  testRunner.Then("I should see an error message", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.And("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 23
+ testRunner.Then("I should see an error message", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -204,120 +207,128 @@ namespace AcceptanceTests.Features
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 0")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 0")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "100")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "1.1.2029.")]
         public virtual void InvalidProjectDetails_Variant0()
         {
-#line 18
- this.InvalidProjectDetails("", "100", "1.1.2029.", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("", "100", "1.1.2029.", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 1")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 1")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "TKPPprojekt")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "1.1.2029.")]
         public virtual void InvalidProjectDetails_Variant1()
         {
-#line 18
- this.InvalidProjectDetails("TKPPprojekt", "", "1.1.2029.", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("TKPPprojekt", "", "1.1.2029.", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "TKPPprojekt")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "100")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "")]
         public virtual void InvalidProjectDetails_Variant2()
         {
-#line 18
- this.InvalidProjectDetails("TKPPprojekt", "100", "", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("TKPPprojekt", "100", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 3")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 3")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "TKPPprojekt")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "")]
         public virtual void InvalidProjectDetails_Variant3()
         {
-#line 18
- this.InvalidProjectDetails("TKPPprojekt", "", "", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("TKPPprojekt", "", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 4")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 4")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "100")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "")]
         public virtual void InvalidProjectDetails_Variant4()
         {
-#line 18
- this.InvalidProjectDetails("", "100", "", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("", "100", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 5")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 5")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "1.1.2029.")]
         public virtual void InvalidProjectDetails_Variant5()
         {
-#line 18
- this.InvalidProjectDetails("", "", "1.1.2029.", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("", "", "1.1.2029.", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 6")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 6")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "")]
         public virtual void InvalidProjectDetails_Variant6()
         {
-#line 18
- this.InvalidProjectDetails("", "", "", ((string[])(null)));
+#line 19
+this.InvalidProjectDetails("", "", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Valid project details")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectCreation")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("CreateProject3")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectCreationFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("SuccessfulProjectCreation")]
         public virtual void ValidProjectDetails()
         {
             string[] tagsOfScenario = new string[] {
-                    "CreateProject3"};
+                    "SuccessfulProjectCreation"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Valid project details", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 34
- this.ScenarioInitialize(scenarioInfo);
+#line 35
+this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
             bool isFeatureIgnored = default(bool);
@@ -336,24 +347,24 @@ namespace AcceptanceTests.Features
             else
             {
                 this.ScenarioStart();
-#line 8
- this.FeatureBackground();
-#line hidden
-#line 35
-  testRunner.When("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line 9
+this.FeatureBackground();
 #line hidden
 #line 36
-  testRunner.And("I enter one the following: project name TKPPprojekt, budget 300, deadline 1.1.202" +
-                        "9. and description FOI", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.When("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 37
-  testRunner.And("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.And("I enter one the following: project name TKPPprojekt, budget 300, deadline 1.1.202" +
+                        "9. and description FOI", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 38
-  testRunner.Then("I should see the My projects window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.And("I click Create project button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 39
-  testRunner.And("the created project should be visible in the data grid", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.Then("I should see the My projects window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+#line hidden
+#line 40
+ testRunner.And("the created project should be visible in the data grid", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
             }
             this.ScenarioCleanup();

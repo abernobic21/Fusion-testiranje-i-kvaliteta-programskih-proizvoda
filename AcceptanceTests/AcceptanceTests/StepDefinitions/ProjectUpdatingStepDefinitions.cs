@@ -63,8 +63,7 @@ namespace AcceptanceTests.StepDefinitions
        
 
         [Then(@"I should see Project Updating window")]
-        public void ThenIShouldSeeProjectUpdatingWindow()
-        {
+        public void ThenIShouldSeeProjectUpdatingWindow() {
             var driver = GuiDriver.GetDriver();
             bool isProjectCreatingWindowOpened = driver.FindElementByClassName("UpdateProjectUserControl") != null;
             Assert.IsTrue(isProjectCreatingWindowOpened == true);
@@ -89,8 +88,8 @@ namespace AcceptanceTests.StepDefinitions
         [When(@"I click Save changes button")]
         public void ThenIClickSaveChangesButton() {
             var driver = GuiDriver.GetDriver();
-            var updateButton = driver.FindElementByAccessibilityId("btnUpdateProject");
-            updateButton.Click();
+            var btnUpdate = driver.FindElementByAccessibilityId("btnUpdateProject");
+            btnUpdate.Click();
         }
 
         [When(@"I edit the following: project name (.*), budget (.*) and description (.*)")]
