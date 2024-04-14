@@ -38,3 +38,12 @@ Scenario: Return for rework awaiting review task
 	And I click OpenTask
 	And I click ReturnForRework
 	Then I should see U tijeku status in the status field
+
+@commentInProgressTask
+Scenario: Comment in progress task
+	Given A task with status U tijeku exists
+	When I select a task with status U tijeku in the List of tasks
+	And I click OpenTask
+	And I input Komentar in the Comment field
+	And I click AddComment
+	Then I should see Komentar in the List of comments

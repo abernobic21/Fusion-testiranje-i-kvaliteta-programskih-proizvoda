@@ -4,6 +4,7 @@ using Microsoft.SqlServer.Server;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using System;
+using System.Drawing;
 using TechTalk.SpecFlow;
 
 namespace AcceptanceTests.StepDefinitions
@@ -177,5 +178,41 @@ namespace AcceptanceTests.StepDefinitions
             var btnGiveForReview = driver.FindElementByAccessibilityId("btnGiveForReview");
             btnGiveForReview.Click();
         }
+
+        [When(@"I input (.*) in the Comment field")]
+        public void WhenIInputKomentarInTheCommentField(string comment) {
+            var driver = GuiDriver.GetDriver();
+
+            var txtComment = driver.FindElementByAccessibilityId("txtComment");
+            txtComment.SendKeys(comment);
+        }
+
+        [When(@"I click AddComment")]
+        public void WhenIClickAddComment() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnAddComment = driver.FindElementByAccessibilityId("btnAddComment");
+            btnAddComment.Click();
+        }
+
+        [Then(@"I should see (.*) in the List of comments")]
+        public void ThenIShouldSeeKomentarInTheListOfComments(string comment) {
+            var driver = GuiDriver.GetDriver();
+
+            var dgComments = driver.FindElementByAccessibilityId("dgComments");
+            var rows = dgComments.FindElementsByClassName("DataGridRow");
+
+            bool commentExists = false;
+
+            foreach(var row in rows) {
+                if (row.FindElementsByClassName("DataGridCell")[0].FindElementByClassName("TextBlock").Text == comment) {
+                    commentExists = true;
+                    break;
+                }
+            }
+
+            Assert.IsTrue(commentExists);
+        }
+
     }
 }
