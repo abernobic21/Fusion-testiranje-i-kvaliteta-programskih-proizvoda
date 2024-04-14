@@ -262,11 +262,11 @@ this.FeatureBackground();
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Return for rework awaiting review task")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("returnTask")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTask")]
         public virtual void ReturnForReworkAwaitingReviewTask()
         {
             string[] tagsOfScenario = new string[] {
-                    "returnTask"};
+                    "finishTask"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Return for rework awaiting review task", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 35
@@ -366,7 +366,7 @@ this.FeatureBackground();
             this.ScenarioCleanup();
         }
         
-        public virtual void FinishTaskWithZeroExpenses(string taskName, string expenses, string actualExpenses, string[] exampleTags)
+        public virtual void FinishTaskWithExpenses(string taskName, string expenses, string actualExpenses, string[] exampleTags)
         {
             string[] @__tags = new string[] {
                     "finishTaskWithExpenses"};
@@ -379,7 +379,7 @@ this.FeatureBackground();
             argumentsOfScenario.Add("taskName", taskName);
             argumentsOfScenario.Add("expenses", expenses);
             argumentsOfScenario.Add("actualExpenses", actualExpenses);
-            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Finish task with zero expenses", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
+            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Finish task with expenses", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 52
 this.ScenarioInitialize(scenarioInfo);
 #line hidden
@@ -429,47 +429,47 @@ this.FeatureBackground();
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with zero expenses: Troškovi nula")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with expenses: Troškovi nula")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTaskWithExpenses")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Troškovi nula")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:taskName", "Troškovi nula")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:expenses", "0")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:actualExpenses", "0.00")]
-        public virtual void FinishTaskWithZeroExpenses_TroskoviNula()
+        public virtual void FinishTaskWithExpenses_TroskoviNula()
         {
 #line 52
-this.FinishTaskWithZeroExpenses("Troškovi nula", "0", "0.00", ((string[])(null)));
+this.FinishTaskWithExpenses("Troškovi nula", "0", "0.00", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with zero expenses: Troškovi negativni")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with expenses: Troškovi negativni")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTaskWithExpenses")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Troškovi negativni")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:taskName", "Troškovi negativni")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:expenses", "-1")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:actualExpenses", "1.00")]
-        public virtual void FinishTaskWithZeroExpenses_TroskoviNegativni()
+        public virtual void FinishTaskWithExpenses_TroskoviNegativni()
         {
 #line 52
-this.FinishTaskWithZeroExpenses("Troškovi negativni", "-1", "1.00", ((string[])(null)));
+this.FinishTaskWithExpenses("Troškovi negativni", "-1", "1.00", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with zero expenses: Alfanumerički troškovi")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with expenses: Alfanumerički troškovi")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTaskWithExpenses")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Alfanumerički troškovi")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:taskName", "Alfanumerički troškovi")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:expenses", "abc")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:actualExpenses", "0.00")]
-        public virtual void FinishTaskWithZeroExpenses_AlfanumerickiTroskovi()
+        public virtual void FinishTaskWithExpenses_AlfanumerickiTroskovi()
         {
 #line 52
-this.FinishTaskWithZeroExpenses("Alfanumerički troškovi", "abc", "0.00", ((string[])(null)));
+this.FinishTaskWithExpenses("Alfanumerički troškovi", "abc", "0.00", ((string[])(null)));
 #line hidden
         }
     }

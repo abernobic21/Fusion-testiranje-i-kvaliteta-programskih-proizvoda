@@ -31,7 +31,7 @@ Scenario: Finish awaiting review task
 	And I click FinishTask
 	Then I should see Završen status in the status field
 
-@returnTask
+@finishTask
 Scenario: Return for rework awaiting review task
 	Given A task with status Čeka pregled exists
 	When I select a task with status Čeka pregled in the List of tasks
