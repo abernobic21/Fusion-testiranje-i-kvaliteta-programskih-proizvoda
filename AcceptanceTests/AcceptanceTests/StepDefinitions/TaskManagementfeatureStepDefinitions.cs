@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using System;
 using System.Drawing;
+using System.Linq;
 using TechTalk.SpecFlow;
 
 namespace AcceptanceTests.StepDefinitions
@@ -214,5 +215,96 @@ namespace AcceptanceTests.StepDefinitions
             Assert.IsTrue(commentExists);
         }
 
+        [When(@"I create a task with (.*) task name")]
+        public void WhenICreateATaskWithTroskoviNulaTaskName(string taskName) {
+            var driver = GuiDriver.GetDriver();
+
+            var btnAddTask = driver.FindElementByAccessibilityId("btnAddTask");
+            btnAddTask.Click();
+
+
+            var txtTaskName = driver.FindElementByAccessibilityId("txtTaskName");
+            txtTaskName.SendKeys(taskName);
+
+            var cmbPriority = driver.FindElementByAccessibilityId("cmbPriority");
+            cmbPriority.Click();
+            cmbPriority.SendKeys(Keys.ArrowDown);
+            cmbPriority.SendKeys(Keys.ArrowDown);
+            cmbPriority.SendKeys(Keys.Enter);
+
+            var txtDueDate = driver.FindElementByAccessibilityId("PART_TextBox");
+            txtDueDate.SendKeys("20. lipnja 2025. 12:00:00");
+
+            var txtDescription = driver.FindElementByAccessibilityId("txtDescription");
+            txtDescription.SendKeys(taskName);
+
+            var ltvResponsibleMembers = driver.FindElementByAccessibilityId("ltvResponsibleMembers");
+            ltvResponsibleMembers.FindElementByClassName("ListBoxItem").FindElementByClassName("TextBlock").Click();
+
+            var btnCreateTask = driver.FindElementByAccessibilityId("btnAddTask");
+            btnCreateTask.Click();
+        }
+
+        [When(@"I input (.*) in the Expenses field")]
+        public void WhenIInputInTheExpensesField(string expenses) {
+            var driver = GuiDriver.GetDriver();
+
+            var txtExpenses = driver.FindElementByAccessibilityId("PART_TextBox");
+            txtExpenses.SendKeys(expenses);
+        }
+
+        [When(@"I click Exit task")]
+        public void WhenIClickExitTask() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnExitTask = driver.FindElementByClassName("BackButton");
+            btnExitTask.Click();
+        }
+
+        [Then(@"I should see a task with (.*) task name and (.*) expenses in the Task list")]
+        public void ThenIShouldSeeATaskWithTroskoviNulaTaskNameAndExpensesInTheTaskList(string taskName, string expenses) {
+            var driver = GuiDriver.GetDriver();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+            bool isTaskInList = false;
+
+
+            foreach (var row in rows) {
+                if (row.FindElementsByClassName("DataGridCell")[0].FindElementByClassName("TextBlock").Text == taskName && row.FindElementsByClassName("DataGridCell")[3].FindElementByClassName("TextBlock").Text == expenses)
+                    isTaskInList = true;
+            }
+
+            Assert.IsTrue(isTaskInList);
+        }
+
+        [AfterScenario("finishTaskWithExpenses", Order = 0)]
+        public void LastTaskCleanup() {
+            var driver = GuiDriver.GetDriver();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+
+            rows.Last().Click();
+
+            var btnDeleteTask = driver.FindElementByAccessibilityId("btnDeleteTask");
+            btnDeleteTask.Click();
+        }
+
+        [AfterScenario("finishTask", Order = 0)]
+        public void TaskCleanup() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnBack = driver.FindElementByClassName("BackButton");
+            btnBack.Click();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+
+            rows.Last().Click();
+
+            var btnDeleteTask = driver.FindElementByAccessibilityId("btnDeleteTask");
+            btnDeleteTask.Click();
+        }
     }
 }

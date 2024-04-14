@@ -20,7 +20,7 @@ namespace AcceptanceTests.Features
     [System.CodeDom.Compiler.GeneratedCodeAttribute("TechTalk.SpecFlow", "3.9.0.0")]
     [System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
     [Microsoft.VisualStudio.TestTools.UnitTesting.TestClassAttribute()]
-    public partial class TaskManagementfeatureFeature
+    public partial class TaskManagementFeature
     {
         
         private static TechTalk.SpecFlow.ITestRunner testRunner;
@@ -29,7 +29,7 @@ namespace AcceptanceTests.Features
         
         private string[] _featureTags = ((string[])(null));
         
-#line 1 "TaskManagementfeature.feature"
+#line 1 "TaskManagement.feature"
 #line hidden
         
         public virtual Microsoft.VisualStudio.TestTools.UnitTesting.TestContext TestContext
@@ -48,7 +48,7 @@ namespace AcceptanceTests.Features
         public static void FeatureSetup(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext testContext)
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
-            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "TaskManagementfeature", "As a project leader\r\nI want to be able to manage all tasks in my project", ProgrammingLanguage.CSharp, ((string[])(null)));
+            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "TaskManagement", "As a project leader\r\nI want to be able to manage all tasks in my project", ProgrammingLanguage.CSharp, ((string[])(null)));
             testRunner.OnFeatureStart(featureInfo);
         }
         
@@ -63,9 +63,9 @@ namespace AcceptanceTests.Features
         public virtual void TestInitialize()
         {
             if (((testRunner.FeatureContext != null) 
-                        && (testRunner.FeatureContext.FeatureInfo.Title != "TaskManagementfeature")))
+                        && (testRunner.FeatureContext.FeatureInfo.Title != "TaskManagement")))
             {
-                global::AcceptanceTests.Features.TaskManagementfeatureFeature.FeatureSetup(null);
+                global::AcceptanceTests.Features.TaskManagementFeature.FeatureSetup(null);
             }
         }
         
@@ -105,12 +105,12 @@ namespace AcceptanceTests.Features
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish not started task")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagementfeature")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishNotStartedTask")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTask")]
         public virtual void FinishNotStartedTask()
         {
             string[] tagsOfScenario = new string[] {
-                    "finishNotStartedTask"};
+                    "finishTask"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Finish not started task", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 11
@@ -157,12 +157,12 @@ this.FeatureBackground();
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish inProgress task")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagementfeature")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishInPorgressTask")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTask")]
         public virtual void FinishInProgressTask()
         {
             string[] tagsOfScenario = new string[] {
-                    "finishInPorgressTask"};
+                    "finishTask"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Finish inProgress task", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 19
@@ -209,12 +209,12 @@ this.FeatureBackground();
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish awaiting review task")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagementfeature")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishAwaitingReviewTask")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTask")]
         public virtual void FinishAwaitingReviewTask()
         {
             string[] tagsOfScenario = new string[] {
-                    "finishAwaitingReviewTask"};
+                    "finishTask"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Finish awaiting review task", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 27
@@ -261,12 +261,12 @@ this.FeatureBackground();
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Return for rework awaiting review task")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagementfeature")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("returnForReworkAwaitingReviewTask")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("returnTask")]
         public virtual void ReturnForReworkAwaitingReviewTask()
         {
             string[] tagsOfScenario = new string[] {
-                    "returnForReworkAwaitingReviewTask"};
+                    "returnTask"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Return for rework awaiting review task", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
 #line 35
@@ -313,7 +313,7 @@ this.FeatureBackground();
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Comment in progress task")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagementfeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("commentInProgressTask")]
         public virtual void CommentInProgressTask()
         {
@@ -364,6 +364,113 @@ this.FeatureBackground();
 #line hidden
             }
             this.ScenarioCleanup();
+        }
+        
+        public virtual void FinishTaskWithZeroExpenses(string taskName, string expenses, string actualExpenses, string[] exampleTags)
+        {
+            string[] @__tags = new string[] {
+                    "finishTaskWithExpenses"};
+            if ((exampleTags != null))
+            {
+                @__tags = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(@__tags, exampleTags));
+            }
+            string[] tagsOfScenario = @__tags;
+            System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
+            argumentsOfScenario.Add("taskName", taskName);
+            argumentsOfScenario.Add("expenses", expenses);
+            argumentsOfScenario.Add("actualExpenses", actualExpenses);
+            TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Finish task with zero expenses", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
+#line 52
+this.ScenarioInitialize(scenarioInfo);
+#line hidden
+            bool isScenarioIgnored = default(bool);
+            bool isFeatureIgnored = default(bool);
+            if ((tagsOfScenario != null))
+            {
+                isScenarioIgnored = tagsOfScenario.Where(__entry => __entry != null).Where(__entry => String.Equals(__entry, "ignore", StringComparison.CurrentCultureIgnoreCase)).Any();
+            }
+            if ((this._featureTags != null))
+            {
+                isFeatureIgnored = this._featureTags.Where(__entry => __entry != null).Where(__entry => String.Equals(__entry, "ignore", StringComparison.CurrentCultureIgnoreCase)).Any();
+            }
+            if ((isScenarioIgnored || isFeatureIgnored))
+            {
+                testRunner.SkipScenario();
+            }
+            else
+            {
+                this.ScenarioStart();
+#line 6
+this.FeatureBackground();
+#line hidden
+#line 53
+ testRunner.When(string.Format("I create a task with {0} task name", taskName), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line hidden
+#line 54
+ testRunner.And(string.Format("I click {0} in the List of tasks", taskName), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 55
+ testRunner.And("I click OpenTask", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 56
+ testRunner.And(string.Format("I input {0} in the Expenses field", expenses), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 57
+ testRunner.And("I click FinishTask", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 58
+ testRunner.And("I click Exit task", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 59
+ testRunner.Then(string.Format("I should see a task with {0} task name and {1} expenses in the Task list", taskName, actualExpenses), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+#line hidden
+            }
+            this.ScenarioCleanup();
+        }
+        
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with zero expenses: Troškovi nula")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTaskWithExpenses")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Troškovi nula")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:taskName", "Troškovi nula")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:expenses", "0")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:actualExpenses", "0.00")]
+        public virtual void FinishTaskWithZeroExpenses_TroskoviNula()
+        {
+#line 52
+this.FinishTaskWithZeroExpenses("Troškovi nula", "0", "0.00", ((string[])(null)));
+#line hidden
+        }
+        
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with zero expenses: Troškovi negativni")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTaskWithExpenses")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Troškovi negativni")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:taskName", "Troškovi negativni")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:expenses", "-1")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:actualExpenses", "1.00")]
+        public virtual void FinishTaskWithZeroExpenses_TroskoviNegativni()
+        {
+#line 52
+this.FinishTaskWithZeroExpenses("Troškovi negativni", "-1", "1.00", ((string[])(null)));
+#line hidden
+        }
+        
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Finish task with zero expenses: Alfanumerički troškovi")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "TaskManagement")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("finishTaskWithExpenses")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Alfanumerički troškovi")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:taskName", "Alfanumerički troškovi")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:expenses", "abc")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:actualExpenses", "0.00")]
+        public virtual void FinishTaskWithZeroExpenses_AlfanumerickiTroskovi()
+        {
+#line 52
+this.FinishTaskWithZeroExpenses("Alfanumerički troškovi", "abc", "0.00", ((string[])(null)));
+#line hidden
         }
     }
 }
