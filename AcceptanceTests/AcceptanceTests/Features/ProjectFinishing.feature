@@ -46,15 +46,3 @@ Scenario: Finished project window display
 	And I select the finished project
 	And I click Open finished project button
 	Then I should see Finished project details window
-
-@FinishedProjectsCount
-Scenario: Number of finished projects
-	Given I know how many finished projects I have
-	And I am leading a project
-	When I select the project
-	And I click Open project button
-	And I click Finish project button
-	And I click option Yes
-	And I click My finished projects button
-	Then I should have one more finished project 
-

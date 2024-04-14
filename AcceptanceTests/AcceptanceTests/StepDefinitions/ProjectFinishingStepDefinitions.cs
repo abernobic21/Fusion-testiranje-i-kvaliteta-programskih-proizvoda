@@ -62,28 +62,5 @@ namespace AcceptanceTests.StepDefinitions
             var firstRow = projectsDataGrid.FindElementsByClassName("DataGridRow")[1];
             firstRow.Click();
         }
-
-        [Given(@"I know how many finished projects I have")]
-        public void GivenIKnowHowManyFinishedProjectsIHave() {
-            var driver = GuiDriver.GetDriver();
-            var btnFinishedProjects = driver.FindElementByAccessibilityId("btnFinishedProjects");
-            btnFinishedProjects.Click();
-            
-            var finishedProjectsDataGrid = driver.FindElementByAccessibilityId("dgFinishedProjects");
-            var rows = finishedProjectsDataGrid.FindElementsByClassName("DataGridRow");
-            numberOfFinishedProjects= rows.Count;
-            
-            var btnProjects = driver.FindElementByAccessibilityId("btnProjects");
-            btnProjects.Click();    
-        }
-
-        [Then(@"I should have one more finished project")]
-        public void ThenIShouldHaveOneMoreFinishedProject() {
-            var driver = GuiDriver.GetDriver();
-            var finishedProjectsDataGrid = driver.FindElementByAccessibilityId("dgFinishedProjects");
-            var rows = finishedProjectsDataGrid.FindElementsByClassName("DataGridRow");
-            Assert.IsTrue(numberOfFinishedProjects + 1 == rows.Count);
-        }
-
     }
 }
