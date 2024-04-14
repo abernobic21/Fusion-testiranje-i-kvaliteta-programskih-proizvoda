@@ -87,6 +87,37 @@ namespace AcceptanceTests.StepDefinitions
                 yesButton.Click();
             }
         }
+
+        [AfterFeature("ProjectTeamManagementFeature", Order = 0)]
+        public static void InviteRemovedUser() {
+            var driver = GuiDriver.GetOrCreateDriver();
+            var btnProjects = driver.FindElementByAccessibilityId("btnProjects");
+            btnProjects.Click();
+
+            var dgProjects = driver.FindElementByAccessibilityId("dgProjects");
+            var projectRow = dgProjects.FindElementsByClassName("DataGridRow")[0];
+            projectRow.Click();
+            var btnOpenProject = driver.FindElementByAccessibilityId("btnOpenProject");
+            btnOpenProject.Click();
+
+            var btnAddMember = driver.FindElementByAccessibilityId("btnAddMember");
+            btnAddMember.Click();
+            var txtUsername = driver.FindElementByAccessibilityId("txtUsername");
+            txtUsername.SendKeys("removeUser");
+            var btnAddNewMember = driver.FindElementByAccessibilityId("btnAddMember");
+            btnAddNewMember.Click();
+
+            CloseApplication();
+            Login("removeUser", "pass");
+            driver = GuiDriver.GetDriver();
+            var btnInvites = driver.FindElementByAccessibilityId("btnCalls");
+            btnInvites.Click();
+            var dgInvitations = driver.FindElementByAccessibilityId("dgInvitations");
+            var inviteRow = dgInvitations.FindElementsByClassName("DataGridRow")[0];
+            inviteRow.Click();
+            var btnAcceptInvitation = driver.FindElementByAccessibilityId("btnAcceptInvitation");
+            btnAcceptInvitation.Click();
+        }
     }
 
 }
