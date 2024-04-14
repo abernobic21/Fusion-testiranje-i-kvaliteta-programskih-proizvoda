@@ -27,7 +27,6 @@ namespace AcceptanceTests.StepDefinitions
     
         }
 
-
         [AfterScenario(Order = 1000)]
         public static void CloseApplication()
         {
@@ -38,7 +37,6 @@ namespace AcceptanceTests.StepDefinitions
             }
 
         }
-
 
         [When(@"I click the My profile option in the main menu")]
         [Given(@"I am on the My profile window")]
@@ -88,8 +86,9 @@ namespace AcceptanceTests.StepDefinitions
             }
         }
 
-        [AfterFeature("ProjectTeamManagementFeature", Order = 0)]
-        public static void InviteRemovedUser() {
+        [AfterScenario("RemoveTeamMember", Order = 0)]
+        public void InviteRemovedUser() 
+        {
             var driver = GuiDriver.GetOrCreateDriver();
             var btnProjects = driver.FindElementByAccessibilityId("btnProjects");
             btnProjects.Click();
@@ -117,6 +116,7 @@ namespace AcceptanceTests.StepDefinitions
             inviteRow.Click();
             var btnAcceptInvitation = driver.FindElementByAccessibilityId("btnAcceptInvitation");
             btnAcceptInvitation.Click();
+            CloseApplication();
         }
     }
 
