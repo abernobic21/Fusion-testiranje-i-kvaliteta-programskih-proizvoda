@@ -93,6 +93,7 @@ namespace AcceptanceTests.StepDefinitions
 
 
         [When(@"I click the button for starting a task")]
+        [Given(@"the task is in progress")]
         public void WhenIClickTheButtonForStartingATask()
         {
             var driver = GuiDriver.GetDriver();
@@ -141,7 +142,7 @@ namespace AcceptanceTests.StepDefinitions
 
         }
 
-        [Then(@"I should see a button for giving the task for a review")]
+        [Then(@"I should see the button for giving the task for a review")]
         public void ThenIShouldSeeAButtonForGivingTheTaskForAReview()
         {
             var driver = GuiDriver.GetDriver();
@@ -161,6 +162,34 @@ namespace AcceptanceTests.StepDefinitions
 
         }
 
+        [When(@"I click the button for giving a task for a review")]
+        public void WhenIClickTheButtonForGivingATaskForAReview()
+        {
+            var driver = GuiDriver.GetDriver();
+
+            var btnOpenTask = driver.FindElementByAccessibilityId("btnGiveForReview");
+            btnOpenTask.Click();
+        }
+
+        [Then(@"I should not be able to see the button for giving a task for a review anymore")]
+        public void ThenIShouldNotBeAbleToSeeTheButtonForGivingATaskForAReviewAnymore()
+        {
+            var driver = GuiDriver.GetDriver();
+            
+            bool btnGiveForReviewIsInvisible = false;
+
+            try
+            {
+                driver.FindElementByAccessibilityId("btnGiveForReview");
+            }
+            catch
+            {
+                btnGiveForReviewIsInvisible = true;
+            }
+
+            Assert.IsTrue(btnGiveForReviewIsInvisible);
+
+        }
 
 
     }
