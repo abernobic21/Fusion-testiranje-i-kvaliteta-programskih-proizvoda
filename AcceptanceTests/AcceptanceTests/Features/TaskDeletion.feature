@@ -13,3 +13,9 @@ Scenario: Deleting unchecked task
 	When I click Delete button
 	Then I should not see a message box for deleting the task
 	And I should see Zadatak za brisanje on the List of tasks
+
+@messageBoxForDeletingTaskDisplay
+Scenario: Message box for deleting task display
+	When I click Zadatak za brisanje in the List of tasks
+	And I click Delete button
+	Then I should see a message box for deleting the task

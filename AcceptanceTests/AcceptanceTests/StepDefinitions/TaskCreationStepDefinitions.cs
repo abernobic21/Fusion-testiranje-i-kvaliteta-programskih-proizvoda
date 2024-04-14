@@ -202,8 +202,9 @@ namespace AcceptanceTests.StepDefinitions
         }
 
 
-        [Given(@"A task with a task with name (.*) exists")]
-        public void GivenATaskWithATaskWithNameNayivYadatkaExists(string taskName) {
+        [Given(@"A task with a task with actual name (.*) and name (.*) exists")]
+        public void GivenATaskWithATaskWithActualNameZadatakZaBrisanjeAndNameYadatakYaBrisanjeExists(string actualTaskName, string taskName) {
+    
             var driver = GuiDriver.GetDriver();
 
             var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
@@ -211,7 +212,7 @@ namespace AcceptanceTests.StepDefinitions
             bool isTaskInList = false;
 
             foreach (var row in rows) {
-                if (row.FindElementsByClassName("DataGridRow")[0].FindElementByClassName("DataGridCell").FindElementByClassName("TextBlock").Text == taskName)
+                if (row.FindElementsByClassName("DataGridRow")[0].FindElementByClassName("DataGridCell").FindElementByClassName("TextBlock").Text == actualTaskName)
                     isTaskInList = true;
             }
 
@@ -221,7 +222,7 @@ namespace AcceptanceTests.StepDefinitions
 
 
                 var txtTaskName = driver.FindElementByAccessibilityId("txtTaskName");
-                txtTaskName.SendKeys("Nayiv yadatka 1");
+                txtTaskName.SendKeys(taskName);
 
                 var cmbPriority = driver.FindElementByAccessibilityId("cmbPriority");
                 cmbPriority.Click();
@@ -233,7 +234,7 @@ namespace AcceptanceTests.StepDefinitions
                 txtDueDate.SendKeys("20. lipanj 2025. 12:00:00");
 
                 var txtDescription = driver.FindElementByAccessibilityId("txtDescription");
-                txtDescription.SendKeys("Zadatak s istim nayivom");
+                txtDescription.SendKeys(taskName);
 
                 var ltvResponsibleMembers = driver.FindElementByAccessibilityId("ltvResponsibleMembers");
                 ltvResponsibleMembers.FindElementByClassName("ListBoxItem").FindElementByClassName("TextBlock").Click();
