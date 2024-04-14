@@ -536,7 +536,7 @@ this.FeatureBackground();
 this.FeatureBackground();
 #line hidden
 #line 63
- testRunner.Given(string.Format("A task with a task with name {0} exists", actualTaskName), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
+ testRunner.Given(string.Format("A task with a task with actual name {0} and name {1} exists", actualTaskName, taskName), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 64
  testRunner.And("Im on the Task Creation window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");

@@ -60,7 +60,7 @@ Background:
 
 	@takenTaskName
 	Scenario: Taken task name
-	Given A task with a task with name <actualTaskName> exists
+	Given A task with a task with actual name <actualTaskName> and name <taskName> exists
 	And Im on the Task Creation window
 	When I input <taskName> in the task name field
 	And I select <priority> in the priority dropdown

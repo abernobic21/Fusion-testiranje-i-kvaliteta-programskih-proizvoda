@@ -1,0 +1,15 @@
+﻿Feature: TaskDeletion
+
+As a project leader
+I want to be able to delete tasks of my project
+
+Background: 
+	Given I have logged in using my korime1 username and loyinka1 password 
+	And I am on my project window
+	And  A task with a task with actual name Zadatak za brisanje and name Zadatak ya brisanje exists
+
+@deletingUncheckedTask
+Scenario: Deleting unchecked task
+	When I click Delete button
+	Then I should not see a message box for deleting the task
+	And I should see Zadatak za brisanje on the List of tasks
