@@ -242,6 +242,8 @@ namespace AcceptanceTests.StepDefinitions
                 var btnCreateTask = driver.FindElementByAccessibilityId("btnAddTask");
                 btnCreateTask.Click();
 
+
+
             }
         }
 

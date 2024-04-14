@@ -1,4 +1,6 @@
 using AcceptanceTests.Support;
+using FluentAssertions.Common;
+using Microsoft.SqlServer.Server;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using OpenQA.Selenium;
 using System;
@@ -51,6 +53,20 @@ namespace AcceptanceTests.StepDefinitions
                 var btnCreateTask = driver.FindElementByAccessibilityId("btnAddTask");
                 btnCreateTask.Click();
 
+                switch (status) {
+                    case "Nije započet":
+                        break;
+                    case "U tijeku":
+                        SharedStepDefinitions.CloseApplication();
+                        SharedStepDefinitions.Login("abernobic21", "abernobic21");
+                        OpenFirstProject();
+                        OpenTaskWithStatus("Nije započet");
+                        StartTask();
+                        SharedStepDefinitions.CloseApplication();
+                        SharedStepDefinitions.Login("korime1", "loyinka1");
+                        OpenFirstProject();
+                        break;
+                }
             }
         }
 
@@ -99,6 +115,40 @@ namespace AcceptanceTests.StepDefinitions
             string actualStatus = txtTaskStatus.Text;
 
             Assert.AreEqual(expectedStatus, actualStatus);
+        }
+
+        public void OpenFirstProject() {
+            var driver = GuiDriver.GetDriver();
+
+            var dgProjects = driver.FindElementByAccessibilityId("dgProjects");
+            dgProjects.FindElementByClassName("DataGridRow").Click();
+
+            var btnOpenProject = driver.FindElementByAccessibilityId("btnOpenProject");
+            btnOpenProject.Click();
+        }
+
+        public void OpenTaskWithStatus(string status) {
+            var driver = GuiDriver.GetDriver();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+
+            foreach (var row in rows) {
+                if (row.FindElementsByClassName("DataGridCell")[7].FindElementByClassName("TextBlock").Text == status) {
+                    row.Click();
+                    break;
+                }
+            }
+
+            var btnOpenTask = driver.FindElementByAccessibilityId("btnOpenTask");
+            btnOpenTask.Click();
+        }
+
+        public void StartTask() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnStartTask = driver.FindElementByAccessibilityId("btnStartTask");
+            btnStartTask.Click();
         }
     }
 }

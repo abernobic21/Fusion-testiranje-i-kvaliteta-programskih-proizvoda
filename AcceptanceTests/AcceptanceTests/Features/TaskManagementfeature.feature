@@ -14,3 +14,11 @@ Scenario: Finish not started task
 	And I click OpenTask
 	And I click FinishTask
 	Then I should see Završen status in the status field
+
+@finishInPorgressTask
+Scenario: Finish inProgress task
+	Given A task with status U tijeku exists
+	When I select a task with status U tijeku in the List of tasks
+	And I click OpenTask
+	And I click FinishTask
+	Then I should see Završen status in the status field
