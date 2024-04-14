@@ -66,6 +66,17 @@ namespace AcceptanceTests.StepDefinitions
                         SharedStepDefinitions.Login("korime1", "loyinka1");
                         OpenFirstProject();
                         break;
+                    case "Čeka pregled":
+                        SharedStepDefinitions.CloseApplication();
+                        SharedStepDefinitions.Login("abernobic21", "abernobic21");
+                        OpenFirstProject();
+                        OpenTaskWithStatus("Nije započet");
+                        StartTask();
+                        GiveForReview();
+                        SharedStepDefinitions.CloseApplication();
+                        SharedStepDefinitions.Login("korime1", "loyinka1");
+                        OpenFirstProject();
+                        break;
                 }
             }
         }
@@ -105,6 +116,15 @@ namespace AcceptanceTests.StepDefinitions
 
             btnFinishTask.Click();
         }
+
+        [When(@"I click ReturnForRework")]
+        public void WhenIClickReturnForRework() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnReturnForRework = driver.FindElementByAccessibilityId("btnReturnForRework");
+            btnReturnForRework.Click();
+        }
+
 
         [Then(@"I should see (.*) status in the status field")]
         public void ThenIShouldSeeUTijekuStatusInTheStatusField(string expectedStatus)
@@ -149,6 +169,13 @@ namespace AcceptanceTests.StepDefinitions
 
             var btnStartTask = driver.FindElementByAccessibilityId("btnStartTask");
             btnStartTask.Click();
+        }
+
+        public void GiveForReview() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnGiveForReview = driver.FindElementByAccessibilityId("btnGiveForReview");
+            btnGiveForReview.Click();
         }
     }
 }

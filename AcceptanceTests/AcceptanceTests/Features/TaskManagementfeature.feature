@@ -22,3 +22,19 @@ Scenario: Finish inProgress task
 	And I click OpenTask
 	And I click FinishTask
 	Then I should see Završen status in the status field
+
+@finishAwaitingReviewTask
+Scenario: Finish awaiting review task
+	Given A task with status Čeka pregled exists
+	When I select a task with status Čeka pregled in the List of tasks
+	And I click OpenTask
+	And I click FinishTask
+	Then I should see Završen status in the status field
+
+@returnForReworkAwaitingReviewTask
+Scenario: Return for rework awaiting review task
+	Given A task with status Čeka pregled exists
+	When I select a task with status Čeka pregled in the List of tasks
+	And I click OpenTask
+	And I click ReturnForRework
+	Then I should see U tijeku status in the status field
