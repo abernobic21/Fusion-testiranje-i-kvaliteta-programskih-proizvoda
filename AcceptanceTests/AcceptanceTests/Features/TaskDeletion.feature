@@ -19,3 +19,19 @@ Scenario: Message box for deleting task display
 	When I click Zadatak za brisanje in the List of tasks
 	And I click Delete button
 	Then I should see a message box for deleting the task
+
+@taskDeletionCancel
+Scenario: Task deletion cancel
+	When I click Zadatak za brisanje in the List of tasks
+	And I click Delete button
+	And I click Cancel button in the message box
+	Then I should not see a message box for deleting the task
+	And I should see Zadatak za brisanje on the List of tasks
+
+@succesfulTaskDeletion
+Scenario: Succesful task deletion
+	When I click Zadatak za brisanje in the List of tasks
+	And I click Delete button
+	And I click Delete button in the message box
+	Then I should not see a message box for deleting the task
+	And I should not see Zadatak za brisanje on the List of tasks

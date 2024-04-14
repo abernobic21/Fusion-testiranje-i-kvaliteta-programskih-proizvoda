@@ -81,5 +81,38 @@ namespace AcceptanceTests.StepDefinitions
             }
         }
 
+        [When(@"I click Cancel button in the message box")]
+        public void WhenIClickCancelButtonInTheMessageBox() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnClose = driver.FindElementByAccessibilityId("Close");
+            btnClose.Click();
+        }
+
+        [When(@"I click Delete button in the message box")]
+        public void WhenIClickDeleteButtonInTheMessageBox() {
+            var driver = GuiDriver.GetDriver();
+
+            var btnDelete = driver.FindElementByAccessibilityId("2");
+            btnDelete.Click();
+        }
+
+        [Then(@"I should not see (.*) on the List of tasks")]
+        public void ThenIShouldNotSeeZadatakZaBrisanjeOnTheListOfTasks(string taskName) {
+            var driver = GuiDriver.GetDriver();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+            bool isTaskInList = false;
+
+            foreach (var row in rows) {
+                if (row.FindElementByClassName("DataGridCell").FindElementByClassName("TextBlock").Text == taskName)
+                    isTaskInList = true;
+            }
+
+            Assert.IsFalse(isTaskInList);
+        }
+
+
     }
 }
