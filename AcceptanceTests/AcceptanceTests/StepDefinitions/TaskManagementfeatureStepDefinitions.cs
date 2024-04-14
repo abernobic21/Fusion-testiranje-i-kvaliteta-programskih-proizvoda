@@ -1,0 +1,104 @@
+using AcceptanceTests.Support;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using OpenQA.Selenium;
+using System;
+using TechTalk.SpecFlow;
+
+namespace AcceptanceTests.StepDefinitions
+{
+    [Binding]
+    public class TaskManagementfeatureStepDefinitions
+    {
+        [Given(@"A task with status (.*) exists")]
+        public void GivenATaskWithStatusNijeZapocetExists(string status)
+        {
+            var driver = GuiDriver.GetDriver();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+
+            bool taskExists = false;
+
+            foreach (var row in rows) {
+                if (row.FindElementsByClassName("DataGridCell")[7].FindElementByClassName("TextBlock").Text == status) {
+                    taskExists = true;
+                    break;
+                }
+            }
+
+            if(!taskExists) {
+                var btnAddTask = driver.FindElementByAccessibilityId("btnAddTask");
+                btnAddTask.Click();
+
+                var txtTaskName = driver.FindElementByAccessibilityId("txtTaskName");
+                txtTaskName.SendKeys(status);
+
+                var cmbPriority = driver.FindElementByAccessibilityId("cmbPriority");
+                cmbPriority.Click();
+                cmbPriority.SendKeys(Keys.ArrowDown);
+                cmbPriority.SendKeys(Keys.ArrowDown);
+                cmbPriority.SendKeys(Keys.Enter);
+
+                var txtDueDate = driver.FindElementByAccessibilityId("PART_TextBox");
+                txtDueDate.SendKeys("20. lipanj 2025. 12:00:00");
+
+                var txtTaskDescription = driver.FindElementByAccessibilityId("txtDescription");
+                txtTaskDescription.SendKeys(status);
+
+                var ltvResponsibleMembers = driver.FindElementByAccessibilityId("ltvResponsibleMembers");
+                ltvResponsibleMembers.FindElementByClassName("ListBoxItem").FindElementByClassName("TextBlock").Click();
+
+                var btnCreateTask = driver.FindElementByAccessibilityId("btnAddTask");
+                btnCreateTask.Click();
+
+            }
+        }
+
+        [When(@"I select a task with status (.*) in the List of tasks")]
+        public void WhenISelectATaskWithStatusNijeZapocetInTheListOfTasks(string status)
+        {
+            var driver = GuiDriver.GetDriver();
+
+            var dgTasks = driver.FindElementByAccessibilityId("dgTasks");
+            var rows = dgTasks.FindElementsByClassName("DataGridRow");
+
+            foreach (var row in rows) {
+                if (row.FindElementsByClassName("DataGridCell")[7].FindElementByClassName("TextBlock").Text == status) {
+                    row.Click();
+                    break;
+                }
+            }
+        }
+
+        [When(@"I click OpenTask")]
+        public void WhenIClickOpenTask()
+        {
+            var driver = GuiDriver.GetDriver();
+
+            var btnOpenTask = driver.FindElementByAccessibilityId("btnOpenTask");
+
+            btnOpenTask.Click();
+        }
+
+        [When(@"I click FinishTask")]
+        public void WhenIClickFinishTask()
+        {
+            var driver = GuiDriver.GetDriver();
+
+            var btnFinishTask = driver.FindElementByAccessibilityId("btnFinishTask");
+
+            btnFinishTask.Click();
+        }
+
+        [Then(@"I should see (.*) status in the status field")]
+        public void ThenIShouldSeeUTijekuStatusInTheStatusField(string expectedStatus)
+        {
+            var driver = GuiDriver.GetDriver();
+
+            var txtTaskStatus = driver.FindElementByAccessibilityId("txtTaskStatus");
+            string actualStatus = txtTaskStatus.Text;
+
+            Assert.AreEqual(expectedStatus, actualStatus);
+        }
+    }
+}
