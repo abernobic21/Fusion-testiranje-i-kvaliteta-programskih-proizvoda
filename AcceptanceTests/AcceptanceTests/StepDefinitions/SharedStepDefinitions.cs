@@ -64,6 +64,24 @@ namespace AcceptanceTests.StepDefinitions
 
         }
 
+        [AfterScenario("SuccessfulProjectCreation", "UpdateProjectWindow", "FailedProjectUpdate", "SuccessfulProjectUpdate", "DeleteProjectWindow", "ConfirmDeletion", "CancelDeletion", "FinishingConfirmationBoxVisibility", "CancelFinishing", Order = 0)]
+        public void DeleteAllUserProjects() 
+        {
+            var driver = GuiDriver.GetDriver();
+            var myProjectsButton = driver.FindElementByAccessibilityId("btnProjects");
+            myProjectsButton.Click();
+            var dataGrid = driver.FindElementByAccessibilityId("dgProjects");
+            var rows = dataGrid.FindElementsByClassName("DataGridRow");
+            var openProjectButton = driver.FindElementByAccessibilityId("btnOpenProject");
+            foreach (var row in rows) {
+                row.Click();
+                openProjectButton.Click();
+                var icons = driver.FindElementsByClassName("Image");
+                icons.ElementAt(2).Click();
+                var yesButton = driver.FindElementByAccessibilityId("6");
+                yesButton.Click();
+            }
+        }
     }
 
 }

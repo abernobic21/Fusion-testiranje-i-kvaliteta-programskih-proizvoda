@@ -27,7 +27,8 @@ namespace AcceptanceTests.Features
         
         private Microsoft.VisualStudio.TestTools.UnitTesting.TestContext _testContext;
         
-        private string[] _featureTags = ((string[])(null));
+        private string[] _featureTags = new string[] {
+                "ProjectUpdatingFeature"};
         
 #line 1 "ProjectUpdating.feature"
 #line hidden
@@ -48,7 +49,8 @@ namespace AcceptanceTests.Features
         public static void FeatureSetup(Microsoft.VisualStudio.TestTools.UnitTesting.TestContext testContext)
         {
             testRunner = TechTalk.SpecFlow.TestRunnerManager.GetTestRunner();
-            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "ProjectUpdating", "As a project leader,\r\nI want to update my projects", ProgrammingLanguage.CSharp, ((string[])(null)));
+            TechTalk.SpecFlow.FeatureInfo featureInfo = new TechTalk.SpecFlow.FeatureInfo(new System.Globalization.CultureInfo("en-US"), "Features", "ProjectUpdating", "As a project leader,\r\nI want to update my projects", ProgrammingLanguage.CSharp, new string[] {
+                        "ProjectUpdatingFeature"});
             testRunner.OnFeatureStart(featureInfo);
         }
         
@@ -93,31 +95,32 @@ namespace AcceptanceTests.Features
         
         public virtual void FeatureBackground()
         {
-#line 6
- #line hidden
 #line 7
-  testRunner.Given("I have logged in using my usertest username and 123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 8
-  testRunner.And("I am leading a project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.Given("I have logged in using my usertest username and 123 password", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Given ");
 #line hidden
 #line 9
-  testRunner.And("I am on a Project details screen", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.And("I am leading a project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 10
+ testRunner.And("I am on a Project details screen", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Update screen display")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject1")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProjectWindow")]
         public virtual void UpdateScreenDisplay()
         {
             string[] tagsOfScenario = new string[] {
-                    "UpdateProject1"};
+                    "UpdateProjectWindow"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Update screen display", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 12
- this.ScenarioInitialize(scenarioInfo);
+#line 13
+this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
             bool isFeatureIgnored = default(bool);
@@ -136,14 +139,14 @@ namespace AcceptanceTests.Features
             else
             {
                 this.ScenarioStart();
-#line 6
- this.FeatureBackground();
-#line hidden
-#line 13
-  testRunner.When("I click icon Update project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line 7
+this.FeatureBackground();
 #line hidden
 #line 14
-  testRunner.Then("I should see Project Updating window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.When("I click icon Update project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line hidden
+#line 15
+ testRunner.Then("I should see Project Updating window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -152,7 +155,7 @@ namespace AcceptanceTests.Features
         public virtual void InvalidProjectDetails(string txtName, string txtBudget, string txtDescription, string[] exampleTags)
         {
             string[] @__tags = new string[] {
-                    "UpdateProject2"};
+                    "FailedProjectUpdate"};
             if ((exampleTags != null))
             {
                 @__tags = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(@__tags, exampleTags));
@@ -163,8 +166,8 @@ namespace AcceptanceTests.Features
             argumentsOfScenario.Add("txtBudget", txtBudget);
             argumentsOfScenario.Add("txtDescription", txtDescription);
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Invalid project details", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 17
- this.ScenarioInitialize(scenarioInfo);
+#line 18
+this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
             bool isFeatureIgnored = default(bool);
@@ -183,20 +186,20 @@ namespace AcceptanceTests.Features
             else
             {
                 this.ScenarioStart();
-#line 6
- this.FeatureBackground();
-#line hidden
-#line 18
-  testRunner.When("I click icon Update project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line 7
+this.FeatureBackground();
 #line hidden
 #line 19
-  testRunner.And(string.Format("I edit the following: project name \"{0}\", budget \"{1}\", or description \"{2}\"", txtName, txtBudget, txtDescription), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.When("I click icon Update project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 20
-  testRunner.And("I click Save changes button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.And(string.Format("I edit the following: project name \"{0}\", budget \"{1}\", or description \"{2}\"", txtName, txtBudget, txtDescription), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 21
-  testRunner.Then("I should see an error message", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.And("I click Save changes button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 22
+ testRunner.Then("I should see an error message", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -205,105 +208,112 @@ namespace AcceptanceTests.Features
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 0")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectUpdate")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 0")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "100")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtDescription", "Moj opis2")]
         public virtual void InvalidProjectDetails_Variant0()
         {
-#line 17
- this.InvalidProjectDetails("", "100", "Moj opis2", ((string[])(null)));
+#line 18
+this.InvalidProjectDetails("", "100", "Moj opis2", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 1")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectUpdate")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 1")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "TKPPprojekt2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtDescription", "Moj opis2")]
         public virtual void InvalidProjectDetails_Variant1()
         {
-#line 17
- this.InvalidProjectDetails("TKPPprojekt2", "", "Moj opis2", ((string[])(null)));
+#line 18
+this.InvalidProjectDetails("TKPPprojekt2", "", "Moj opis2", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectUpdate")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "TKPPprojekt2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtDescription", "")]
         public virtual void InvalidProjectDetails_Variant2()
         {
-#line 17
- this.InvalidProjectDetails("TKPPprojekt2", "", "", ((string[])(null)));
+#line 18
+this.InvalidProjectDetails("TKPPprojekt2", "", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 3")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectUpdate")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 3")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "100")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtDescription", "")]
         public virtual void InvalidProjectDetails_Variant3()
         {
-#line 17
- this.InvalidProjectDetails("", "100", "", ((string[])(null)));
+#line 18
+this.InvalidProjectDetails("", "100", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 4")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectUpdate")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 4")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtDescription", "Moj Opis2")]
         public virtual void InvalidProjectDetails_Variant4()
         {
-#line 17
- this.InvalidProjectDetails("", "", "Moj Opis2", ((string[])(null)));
+#line 18
+this.InvalidProjectDetails("", "", "Moj Opis2", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Invalid project details: Variant 5")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject2")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedProjectUpdate")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "Variant 5")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtName", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtBudget", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtDescription", "")]
         public virtual void InvalidProjectDetails_Variant5()
         {
-#line 17
- this.InvalidProjectDetails("", "", "", ((string[])(null)));
+#line 18
+this.InvalidProjectDetails("", "", "", ((string[])(null)));
 #line hidden
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
         [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Update project with valid details")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "ProjectUpdating")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("UpdateProject3")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("ProjectUpdatingFeature")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("SuccessfulProjectUpdate")]
         public virtual void UpdateProjectWithValidDetails()
         {
             string[] tagsOfScenario = new string[] {
-                    "UpdateProject3"};
+                    "SuccessfulProjectUpdate"};
             System.Collections.Specialized.OrderedDictionary argumentsOfScenario = new System.Collections.Specialized.OrderedDictionary();
             TechTalk.SpecFlow.ScenarioInfo scenarioInfo = new TechTalk.SpecFlow.ScenarioInfo("Update project with valid details", null, tagsOfScenario, argumentsOfScenario, this._featureTags);
-#line 32
- this.ScenarioInitialize(scenarioInfo);
+#line 33
+this.ScenarioInitialize(scenarioInfo);
 #line hidden
             bool isScenarioIgnored = default(bool);
             bool isFeatureIgnored = default(bool);
@@ -322,21 +332,21 @@ namespace AcceptanceTests.Features
             else
             {
                 this.ScenarioStart();
-#line 6
- this.FeatureBackground();
-#line hidden
-#line 33
-  testRunner.When("I click icon Update project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
+#line 7
+this.FeatureBackground();
 #line hidden
 #line 34
-  testRunner.And("I edit the following: project name NPKprojekt, budget 5000 and description projec" +
-                        "t", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.When("I click icon Update project", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 35
-  testRunner.And("I click Save changes button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.And("I edit the following: project name NPKprojekt, budget 5000 and description projec" +
+                        "t", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 36
-  testRunner.Then("Project data window should open", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.And("I click Save changes button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+#line hidden
+#line 37
+ testRunner.Then("Project data window should open", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
