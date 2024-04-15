@@ -35,4 +35,4 @@ Scenario: Successful login
 Examples:
 	| username               | password |
 	| tester                 | tester   |
-	| sokoseb859@kravify.com | tester   |
+	| sokoseb859@kravifz.com | tester   |

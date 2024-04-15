@@ -311,16 +311,16 @@ this.SuccessfulLogin("tester", "tester", ((string[])(null)));
         }
         
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestMethodAttribute()]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Successful login: sokoseb859@kravify.com")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.DescriptionAttribute("Successful login: sokoseb859@kravifz.com")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "Login")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("successfulLogin")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "sokoseb859@kravify.com")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:username", "sokoseb859@kravify.com")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "sokoseb859@kravifz.com")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:username", "sokoseb859@kravifz.com")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:password", "tester")]
-        public virtual void SuccessfulLogin_Sokoseb859Kravify_Com()
+        public virtual void SuccessfulLogin_Sokoseb859Kravifz_Com()
         {
 #line 29
-this.SuccessfulLogin("sokoseb859@kravify.com", "tester", ((string[])(null)));
+this.SuccessfulLogin("sokoseb859@kravifz.com", "tester", ((string[])(null)));
 #line hidden
         }
     }

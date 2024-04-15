@@ -38,30 +38,13 @@ namespace AcceptanceTests.StepDefinitions
             btnLogin.Click();
         }
 
-        [Then(@"I should see Oba polja moraju biti popunjena\. error message")]
-        public void ThenIShouldSeeObaPoljaMorajuBitiPopunjena_ErrorMessage()
+        [Then(@"I should see (.*) error message")]
+        public void ThenIShouldSeeErrorMessage(string expectedMessage)
         {
             var driver = GuiDriver.GetDriver();
             var lblErrorMessage = driver.FindElementByAccessibilityId("lblMessage");
-            var expectedMessage = "Oba polja moraju biti popunjena.";
             var actualMessage = lblErrorMessage.Text;
             Assert.AreEqual(actualMessage, expectedMessage);
-        }
-
-        [When(@"I enter username tester")]
-        public void WhenIEnterUsernameTester()
-        {
-            var driver = GuiDriver.GetDriver();
-            var txtUsername = driver.FindElementByAccessibilityId("txtUsername");
-            txtUsername.SendKeys("tester");
-        }
-
-        [When(@"I enter password tester")]
-        public void WhenIEnterPasswordTester()
-        {
-            var driver = GuiDriver.GetDriver();
-            var txtPassword = driver.FindElementByAccessibilityId("txtPassword");
-            txtPassword.SendKeys("tester");
         }
 
         [Then(@"I should be redirected to the main application form")]
