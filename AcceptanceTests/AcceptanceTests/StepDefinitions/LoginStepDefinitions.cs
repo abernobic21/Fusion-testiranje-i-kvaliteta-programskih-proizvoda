@@ -39,7 +39,7 @@ namespace AcceptanceTests.StepDefinitions
         }
 
         [Then(@"I should see (.*) error message")]
-        public void ThenIShouldSeeErrorMessage(string expectedMessage)
+        public void ThenIShouldSeeLoginErrorMessage(string expectedMessage)
         {
             var driver = GuiDriver.GetDriver();
             var lblErrorMessage = driver.FindElementByAccessibilityId("lblMessage");
