@@ -69,7 +69,7 @@ namespace AcceptanceTests.StepDefinitions
             btnRegister.Click();
         }
 
-        [Then(@"I should see Korisničko ime ili email već postoje error message")]
+        [Then(@"I should see Korisničko ime ili email već postoje error message on registration window")]
         public void ThenIShouldSeeKorisnickoImeIliEmailVecPostojeErrorMessage() {
             var driver = GuiDriver.GetDriver();
 
@@ -158,7 +158,7 @@ namespace AcceptanceTests.StepDefinitions
             btnSubmitConfirmationCode.Click();
         }
 
-        [Then(@"I should see Kod nije ispravan error message")]
+        [Then(@"I should see Kod nije ispravan error message on the confirmation code window")]
         public void ThenIShouldSeeKodNijeIspravanErrorMessage() {
             var driver = GuiDriver.GetDriver();
 

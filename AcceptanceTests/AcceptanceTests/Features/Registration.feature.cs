@@ -144,7 +144,8 @@ this.ScenarioInitialize(scenarioInfo);
  testRunner.And("I click registration button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 15
- testRunner.Then("I should see Korisničko ime ili email već postoje error message", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.Then("I should see Korisničko ime ili email već postoje error message on registration w" +
+                        "indow", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();
@@ -465,7 +466,7 @@ this.ScenarioInitialize(scenarioInfo);
  testRunner.When(string.Format("I input confirmation code {0}", confirmationCode), ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 51
- testRunner.Then("I should see Kod nije ispravan error message", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
+ testRunner.Then("I should see Kod nije ispravan error message on the confirmation code window", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "Then ");
 #line hidden
             }
             this.ScenarioCleanup();

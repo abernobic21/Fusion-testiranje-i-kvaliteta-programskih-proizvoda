@@ -12,7 +12,7 @@ Scenario: Taken credentials
 	And I input password
 	And I input repeatPassword
 	And I click registration button
-	Then I should see Korisničko ime ili email već postoje error message
+	Then I should see Korisničko ime ili email već postoje error message on registration window
 
 	Examples: 
 	| username | email                        |
@@ -48,7 +48,7 @@ Scenario: Failed registration
 Scenario: Failed confirmation code
 	Given I am on the confirmation code window
 	When I input confirmation code <confirmationCode>
-	Then I should see Kod nije ispravan error message
+	Then I should see Kod nije ispravan error message on the confirmation code window
 
 	Examples: 
 	| confirmationCode |
