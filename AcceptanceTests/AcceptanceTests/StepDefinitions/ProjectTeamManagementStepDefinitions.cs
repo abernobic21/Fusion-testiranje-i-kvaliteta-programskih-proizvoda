@@ -22,12 +22,13 @@ namespace AcceptanceTests.StepDefinitions
             btnDeleteMember.Click();
         }
 
-        [Then(@"I should see the ""([^""]*)"" error message")]
-        public void ThenIShouldSeeTheErrorMessage(string errorMessage) {
+        [Then(@"I should see the ""([^""]*)"" message")]
+        public void ThenIShouldSeeTheMessage(string msg) {
             var driver = GuiDriver.GetDriver();
             var label = driver.FindElementByAccessibilityId("lblMemberDeletionWarning");
-            Assert.AreEqual(errorMessage, label.Text);
+            Assert.AreEqual(msg, label.Text);
         }
+
 
         [When(@"I select user (.*) in the Team members data grid")]
         public void WhenISelectUserRemoveUserInTheTeamMembersDataGrid(string user) {

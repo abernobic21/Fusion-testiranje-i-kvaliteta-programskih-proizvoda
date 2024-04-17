@@ -14,7 +14,7 @@ Background:
 Scenario: Removing myself from the project
 	When I select myself in the Team members data grid
 	And I click Remove member button
-	Then I should see the "Voditelj se ne može obrisati" error message	
+	Then I should see the "Voditelj se ne može obrisati" message	
 
 @RemoveTeamMember
 Scenario: Removing team member from the project
