@@ -213,14 +213,14 @@ this.FeatureBackground();
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("FeatureTitle", "MeetingCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedMeetingCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingName", "")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.4.2024.")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.12.2024.")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingDescription", "opis")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:ltvAttendees", "*")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:error", "Niste unijeli sve potrebne podatke!")]
         public virtual void InvalidMeetingDetails_()
         {
 #line 19
-this.InvalidMeetingDetails("", "16.4.2024.", "opis", "*", "Niste unijeli sve potrebne podatke!", ((string[])(null)));
+this.InvalidMeetingDetails("", "16.12.2024.", "opis", "*", "Niste unijeli sve potrebne podatke!", ((string[])(null)));
 #line hidden
         }
         
@@ -247,14 +247,14 @@ this.InvalidMeetingDetails("neispravan1", "", "opis", "*", "Niste unijeli sve po
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedMeetingCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "a")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingName", "a")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.4.2024.")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.12.2024.")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingDescription", "opis")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:ltvAttendees", "*")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:error", "Prekratki nayiv sastanka. Nayiv bi trebao biti informativan.")]
         public virtual void InvalidMeetingDetails_A()
         {
 #line 19
-this.InvalidMeetingDetails("a", "16.4.2024.", "opis", "*", "Prekratki nayiv sastanka. Nayiv bi trebao biti informativan.", ((string[])(null)));
+this.InvalidMeetingDetails("a", "16.12.2024.", "opis", "*", "Prekratki nayiv sastanka. Nayiv bi trebao biti informativan.", ((string[])(null)));
 #line hidden
         }
         
@@ -264,14 +264,14 @@ this.InvalidMeetingDetails("a", "16.4.2024.", "opis", "*", "Prekratki nayiv sast
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedMeetingCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "neispravan2")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingName", "neispravan2")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.4.2024.")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.12.2024.")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingDescription", "opis")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:ltvAttendees", "")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:error", "Niste pozvali niti jednog člana projekta!")]
         public virtual void InvalidMeetingDetails_Neispravan2()
         {
 #line 19
-this.InvalidMeetingDetails("neispravan2", "16.4.2024.", "opis", "", "Niste pozvali niti jednog člana projekta!", ((string[])(null)));
+this.InvalidMeetingDetails("neispravan2", "16.12.2024.", "opis", "", "Niste pozvali niti jednog člana projekta!", ((string[])(null)));
 #line hidden
         }
         
@@ -281,14 +281,14 @@ this.InvalidMeetingDetails("neispravan2", "16.4.2024.", "opis", "", "Niste pozva
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestCategoryAttribute("FailedMeetingCreation")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("VariantName", "neispravan3")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingName", "neispravan3")]
-        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.4.2024.")]
+        [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:PART_TextBox", "16.12.2024.")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:txtMeetingDescription", "opis")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:ltvAttendees", "tester")]
         [Microsoft.VisualStudio.TestTools.UnitTesting.TestPropertyAttribute("Parameter:error", "Na sastanak ne možete poyvati samo sebe. Odaberite barem još jednu osobu.")]
         public virtual void InvalidMeetingDetails_Neispravan3()
         {
 #line 19
-this.InvalidMeetingDetails("neispravan3", "16.4.2024.", "opis", "tester", "Na sastanak ne možete poyvati samo sebe. Odaberite barem još jednu osobu.", ((string[])(null)));
+this.InvalidMeetingDetails("neispravan3", "16.12.2024.", "opis", "tester", "Na sastanak ne možete poyvati samo sebe. Odaberite barem još jednu osobu.", ((string[])(null)));
 #line hidden
         }
         
@@ -329,8 +329,8 @@ this.FeatureBackground();
  testRunner.When("I click Add meeting button", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "When ");
 #line hidden
 #line 37
- testRunner.And("I enter parameters: meeting name ispravan, start time 16.4.2024., description opi" +
-                        "s", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
+ testRunner.And("I enter parameters: meeting name ispravan, start time 16.12.2024., description op" +
+                        "is", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");
 #line hidden
 #line 38
  testRunner.And("I select attendees *", ((string)(null)), ((TechTalk.SpecFlow.Table)(null)), "And ");

@@ -34,7 +34,7 @@ namespace AcceptanceTests.StepDefinitions
                 var listView = driver.FindElementByAccessibilityId("ltvAttendees");
 
                 txtMeetingName.SendKeys("sastanak");
-                txtStartTime.SendKeys("16.4.2024.");
+                txtStartTime.SendKeys("16.12.2024.");
                 txtDescription.SendKeys("");
 
 
