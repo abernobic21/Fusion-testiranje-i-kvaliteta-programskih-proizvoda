@@ -20,7 +20,7 @@ Scenario Outline: Invalid project details
 	When I click Create project button
 	And I do not enter one of the following: project name "<txtName>", budget "<txtBudget>", or deadline "<PART_TextBox>"
 	And I click Create project button
-	Then I should see an error message
+	Then I should see error message
 	Examples:
 	|txtName    |txtBudget  |PART_TextBox|
 	|			|100	    |1.1.2029.   |

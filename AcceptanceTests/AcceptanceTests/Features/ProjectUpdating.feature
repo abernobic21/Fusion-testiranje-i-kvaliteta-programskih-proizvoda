@@ -19,7 +19,7 @@ Scenario Outline: Invalid project details
 	When I click icon Update project
 	And I edit the following: project name "<txtName>", budget "<txtBudget>", or description "<txtDescription>"
 	And I click Save changes button
-	Then I should see an error message
+	Then I should see error message
 	Examples:
 	|txtName     |txtBudget  |txtDescription|
 	|			 |100	     |Moj opis2     |

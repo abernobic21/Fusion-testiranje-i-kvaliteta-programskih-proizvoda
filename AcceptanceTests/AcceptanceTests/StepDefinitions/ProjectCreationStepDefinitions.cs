@@ -93,5 +93,13 @@ namespace AcceptanceTests.StepDefinitions
             Assert.IsTrue(firstRowExists == true);
         }
 
+        [Then(@"I should see error message")]
+        public void ThenIShouldSeeErrorMessage() {
+            var driver = GuiDriver.GetDriver();
+            bool isMessageDisplayed = driver.FindElementByAccessibilityId("lblExceptionMessage") != null;
+            Assert.IsTrue(isMessageDisplayed == true);
+        }
+
+
     }
 }
