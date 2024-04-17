@@ -24,17 +24,17 @@ Scenario Outline: Invalid meeting details
 	Then I should see an <error> exception message
 Examples:
 	| txtMeetingName | PART_TextBox | txtMeetingDescription | ltvAttendees | error                                                                     |
-	|                | 16.4.2024.   | opis                  | *            | Niste unijeli sve potrebne podatke!                                       |
+	|                | 16.12.2024.   | opis                  | *            | Niste unijeli sve potrebne podatke!                                       |
 	| neispravan1    |              | opis                  | *            | Niste unijeli sve potrebne podatke!                                       |
-	| a              | 16.4.2024.   | opis                  | *            | Prekratki nayiv sastanka. Nayiv bi trebao biti informativan.              |
-	| neispravan2    | 16.4.2024.   | opis                  |              | Niste pozvali niti jednog člana projekta!                                 |
-	| neispravan3    | 16.4.2024.   | opis                  | tester       | Na sastanak ne možete poyvati samo sebe. Odaberite barem još jednu osobu. |
+	| a              | 16.12.2024.   | opis                  | *            | Prekratki nayiv sastanka. Nayiv bi trebao biti informativan.              |
+	| neispravan2    | 16.12.2024.   | opis                  |              | Niste pozvali niti jednog člana projekta!                                 |
+	| neispravan3    | 16.12.2024.   | opis                  | tester       | Na sastanak ne možete poyvati samo sebe. Odaberite barem još jednu osobu. |
 
 
 @SuccessfulMeetingCreation
 Scenario: Correct meeting details
 	When I click Add meeting button
-	And I enter parameters: meeting name ispravan, start time 16.4.2024., description opis
+	And I enter parameters: meeting name ispravan, start time 16.12.2024., description opis
 	And I select attendees *
 	And I click Add meeting button
 	Then I should see the Meetings window
