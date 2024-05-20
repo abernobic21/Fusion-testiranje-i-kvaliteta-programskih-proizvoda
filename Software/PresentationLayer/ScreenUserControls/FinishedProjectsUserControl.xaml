@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="PresentationLayer.ScreenUserControls.FinishedProjectsUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayer.ScreenUserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Loaded="UserControl_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition Height="3*"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Label Content="Moji završeni projekti" Grid.ColumnSpan="2" Style="{StaticResource NormalFontStyle}" FontSize="32" Margin="50,0,20,0"/>
+        <DataGrid x:Name="dgFinishedProjects" Grid.Row="1" Grid.Column="1" Style="{StaticResource DataGridStyle}" ColumnWidth="*" IsReadOnly="True"/>
+        <Button x:Name="btnOpenFinishedProject" Grid.Row="2" Grid.Column="1" Style="{StaticResource ButtonStyle}" Content="Otvori " HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,10,0,0" Click="btnOpenFinishedProject_Click"/>
+    </Grid>
+</UserControl>

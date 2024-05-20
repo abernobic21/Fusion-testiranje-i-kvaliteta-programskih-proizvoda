@@ -1,0 +1,96 @@
+﻿<UserControl x:Class="PresentationLayer.ScreenUserControls.ProfileUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayer.ScreenUserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800" Loaded="UserControl_Loaded">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="50"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <Label Content="Moj profil" Style="{StaticResource NormalFontStyle}" FontSize="32" Margin="50,0,50,0" />
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Column="1">
+            <Label DockPanel.Dock="Top" Content="Moji aktualni projekti:" Style="{StaticResource NormalFontStyle}" Margin="10,20,50,0"/>
+                <DataGrid x:Name="dgCurrentProjects" IsReadOnly="True" ColumnWidth="*" Style="{StaticResource DataGridStyle}" Margin="10,10,50,20" />
+        </DockPanel>
+
+        <DockPanel Grid.Column="1" Grid.Row="1">
+            <Label DockPanel.Dock="Top" Content="Moji završeni projekti:" Style="{StaticResource NormalFontStyle}" Margin="10,20,50,0"/>
+                <DataGrid x:Name="dgFinishedProjects" IsReadOnly="True" ColumnWidth="*" Style="{StaticResource DataGridStyle}" Margin="10,10,50,50" />
+        </DockPanel>
+
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="5*"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Label Content="Email: " Style="{StaticResource NormalFontStyle}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,10,20"/>
+                <Label x:Name="lblEmail" Content="Email: "  Style="{StaticResource NormalFontStyle}" FontWeight="Normal" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,20"  Grid.Column="1"/>
+
+                <Label Content="Korisničko ime: " Style="{StaticResource NormalFontStyle}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,0,10,0" Grid.Row="1"/>
+                <Label x:Name="lblUsername" Content="Korisničko ime: "  Style="{StaticResource NormalFontStyle}" FontWeight="Normal" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="1"  Grid.Column="1"/>
+                <TextBox x:Name="txtUsername" MaxLength="30" HorizontalAlignment="Left" VerticalAlignment="Top" Grid.Row="1"  Grid.Column="1" Width="150" Margin="0,5,0,0" Visibility="Hidden" FontSize="16" />
+
+                <Button x:Name="btnChangeUsername" Grid.ColumnSpan="2" Content="Promijeni ime" Style="{StaticResource ButtonStyle}" Grid.Row="1" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,60,0,0" Click="btnChangeUsername_Click"/>
+
+                <Button x:Name="btnCancel" Content="Odustani" Style="{StaticResource ButtonStyle}" Grid.Row="1" Visibility="Hidden" VerticalAlignment="Top" HorizontalAlignment="Right" Margin="0,60,20,0" Click="Cancel_Click"/>
+                
+                
+                <Button x:Name="btnSaveUsername" Content="Spremi" Style="{StaticResource ButtonStyle}" Width="100" Height="40" Grid.Row="1" Grid.Column="1" Visibility="Hidden" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="20,60,0,0" Click="btnSaveUsername_Click"/>
+                <Label x:Name="lblSaveUsername" Style="{StaticResource NormalFontStyle}" Grid.Row="1" Grid.ColumnSpan="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="140,110,0,0" FontWeight="Normal"/>
+            </Grid>
+            
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="3*"/>
+                    <RowDefinition Height="4*"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Top">
+                    <TextBlock TextWrapping="Wrap" VerticalAlignment="Center" Width="250" Style="{StaticResource NormalFontStyleTextBlock}">
+                Želim da me drugi korisnici mogu dodavati u projekte
+                    </TextBlock>
+                    <CheckBox x:Name="cbxOpenProfile" VerticalAlignment="Center" Click="cbxOpenProfile_Click"/>
+                </StackPanel>
+
+                <Label  Grid.Row="1" Content="Nova lozinka:" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource NormalFontStyle}" Margin="0,0,10,0"/>
+                <PasswordBox  x:Name="txtNewPassword" Grid.Row="1"  Grid.Column="1" MaxLength="500" VerticalAlignment="Center" HorizontalAlignment="Left" Width="150" Margin="10,0,0,0" FontSize="16"/>
+
+                <Label  Grid.Row="1" Content="Potvrdi lozinku:" VerticalAlignment="Bottom" HorizontalAlignment="Right" Style="{StaticResource NormalFontStyle}" Margin="0,0,10,0"/>
+                <PasswordBox x:Name="txtConfirmNewPassword" Grid.Row="1"  Grid.Column="1"  MaxLength="500" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="150" Margin="10,0,0,0" FontSize="16"/>
+
+
+                <Button x:Name="btnSavePassword"  Content="Spremi" Grid.Row="2" Grid.ColumnSpan="2" VerticalAlignment="Top" HorizontalAlignment="Center"   Style="{StaticResource ButtonStyle}" Margin="0,30,0,0" Click="btnSavePassword_Click"/>
+                <Label x:Name="lblSavePassword"  Grid.Row="2" Grid.ColumnSpan="2" VerticalAlignment="Top"  HorizontalAlignment="Center" Style="{StaticResource NormalFontStyle}" Margin="0,70,0,0" FontWeight="Normal"/>
+            </Grid>
+
+        </Grid>
+    </Grid>
+</UserControl>

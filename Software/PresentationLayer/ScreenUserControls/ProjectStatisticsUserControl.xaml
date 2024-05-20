@@ -1,0 +1,37 @@
+﻿<UserControl x:Class="PresentationLayer.ScreenUserControls.ProjectStatisticsUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:lvc="clr-namespace:LiveCharts.Wpf;assembly=LiveCharts.Wpf"
+             xmlns:local="clr-namespace:PresentationLayer.ScreenUserControls"
+             xmlns:gif="http://wpfanimatedgif.codeplex.com"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+            
+             Loaded="UserControl_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="45*"/>
+            <ColumnDefinition Width="55*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="10*"/>
+            <RowDefinition Height="70*"/>
+            <RowDefinition Height="10*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
+            <UserControl x:Name="btnBack" Width="50" Height="50" VerticalAlignment="Center" MouseLeftButtonDown="btnReturn_Click" Margin="50,0,20,0"/>
+            <Label Content="Statistika"  VerticalAlignment="Center" Style="{StaticResource NormalFontStyle}" FontSize="32" />
+        </StackPanel>
+       
+        <Label Content="Završenost zadataka" Grid.Row="1" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource NormalFontStyle}" FontSize="16" Margin="50,0,0,0"/>
+        <Label Content="Rast troškova" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center" Style="{StaticResource NormalFontStyle}" FontSize="16" Margin="100,0,0,0"/>
+        <Image gif:ImageBehavior.AnimatedSource="../Gifs/LoadingGif.gif" Grid.Row="2" Width="80"/>
+        <Image gif:ImageBehavior.AnimatedSource="../Gifs/LoadingGif.gif" Grid.Row="2" Grid.Column="1" Width="80"/>
+        <lvc:PieChart Name="chtPieChart" DisableAnimations="True" Grid.Column="0" Grid.Row="2" Margin="100,100,100,100" Series="{Binding seriesCollection}" Hoverable="False" Background="White" Focusable="False" Visibility="Hidden" Loaded="chtPieChart_Loaded" />
+        <lvc:CartesianChart x:Name="chtLineChart" DisableAnimations="True" TooltipTimeout="0" Grid.Column="1" Grid.Row="2" Margin="100,100,100,100" Visibility="Hidden" Background="White" Hoverable="False" Loaded="chtLineChart_Loaded"/>
+       
+    </Grid>
+</UserControl>

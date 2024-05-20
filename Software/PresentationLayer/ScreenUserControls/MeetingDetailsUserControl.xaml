@@ -1,0 +1,45 @@
+﻿<UserControl x:Class="PresentationLayer.ScreenUserControls.MeetingDetailsUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:PresentationLayer.ScreenUserControls"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800"
+             Loaded="UserControl_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition />
+            <RowDefinition Height="6*"/>
+            <RowDefinition/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal">
+            <UserControl x:Name="btnBack" Width="50" Height="50" VerticalAlignment="Top" MouseLeftButtonDown="btnBack_MouseLeftButtonDown" Margin="50, 0,20,0"/>
+            <Label x:Name="lblMeetingName" Content="Naziv sastanka: " Style="{StaticResource NormalFontStyle}" FontSize="32" />
+        </StackPanel>
+        <Grid Grid.Row="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="2*"/>
+                <RowDefinition Height="3*"/>
+            </Grid.RowDefinitions>
+            <Label x:Name="lblMeetingHoldingTime" Content="Vrijeme početka: " Style="{StaticResource NormalFontStyle}" Grid.Row="0" Margin="50,0,0,0"/>
+            <Label Content="Opis sastanka:" Style="{StaticResource NormalFontStyle}" Grid.Row="1" Grid.Column="0" Margin="50,0,0,0"/>
+            <TextBox x:Name="txtMeetingDescription" Grid.Row="1" MaxLength="255" Margin="50,25,25,0" TextWrapping="Wrap" AcceptsReturn="True" />
+            <Label Content="Evidentiraj članove:" Style="{StaticResource NormalFontStyle}" Grid.Row="2" Grid.Column="0" Margin="50,0,0,0"/>
+            <ListView x:Name="ltvAttendees" SelectionMode="Multiple" Grid.Row="2" Margin="50,25,25,0"/>
+        </Grid>
+        <Label Content="Zapisnik:" Style="{StaticResource NormalFontStyle}" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,0,0,0"/>
+        <TextBox x:Name="txtMeetingRecord" Grid.Row="1" Grid.Column="1" Margin="10,25,50,0" TextWrapping="Wrap" AcceptsReturn="True"/>
+        <StackPanel Orientation="Horizontal" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Right" Margin="0,0,50,0">
+            
+            <Button x:Name="btnSave" Content="Spremi promjene" Style="{StaticResource ButtonStyle}" Width="125" Height="35" Margin="0,0,15,0" Click="btnSave_Click"/>
+            <Button x:Name="btnFinishMeeting" Content="Završi sastanak" Style="{StaticResource ButtonStyle}" Width="125" Height="35" Click="btnFinishMeeting_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

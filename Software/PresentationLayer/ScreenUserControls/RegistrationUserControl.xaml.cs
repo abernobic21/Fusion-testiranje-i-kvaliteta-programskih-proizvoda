@@ -1,0 +1,175 @@
+﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Exceptions;
+using EntitiesLayer;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace PresentationLayer.ScreenUserControls
+{
+    /// <summary>
+    /// Interaction logic for RegistrationUserControl.xaml
+    /// <Author> Gabriel Vesel </Author>
+    /// </summary>
+    public partial class RegistrationUserControl : UserControl
+    {
+        private RegistrationController registrationUserControl;
+        private User user;
+        public RegistrationUserControl()
+        {
+            InitializeComponent();
+            registrationUserControl = new RegistrationController(new Sha256PasswordEncrypter());
+        }
+
+        private void btnRegister_Click(object sender, RoutedEventArgs e)
+        {
+            bool isDataValid = ValidateData();
+
+            if(isDataValid)
+            {
+                spPrivacyPolicy.Visibility = Visibility.Collapsed;
+                user = new User()
+                {
+                    Username = txtUsername.Text,
+                    Email = txtEmail.Text,
+                    Password = txtPassword.Password
+                };
+                try
+                {
+                    if (registrationUserControl.BeginRegistration(user))
+                    {
+                        ChangeUIDisplay();
+                    }
+                    else
+                    {
+                        lblWarning.Content = "Korisničko ime ili email već postoje";
+                        lblWarning.Visibility = Visibility.Visible;
+                    }
+                }
+                catch (EmailException ex)
+                {
+                    MessageBox.Show(ex.Info, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+
+            }
+        }
+
+        private bool ValidateData()
+        {
+
+            if (txtUsername.Text == "" || txtEmail.Text == "" || txtPassword.Password == "" || txtPassword2.Password == "")
+            {
+                lblWarning.Content = "Ispunite sva polja";
+                lblWarning.Visibility = Visibility.Visible;
+                return false;
+            }
+
+            if (txtPassword.Password != txtPassword2.Password)
+            {
+                lblWarning.Content = "Lozinke moraju biti iste";
+                lblWarning.Visibility = Visibility.Visible;
+                return false;
+            }
+
+            Regex regexUsername = new Regex(@"^[a-zA-Z0-9]+$");
+            if(!regexUsername.IsMatch(txtUsername.Text))
+            {
+                lblWarning.Content = "Korisničko ime može sadržavati samo slova i brojeve";
+                lblWarning.Visibility = Visibility.Visible;
+                return false;
+            }
+            
+            Regex regexMail = new Regex(@"^[\w-.]+@([\w-]+.)+[\w-]+$");
+            if (!regexMail.IsMatch(txtEmail.Text))
+            {
+                lblWarning.Content = "Mail mora biti u formatu naziv@server.domena";
+                lblWarning.Visibility = Visibility.Visible;
+                return false;
+            }
+
+            return true;
+        }
+
+        private void ChangeUIDisplay()
+        {
+            lblUsername.Visibility = Visibility.Hidden;
+            lblEmail.Visibility = Visibility.Hidden;
+            lblPassword.Visibility = Visibility.Hidden;
+            lblPassword2.Visibility = Visibility.Hidden;
+            txtUsername.Visibility = Visibility.Hidden;
+            txtEmail.Visibility = Visibility.Hidden;
+            txtPassword.Visibility = Visibility.Hidden;
+            txtPassword2.Visibility = Visibility.Hidden;
+            btnRegister.Visibility = Visibility.Hidden;
+            lblWarning.Visibility = Visibility.Hidden;
+            btnCancel.Visibility = Visibility.Hidden;
+
+            lblHeading.Content = "Poslali smo verifikacijski kod na Vašu e-mail adresu!";
+            lblCode.Visibility = Visibility.Visible;
+            txtConfirmationCode.Visibility = Visibility.Visible;
+            btnSubmitConfirmationCode.Visibility = Visibility.Visible;
+            btnCancelCode.Visibility = Visibility.Visible;
+        }
+
+        private void btnSubmitConfirmationCode_Click(object sender, RoutedEventArgs e)
+        {
+            if(registrationUserControl.FinishRegistration(txtConfirmationCode.Text, user))
+            {
+                LoginUserControl loginUserControl = new LoginUserControl();
+                MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+                mainWindow.contentControl.Content = loginUserControl;
+
+            }
+            else
+            {
+                lblWarning.Content = "Kod nije ispravan";
+                lblWarning.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            LoginUserControl loginUserControl = new LoginUserControl();
+            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            mainWindow.contentControl.Content = loginUserControl;
+        }
+
+        private void lblPolicy_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            string directory = AppDomain.CurrentDomain.BaseDirectory;
+            string path = System.IO.Path.Combine(directory, "PDFs", "Politika_privatnosti.pdf");
+            try
+            {
+                Process.Start(path);
+            }
+            catch
+            {
+                MessageBox.Show("Neuspješno otvaranje datoteke");
+            }
+        }
+
+        private void lblPolicy_MouseEnter(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Hand;
+        }
+
+        private void lblPolicy_MouseLeave(object sender, MouseEventArgs e)
+        {
+            this.Cursor = Cursors.Arrow;
+        }
+    }
+}
