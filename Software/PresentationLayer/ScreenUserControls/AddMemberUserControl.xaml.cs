@@ -28,16 +28,12 @@ namespace PresentationLayer.ScreenUserControls
     public partial class AddMemberUserControl : UserControl
     {
         private Project SelectedProject;
-        public AddMemberUserControl(Project selectedProject)
-        {
+        public AddMemberUserControl(Project selectedProject) {
             InitializeComponent();
-
             SelectedProject = selectedProject;
-
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e)
-        {
+        private void UserControl_Loaded(object sender, RoutedEventArgs e) {
             LoadAllTeamMembers();
             btnBack.Content = new BackButton();
         }
@@ -74,22 +70,17 @@ namespace PresentationLayer.ScreenUserControls
             lblMessage.Content = message;
         }
 
-        private bool isInvitationSent(int userId, int projectId)
-        {
+        private bool isInvitationSent(int userId, int projectId) {
             var teamMemberService = new TeamMemberService();
             TeamMember teamMember = teamMemberService.GetTeamMember(userId, projectId);
             if(teamMember != null)
             {
                 return true;
             }
-            else
-            {
-                return false;
-            }
+            return false;
         }
 
-        private void SendEmail(string email, string projectName)
-        {
+        private void SendEmail(string email, string projectName) {
             ProjectTeamEmailContentGenerator registrationEmailContentGenerator = new ProjectTeamEmailContentGenerator(projectName);
             EmailSender emailSender = new EmailSender(registrationEmailContentGenerator);
             try
@@ -102,40 +93,59 @@ namespace PresentationLayer.ScreenUserControls
             }
         }
 
-
-
-        private void LoadAllTeamMembers()
-        {
+        private void LoadAllTeamMembers() {
             var teamMemberService = new TeamMemberService();
             dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
             ChangeTeamMembersDataGridColumnHeaders();
         }
 
-        private void ChangeTeamMembersDataGridColumnHeaders()
-        {
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "UserId").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectId").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "InviteAccepted").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectRoleId").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "Assignees").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "Attendees").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").Visibility = Visibility.Hidden;
-
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "User").DisplayIndex = 0;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectRole").DisplayIndex = 1;
-
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "User").Header = "Korisničko ime";
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectRole").Header = "Uloga";
-
+        private void ChangeTeamMembersDataGridColumnHeaders() {
+            HideHeaders();
+            ChangeHeadersIndexes();
+            RenameHeaders();
         }
 
-        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
+        private void HideHeaders() {
+            var headersToHide = new List<string> { "UserId", "ProjectId", "InviteAccepted", "ProjectRoleId", "Assignees", "Attendees", "Project" };
+            foreach (var header in headersToHide) {
+                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == header);
+                if (column != null) {
+                    column.Visibility = Visibility.Hidden;
+                }
+            }
+        }
+
+        private void ChangeHeadersIndexes() {
+            var headerIndexes = new Dictionary<string, int> {
+                { "User", 0 },
+                { "ProjectRole", 1 }
+            };
+            foreach (var index in headerIndexes) {
+                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
+                if (column != null) {
+                    column.DisplayIndex = index.Value;
+                }
+            }
+        }
+
+        private void RenameHeaders() {
+            var headerMappings = new Dictionary<string, string> {
+                { "User", "Korisničko ime" },
+                { "ProjectRole", "Uloga" }
+            };
+            foreach (var mapping in headerMappings) {
+                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
+                if (column != null) {
+                    column.Header = mapping.Value;
+                }
+            }
+        }
+
+        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {
             try
             { 
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-
                 mainUserControl.contentControl.Content = new ProjectDetailsUserControl(SelectedProject);
             }
             catch (Exception ex)
