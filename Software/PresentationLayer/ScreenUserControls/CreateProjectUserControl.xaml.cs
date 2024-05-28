@@ -34,12 +34,12 @@ namespace PresentationLayer.ScreenUserControls {
             btnBack.Content = new BackButton();
         }
         private void dpDeadline_Loaded(object sender, RoutedEventArgs e) {
-            DatePicker datePicker = sender as DatePicker;
-            if (datePicker != null) {
-                datePicker.BlackoutDates.Add(new CalendarDateRange(
-                    new DateTime(1, 1, 1),
-                    DateTime.Today.AddDays(-1)));
+            if (!(sender is DatePicker datePicker)) {
+                return;
             }
+            DateTime minDate = new DateTime(1, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+            DateTime maxDate = DateTime.SpecifyKind(DateTime.Today.AddDays(-1), DateTimeKind.Utc);
+            datePicker.BlackoutDates.Add(new CalendarDateRange(minDate, maxDate));
         }
         private void btnCreateProject_Click(object sender, RoutedEventArgs e) {
             try {
@@ -49,67 +49,70 @@ namespace PresentationLayer.ScreenUserControls {
                 lblExceptionMessage.Content = ex.Info;
                 return;
             }
-
-            Project project = new Project {
-                Name= txtName.Text,
-                Description= txtDescription.Text,
+            ProjectService projectService = new ProjectService();
+            TeamMember projectLeader = BuildProjectLeader();
+            Project project = BuildProject();
+            project.TeamMembers.Add(projectLeader);
+            projectService.AddProject(project);
+            ChangeScreen();
+        }
+        private Project BuildProject() {
+            return new Project {
+                Name = txtName.Text,
+                Description = txtDescription.Text,
                 Budget = decimal.Parse(txtBudget.Text),
                 Deadline = dpDeadline.SelectedDate.Value.Date,
                 StartDate = DateTime.Now.Date
             };
-
+        }
+        private TeamMember BuildProjectLeader() {
             ProjectRoleService projectRoleService = new ProjectRoleService();
-            TeamMember projectLeader = new TeamMember {
+            return new TeamMember {
                 InviteAccepted = true,
                 User = Authenticator.LoggedInUser,
-                ProjectRole = projectRoleService.GetProjectLeaderRole()
+                ProjectRole = projectRoleService.GetProjectLeaderRole(),
             };
-            project.TeamMembers.Add(projectLeader);
-
-            ProjectService projectService = new ProjectService();
-
-            projectService.AddProject(project);
-           
-            ChangeScreen();
         }
 
         private void ValidateProjectData() {
-            bool dataEntered = true;
-
-            if (txtName.Text == "")
-                dataEntered = false;    
-            else if (txtBudget.Text == "")
-                dataEntered = false;
-            else if (dpDeadline.SelectedDate == null) 
-                dataEntered = false;
-
-            if (!dataEntered) {
+            if (txtName.Text == "" || txtBudget.Text == "" || dpDeadline.SelectedDate == null) {
                 throw new ValidationException("Niste unijeli sve potrebne podatke!");
-            }  
+            }
         }
 
         private void txtBudget_PreviewTextInput(object sender, TextCompositionEventArgs e) {
-            DecimalUpDown textBox = sender as DecimalUpDown;
-            if (!char.IsDigit(e.Text, e.Text.Length - 1) && e.Text != ".") {
-                e.Handled = true;
-            } else if (e.Text == "." && textBox.Text.Contains(".")) {
+            if (sender is DecimalUpDown textBox && (IsInvalidInput(e, textBox) || ExceedsMaxValue(e, textBox))) {
                 e.Handled = true;
             }
-            string newText = textBox.Text.Insert(textBox.Text.Length, e.Text);
+        }
 
-            if (decimal.TryParse(newText, out decimal newValue)) {
-                if (newValue > textBox.Maximum) {
-                    e.Handled = true;
-                }
-            } else {
-                e.Handled = true;
+        private bool IsInvalidInput(TextCompositionEventArgs e, DecimalUpDown textBox) {
+            if (!char.IsDigit(e.Text, e.Text.Length - 1) && e.Text != ".") {
+                return true;
             }
+            if (e.Text == "." && textBox.Text.Contains(".")) {
+                return true;
+            }
+            return false;
+        }
+
+        private bool ExceedsMaxValue(TextCompositionEventArgs e, DecimalUpDown textBox) {
+            string newText = textBox.Text.Insert(textBox.Text.Length, e.Text);
+            if (TryParseDecimal(newText, out decimal newValue)) {
+                return newValue > textBox.Maximum;
+            }
+            return true;
+        }
+
+        private bool TryParseDecimal(string text, out decimal value) {
+            return decimal.TryParse(text, out value);
         }
 
         private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             ChangeScreen();
         }
+
         private void ChangeScreen() {
             MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
             try {
