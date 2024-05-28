@@ -71,7 +71,11 @@
                 </Grid.RowDefinitions>
                 <Label x:Name="lblComment" Style="{StaticResource NormalFontStyle}" Content="Komentar" VerticalAlignment="Bottom" Margin="50,0,0,0"/>
                 <DockPanel Grid.Row="2">
-                    <Button x:Name="btnAddComment" Content="Dodaj komentar" Style="{StaticResource ButtonStyle}" DockPanel.Dock="Right" Height="40" Margin="20,10,50,0" Click="btnAddComment_Click"/>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Vertical">
+                        <Button x:Name="btnAddComment" Content="Dodaj komentar" Style="{StaticResource ButtonStyle}"  Height="40" Margin="20,10,50,0" Click="btnAddComment_Click"/>
+                        <Label x:Name="lblMessage" HorizontalAlignment="Center" Style="{StaticResource NormalFontStyle}" FontWeight="Normal"  Margin="20,10,50,0" Content="Upišite komentar" Visibility="Hidden"/>
+                    </StackPanel>
+                   
                     <TextBox x:Name="txtComment"  MaxLength="255" TextWrapping="Wrap" AcceptsReturn="True" FontSize="16" DockPanel.Dock="Left" Margin="50,5,20,5"/>
                 </DockPanel>
             </Grid>

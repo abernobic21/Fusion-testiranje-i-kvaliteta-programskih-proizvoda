@@ -136,6 +136,12 @@ namespace PresentationLayer.ScreenUserControls
                 var progressCommentService = new ProgressCommentService();
                 progressCommentService.AddProgressComment(progressComment);
                 LoadComments();
+				lblMessage.Visibility = Visibility.Hidden;
+			}
+            else
+            {
+                lblMessage.Foreground = Brushes.DarkRed;
+				lblMessage.Visibility = Visibility.Visible;
             }
         }
         private void btnStartTask_Click(object sender, RoutedEventArgs e)
