@@ -92,11 +92,17 @@ namespace PresentationLayer.ScreenUserControls {
             DecimalUpDown textBox = sender as DecimalUpDown;
             if (!char.IsDigit(e.Text, e.Text.Length - 1) && e.Text != ".") {
                 e.Handled = true;
-            } 
-            else if (e.Text == ".") {
-                if (textBox.Text.Contains(".")) {
+            } else if (e.Text == "." && textBox.Text.Contains(".")) {
+                e.Handled = true;
+            }
+            string newText = textBox.Text.Insert(textBox.Text.Length, e.Text);
+
+            if (decimal.TryParse(newText, out decimal newValue)) {
+                if (newValue > textBox.Maximum) {
                     e.Handled = true;
                 }
+            } else {
+                e.Handled = true;
             }
         }
 
