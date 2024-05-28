@@ -42,51 +42,59 @@ namespace PresentationLayer.ScreenUserControls {
                 lblExceptionMessage.Content = ex.Info;
                 return;
             }
+            ProjectService projectService = new ProjectService();
+            Project updatedProject = BuildUpdatedProject();
+            projectService.UpdateProject(updatedProject);
+            ChangeSelectedProjectData(updatedProject);
+            Return();
+        }
 
-
-            Project updatedProject = new Project {
+        private Project BuildUpdatedProject() {
+            return new Project {
                 Id = SelectedProject.Id,
                 Name = txtName.Text,
                 Description = txtDescription.Text,
                 Budget = decimal.Parse(txtBudget.Text),
             };
-            ProjectService projectService = new ProjectService();
-            projectService.UpdateProject(updatedProject);
+        }
+
+        private void ChangeSelectedProjectData(Project updatedProject) {
             SelectedProject.Name = updatedProject.Name;
             SelectedProject.Description = updatedProject.Description;
             SelectedProject.Budget = updatedProject.Budget;
-            Return();
         }
 
         private void txtBudget_PreviewTextInput(object sender, TextCompositionEventArgs e) {
-            DecimalUpDown textBox = sender as DecimalUpDown;
-            if (!char.IsDigit(e.Text, e.Text.Length - 1) && e.Text != ".") {
-                e.Handled = true;
-            } else if (e.Text == "." && textBox.Text.Contains(".")) {
-                e.Handled = true;
-            }
-            string newText = textBox.Text.Insert(textBox.Text.Length, e.Text);
-
-            if (decimal.TryParse(newText, out decimal newValue)) {
-                if (newValue > textBox.Maximum) {
-                    e.Handled = true;
-                }
-            } else {
+            if (sender is DecimalUpDown textBox && (IsInvalidInput(e, textBox) || ExceedsMaxValue(e, textBox))) {
                 e.Handled = true;
             }
         }
 
         private void ValidateProjectData() {
-            bool dataEntered = true;
-
-            if (txtName.Text == "")
-                dataEntered = false;
-            else if (txtBudget.Text == "")
-                dataEntered = false;
-
-            if (!dataEntered) {
+            if (txtName.Text == "" || txtBudget.Text == "") {
                 throw new ValidationException("Niste unijeli sve potrebne podatke!");
             }
+        }
+        private bool IsInvalidInput(TextCompositionEventArgs e, DecimalUpDown textBox) {
+            if (!char.IsDigit(e.Text, e.Text.Length - 1) && e.Text != ".") {
+                return true;
+            }
+            if (e.Text == "." && textBox.Text.Contains(".")) {
+                return true;
+            }
+            return false;
+        }
+
+        private bool ExceedsMaxValue(TextCompositionEventArgs e, DecimalUpDown textBox) {
+            string newText = textBox.Text.Insert(textBox.Text.Length, e.Text);
+            if (TryParseDecimal(newText, out decimal newValue)) {
+                return newValue > textBox.Maximum;
+            }
+            return true;
+        }
+
+        private bool TryParseDecimal(string text, out decimal value) {
+            return decimal.TryParse(text, out value);
         }
 
         private void Return() {
@@ -99,8 +107,7 @@ namespace PresentationLayer.ScreenUserControls {
             }
         }
 
-        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
+        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {
             Return();
         }
     }
