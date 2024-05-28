@@ -42,36 +42,36 @@ namespace PresentationLayer.ScreenUserControls
             btnBack.Content = new BackButton();
         }
 
-        private void btnAddMember_Click(object sender, RoutedEventArgs e)
-        {
-
+        private void btnAddMember_Click(object sender, RoutedEventArgs e) {
             var userService = new UserService();
             User user = userService.GetUserByUsername(txtUsername.Text);
 
-            if(user != null && user.Username == txtUsername.Text && user.OpenProfile == true)
-            {
-
-                if (isInvitationSent(user.Id, SelectedProject.Id))
-                {
-                    lblMessage.Foreground = Brushes.DarkRed;
-                    lblMessage.Content = "Korisnik je već pozvan!";
-                }
-                else
-                {
-                    var teamMemberService = new TeamMemberService();
-                    teamMemberService.AddTeamMember(user, SelectedProject);
-                    lblMessage.Foreground = Brushes.DarkGreen;
-                    lblMessage.Content = "Zahtjev poslan!";
-                    SendEmail(user.Email, SelectedProject.Name);
-                }
-
+            if (user == null || user.Username != txtUsername.Text) {
+                ShowErrorMessage("Korisnik ne postoji!");
+                return;
             }
-            else
-            {
-                lblMessage.Foreground = Brushes.DarkRed;
-                lblMessage.Content = "Korisnik ne postoji!";
+            if (!user.OpenProfile) {
+                ShowErrorMessage("Korisnik ne prima zahtjeve!");
+                return;
             }
+            if (isInvitationSent(user.Id, SelectedProject.Id)) {
+                ShowErrorMessage("Korisnik je već pozvan!");
+                return;
+            }
+            var teamMemberService = new TeamMemberService();
+            teamMemberService.AddTeamMember(user, SelectedProject);
+            ShowSuccessMessage("Zahtjev poslan!");
+            SendEmail(user.Email, SelectedProject.Name);
+        }
 
+        private void ShowErrorMessage(string message) {
+            lblMessage.Foreground = Brushes.DarkRed;
+            lblMessage.Content = message;
+        }
+
+        private void ShowSuccessMessage(string message) {
+            lblMessage.Foreground = Brushes.DarkGreen;
+            lblMessage.Content = message;
         }
 
         private bool isInvitationSent(int userId, int projectId)
