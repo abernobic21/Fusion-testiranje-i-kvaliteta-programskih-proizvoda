@@ -35,7 +35,7 @@
 
         <TextBox Grid.Column="2" Grid.Row="1" x:Name="txtName" MaxLength="50" HorizontalAlignment="Left" TextWrapping="NoWrap" VerticalAlignment="Center" Width="300" Height="25" FontSize="16" Padding="1" Margin="10,0,0,0"/>
         <TextBox Grid.Column="2" Grid.Row="2" x:Name="txtDescription" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" TextWrapping="Wrap" AcceptsReturn="True" FontSize="16" Padding="1" Margin="10,10,0,0"/>
-        <xmlToolkit:DecimalUpDown Grid.Column="2" Grid.Row="3" x:Name="txtBudget" HorizontalAlignment="Left" VerticalAlignment="Center" Width="250" Height="25" FontSize="16" Padding="1" Margin="10,0,0,0" TextAlignment="Left" PreviewTextInput="txtBudget_PreviewTextInput"/>
+        <xmlToolkit:DecimalUpDown Grid.Column="2" Grid.Row="3" x:Name="txtBudget" HorizontalAlignment="Left" VerticalAlignment="Center" Width="250" Height="25" FontSize="16" Padding="1" Margin="10,0,0,0" TextAlignment="Left" Minimum="0" Maximum="99999999" PreviewTextInput="txtBudget_PreviewTextInput"/>
 
         <StackPanel Orientation="Horizontal" Grid.Row="4"  Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" >
             <Button x:Name="btnUpdateProject" Style="{StaticResource ButtonStyle}" Content="Spremi promjene" Click="btnUpdateProject_Click" />
