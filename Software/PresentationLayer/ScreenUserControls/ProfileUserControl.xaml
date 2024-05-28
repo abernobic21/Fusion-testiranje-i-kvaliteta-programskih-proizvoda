@@ -81,10 +81,10 @@
                 </StackPanel>
 
                 <Label  Grid.Row="1" Content="Nova lozinka:" VerticalAlignment="Center" HorizontalAlignment="Right" Style="{StaticResource NormalFontStyle}" Margin="0,0,10,0"/>
-                <PasswordBox  x:Name="txtNewPassword" Grid.Row="1"  Grid.Column="1" MaxLength="500" VerticalAlignment="Center" HorizontalAlignment="Left" Width="150" Margin="10,0,0,0" FontSize="16"/>
+                <PasswordBox  x:Name="txtNewPassword" Grid.Row="1"  Grid.Column="1" MaxLength="128" VerticalAlignment="Center" HorizontalAlignment="Left" Width="150" Margin="10,0,0,0" FontSize="16"/>
 
                 <Label  Grid.Row="1" Content="Potvrdi lozinku:" VerticalAlignment="Bottom" HorizontalAlignment="Right" Style="{StaticResource NormalFontStyle}" Margin="0,0,10,0"/>
-                <PasswordBox x:Name="txtConfirmNewPassword" Grid.Row="1"  Grid.Column="1"  MaxLength="500" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="150" Margin="10,0,0,0" FontSize="16"/>
+                <PasswordBox x:Name="txtConfirmNewPassword" Grid.Row="1"  Grid.Column="1"  MaxLength="128" VerticalAlignment="Bottom" HorizontalAlignment="Left" Width="150" Margin="10,0,0,0" FontSize="16"/>
 
 
                 <Button x:Name="btnSavePassword"  Content="Spremi" Grid.Row="2" Grid.ColumnSpan="2" VerticalAlignment="Top" HorizontalAlignment="Center"   Style="{StaticResource ButtonStyle}" Margin="0,30,0,0" Click="btnSavePassword_Click"/>
