@@ -40,6 +40,6 @@
         <StackPanel Orientation="Horizontal" Grid.Row="4"  Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" >
             <Button x:Name="btnUpdateProject" Style="{StaticResource ButtonStyle}" Content="Spremi promjene" Click="btnUpdateProject_Click" />
         </StackPanel>
-        <Label x:Name="lblExceptionMessage" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" VerticalAlignment="Top" HorizontalAlignment="Center" Style="{StaticResource NormalFontStyle}" Foreground="Red"/>
+        <Label x:Name="lblExceptionMessage" Grid.Row="5" Grid.Column="1" Grid.ColumnSpan="2" VerticalAlignment="Top" HorizontalAlignment="Center" Style="{StaticResource NormalFontStyle}" Foreground="DarkRed"/>
     </Grid>
 </UserControl>
