@@ -48,7 +48,7 @@ namespace PresentationLayer.ScreenUserControls
             var userService = new UserService();
             User user = userService.GetUserByUsername(txtUsername.Text);
 
-            if(user != null && user.OpenProfile == true)
+            if(user != null && user.Username == txtUsername.Text && user.OpenProfile == true)
             {
 
                 if (isInvitationSent(user.Id, SelectedProject.Id))
