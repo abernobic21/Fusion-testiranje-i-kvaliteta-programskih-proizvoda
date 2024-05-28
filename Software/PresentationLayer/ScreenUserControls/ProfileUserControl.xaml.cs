@@ -220,29 +220,35 @@ namespace PresentationLayer.ScreenUserControls
 				lblSavePassword.Content = "Popunite polja";
 				return false;
 			}
-			else
+
+			Sha256PasswordEncrypter sha256PasswordEncrypter = new Sha256PasswordEncrypter();
+			string newPasswordEncrypted = sha256PasswordEncrypter.Encypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+
+			if(newPassword.Length < 8)
 			{
-				Sha256PasswordEncrypter sha256PasswordEncrypter = new Sha256PasswordEncrypter();
-				string newPasswordEncrypted = sha256PasswordEncrypter.Encypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
-
-				if (newPassword != confirmNewPassword)
-				{
-					lblSavePassword.Foreground = Brushes.DarkRed;
-					lblSavePassword.Content = "Unesene lozinke nisu jednake";
-					return false;
-
-				}
-				else if (newPasswordEncrypted == Authenticator.LoggedInUser.Password)
-				{
-					lblSavePassword.Foreground = Brushes.DarkRed;
-					lblSavePassword.Content = "Nova lozinka ne može biti jednaka trenutnoj";
-					return false;
-				}
-				else
-				{
-					return true;
-				}
+				lblSavePassword.Foreground = Brushes.DarkRed;
+				lblSavePassword.Content = "Lozinka mora imati barem 8 znakova";
+				return false;
 			}
+			
+			if (newPassword != confirmNewPassword)
+			{
+				lblSavePassword.Foreground = Brushes.DarkRed;
+				lblSavePassword.Content = "Unesene lozinke nisu jednake";
+				return false;
+
+			}
+			 if (newPasswordEncrypted == Authenticator.LoggedInUser.Password)
+			{
+				lblSavePassword.Foreground = Brushes.DarkRed;
+				lblSavePassword.Content = "Nova lozinka ne može biti jednaka trenutnoj";
+				return false;
+			}
+			
+			
+				return true;
+			
+
 		}
 
 		private void cbxOpenProfile_Click(object sender, RoutedEventArgs e)
