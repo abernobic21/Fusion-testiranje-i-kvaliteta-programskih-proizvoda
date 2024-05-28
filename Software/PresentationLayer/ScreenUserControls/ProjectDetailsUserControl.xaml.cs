@@ -139,23 +139,6 @@ namespace PresentationLayer.ScreenUserControls
 
         }
 
-        /// <summary>
-        /// <Author>Nino Lončar</Author>
-        /// </summary>
-        private void btnFilterTasks_Click(object sender, RoutedEventArgs e)
-        {
-            
-            TaskStatus taskStatus = cboTaskStatus.SelectedItem as TaskStatus;
-            if (taskStatus != null)
-            {
-                var taskService = new TaskService();
-
-                dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndTaskStatusId(SelectedProject.Id, taskStatus.Id);
-                btnClearFilter.Visibility = Visibility.Visible;
-                ChangeTaskDataGridColumnHeaders();
-            }
-
-        }
 
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
@@ -367,12 +350,6 @@ namespace PresentationLayer.ScreenUserControls
             }
         }
 
-        private void btnClearFilter_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            btnClearFilter.Visibility = Visibility.Hidden;
-            LoadTaskData();
-        }
-
 
         /// <summary>
         /// <Author>Karlo Miloš</Author>
@@ -402,12 +379,59 @@ namespace PresentationLayer.ScreenUserControls
             }
         }
 
-        /// <summary>
-        /// <Author>Gabriel Vesel</Author>
-        /// </summary>
-        private void chbShowMyTasks_Checked(object sender, RoutedEventArgs e)
+		private void btnClearFilter_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+		{
+
+			chbShowMyTasks.IsChecked = false;
+			LoadTaskData();
+			btnClearFilter.Visibility = Visibility.Hidden;
+		}
+
+		private void FilterTasks()
         {
-            ShowUserTasks();
+			var taskService = new TaskService();
+			TaskStatus taskStatus = cboTaskStatus.SelectedItem as TaskStatus;
+            bool showUserTasks = chbShowMyTasks.IsChecked==true;
+
+			if (showUserTasks && taskStatus != null)
+			{
+				dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndUserIdAndTaskStatusId(SelectedProject.Id, Authenticator.LoggedInUser.Id, taskStatus.Id);
+				ChangeTaskDataGridColumnHeaders();
+			}
+            else if (showUserTasks)
+            {
+				dgTasks.ItemsSource = taskService.GetAllUserTasks(SelectedProject.Id, Authenticator.LoggedInUser.Id);
+				ChangeTaskDataGridColumnHeaders();
+			}
+            else if (taskStatus != null)
+            {
+				dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndTaskStatusId(SelectedProject.Id, taskStatus.Id);
+				ChangeTaskDataGridColumnHeaders();
+			}
+            else
+            {
+                LoadTaskData();
+            }
+
+			btnClearFilter.Visibility = taskStatus != null || showUserTasks ? Visibility.Visible : Visibility.Hidden;
+
+		}
+
+		/// <summary>
+		/// <Author>Nino Lončar</Author>
+		/// </summary>
+		private void btnFilterTasks_Click(object sender, RoutedEventArgs e)
+		{
+            FilterTasks();
+		}
+
+
+		/// <summary>
+		/// <Author>Gabriel Vesel</Author>
+		/// </summary>
+		private void chbShowMyTasks_Checked(object sender, RoutedEventArgs e)
+        {
+            FilterTasks();
         }
 
         /// <summary>
@@ -415,14 +439,8 @@ namespace PresentationLayer.ScreenUserControls
         /// </summary>
         private void chbShowMyTasks_Unchecked(object sender, RoutedEventArgs e)
         {
-            LoadTaskData();
-        }
+            FilterTasks();
+		}
 
-        private void ShowUserTasks()
-        {
-            var taskService = new TaskService();
-            dgTasks.ItemsSource = taskService.GetAllUserTasks(SelectedProject.Id, Authenticator.LoggedInUser.Id);
-            ChangeTaskDataGridColumnHeaders();
-        }
     }
 }

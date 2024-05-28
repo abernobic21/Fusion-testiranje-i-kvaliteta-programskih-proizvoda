@@ -50,10 +50,10 @@ namespace BusinessLogicLayer.Services
 
 
 
-        /// <summary>
-        /// <Author>Nino Lončar</Author>
-        /// </summary>
-        public decimal GetTaskExpensesSumByProjectId(int projectId)
+		/// <summary>
+		/// <Author>Nino Lončar</Author>
+		/// </summary>
+		public decimal GetTaskExpensesSumByProjectId(int projectId)
         {
             using (var taskRepository = new TaskRepository())
             {
@@ -111,5 +111,13 @@ namespace BusinessLogicLayer.Services
         }
 
 
-    }
+		public List<Task> GetTasksByProjectIdAndUserIdAndTaskStatusId (int projectId, int userId, int taskStatusId)
+        {
+			using (var taskRepository = new TaskRepository())
+			{
+				return taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId).ToList();
+			}
+		}
+
+	}
 }

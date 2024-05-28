@@ -74,8 +74,15 @@ namespace DataAccessLayer.EntitiyRepositories
             return query;
         }
 
+		public IQueryable<Task> GetTasksByProjectIdAndUserIdAndTaskStatusId(int projectId, int userId, int taskStatusId)
+        {
+			var query = from t in Entities.Include("TaskStatus").Include("TaskPriority")
+						where t.ProjectId == projectId && t.Assignees.Any(a => a.TeamMemberUserId == userId) && t.TaskStatusId == taskStatusId
+						select t;
+			return query;
+		}
 
-        public IQueryable<Task> GetTasksWithExpensesByProjectId(int projectId) {
+		public IQueryable<Task> GetTasksWithExpensesByProjectId(int projectId) {
             var query = from t in Entities
                         where t.FinishTime != null && t.ProjectId == projectId && t.Expenses > 0
                         orderby t.FinishTime ascending
