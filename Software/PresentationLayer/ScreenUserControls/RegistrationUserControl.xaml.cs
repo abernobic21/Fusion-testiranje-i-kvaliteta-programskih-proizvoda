@@ -56,8 +56,7 @@ namespace PresentationLayer.ScreenUserControls
                     }
                     else
                     {
-                        lblWarning.Content = "Korisničko ime ili email već postoje";
-                        lblWarning.Visibility = Visibility.Visible;
+                        ShowWarning("Korisničko ime ili email već postoje");
                     }
                 }
                 catch (EmailException ex)
@@ -73,45 +72,52 @@ namespace PresentationLayer.ScreenUserControls
 
             if (txtUsername.Text == "" || txtEmail.Text == "" || txtPassword.Password == "" || txtPassword2.Password == "")
             {
-                lblWarning.Content = "Ispunite sva polja";
-                lblWarning.Visibility = Visibility.Visible;
+                ShowWarning("Ispunite sva polja");
                 return false;
             }
 
             if(txtPassword.Password.Length < 8) {
-                lblWarning.Content = "Lozinka mora imati barem 8 znakova";
-                lblWarning.Visibility = Visibility.Visible;
+                ShowWarning("Lozinka mora imati barem 8 znakova");
                 return false;
             }
 
             if (txtPassword.Password != txtPassword2.Password)
             {
-                lblWarning.Content = "Lozinke moraju biti iste";
-                lblWarning.Visibility = Visibility.Visible;
+                ShowWarning("Lozinke moraju biti iste");
                 return false;
             }
 
             Regex regexUsername = new Regex(@"^[a-zA-Z0-9]+$");
             if(!regexUsername.IsMatch(txtUsername.Text))
             {
-                lblWarning.Content = "Korisničko ime može sadržavati samo slova i brojeve";
-                lblWarning.Visibility = Visibility.Visible;
+                ShowWarning("Korisničko ime može sadržavati samo slova i brojeve");
                 return false;
             }
             
             Regex regexMail = new Regex(@"^[\w-.]+@([\w-]+\.)+[\w-]+$");
             if (!regexMail.IsMatch(txtEmail.Text))
             {
-                lblWarning.Content = "Mail mora biti u formatu naziv@server.domena";
-                lblWarning.Visibility = Visibility.Visible;
+                ShowWarning("Mail mora biti u formatu naziv@server.domena");
                 return false;
             }
 
             return true;
         }
 
+        private void ShowWarning(string message) {
+            lblWarning.Content = message;
+            lblWarning.Visibility = Visibility.Visible;
+        }
+
         private void ChangeUIDisplay()
         {
+            HideRegistrationForm();
+
+            ShowConfirmationCodeForm();
+            
+        }
+
+        private void HideRegistrationForm() {
             lblUsername.Visibility = Visibility.Hidden;
             lblEmail.Visibility = Visibility.Hidden;
             lblPassword.Visibility = Visibility.Hidden;
@@ -123,7 +129,9 @@ namespace PresentationLayer.ScreenUserControls
             btnRegister.Visibility = Visibility.Hidden;
             lblWarning.Visibility = Visibility.Hidden;
             btnCancel.Visibility = Visibility.Hidden;
+        }
 
+        private void ShowConfirmationCodeForm() {
             lblHeading.Content = "Poslali smo verifikacijski kod na Vašu e-mail adresu!";
             lblCode.Visibility = Visibility.Visible;
             txtConfirmationCode.Visibility = Visibility.Visible;
@@ -142,8 +150,7 @@ namespace PresentationLayer.ScreenUserControls
             }
             else
             {
-                lblWarning.Content = "Kod nije ispravan";
-                lblWarning.Visibility = Visibility.Visible;
+                ShowWarning("Kod nije ispravan");
             }
         }
 
