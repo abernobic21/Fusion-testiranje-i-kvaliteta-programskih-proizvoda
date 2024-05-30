@@ -7,20 +7,22 @@ using System.Threading.Tasks;
 
 namespace EmailTest
 {
-    public class ConfirmCodeGenerator
+    public static class ConfirmationCodeGenerator
     {
+
+        private const string Characters = "ABCDEFGHIJKLMNOPRQSTUVZYX0123456789";
+        private static Random Random = new Random();
+
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public string GeneratedCode()
+        public static string GeneratedCode()
         {
             string code = "";
-            string character = "ABCDEFGHIJKLMNOPRQSTUVZYX0123456789";
-            Random random = new Random();
 
             for(int i = 0; i<6; i++)
             {
-                code += character[random.Next(character.Length)];
+                code += Characters[Random.Next(Characters.Length)];
             }
 
             return code;

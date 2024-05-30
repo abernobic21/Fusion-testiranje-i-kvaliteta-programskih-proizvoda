@@ -30,8 +30,7 @@ namespace BusinessLogicLayer
             bool isEmailAvailable = userDataValidator.CheckEmailAvailability(user.Email);
             if(isUsernameAvailable && isEmailAvailable)
             {
-                string code = new ConfirmCodeGenerator().GeneratedCode();
-                ConfirmationCode = code;
+                ConfirmationCode = ConfirmationCodeGenerator.GeneratedCode();
                 SendEmail(user.Email);
                 return true;
                 
