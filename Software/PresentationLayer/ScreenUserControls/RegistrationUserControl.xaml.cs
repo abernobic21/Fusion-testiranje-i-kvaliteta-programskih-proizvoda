@@ -93,7 +93,7 @@ namespace PresentationLayer.ScreenUserControls
                 return false;
             }
             
-            Regex regexMail = new Regex(@"^[\w-.]+@([\w-]+.)+[\w-]+$");
+            Regex regexMail = new Regex(@"^[\w-.]+@([\w-]+\.)+[\w-]+$");
             if (!regexMail.IsMatch(txtEmail.Text))
             {
                 lblWarning.Content = "Mail mora biti u formatu naziv@server.domena";
