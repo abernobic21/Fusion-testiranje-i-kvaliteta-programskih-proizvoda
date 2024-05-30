@@ -78,6 +78,12 @@ namespace PresentationLayer.ScreenUserControls
                 return false;
             }
 
+            if(txtPassword.Password.Length < 8) {
+                lblWarning.Content = "Lozinka mora imati barem 8 znakova";
+                lblWarning.Visibility = Visibility.Visible;
+                return false;
+            }
+
             if (txtPassword.Password != txtPassword2.Password)
             {
                 lblWarning.Content = "Lozinke moraju biti iste";
