@@ -38,7 +38,7 @@ namespace BusinessLogicLayer
         private static string EncryptPassword(string password, string registrationDate)
         {
             IPasswordEncrypter passwordEncrypter = new Sha256PasswordEncrypter();
-            return passwordEncrypter.Encypt(password, registrationDate);
+            return passwordEncrypter.Encrypt(password, registrationDate);
         }
     }
 }

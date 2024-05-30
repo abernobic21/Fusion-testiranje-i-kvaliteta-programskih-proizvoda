@@ -48,7 +48,7 @@ namespace BusinessLogicLayer
             {
                 UserService userService = new UserService();
                 user.RegistrationDate = DateTime.Now;
-                user.Password = PasswordEncrypter.Encypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                user.Password = PasswordEncrypter.Encrypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
                 user.OpenProfile = true;
                 if (userService.AddUser(user) == 1)
                 {

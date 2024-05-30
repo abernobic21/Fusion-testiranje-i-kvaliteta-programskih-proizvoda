@@ -175,7 +175,7 @@ namespace PresentationLayer.ScreenUserControls
             {
                 Sha256PasswordEncrypter sha256PasswordEncrypter = new Sha256PasswordEncrypter();
 
-                string newPassword = sha256PasswordEncrypter.Encypt(txtNewPassword.Password, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                string newPassword = sha256PasswordEncrypter.Encrypt(txtNewPassword.Password, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
                 Authenticator.LoggedInUser.Password = newPassword;
 
                 UserService userService = new UserService();
@@ -214,7 +214,7 @@ namespace PresentationLayer.ScreenUserControls
             else
             {
                 Sha256PasswordEncrypter sha256PasswordEncrypter = new Sha256PasswordEncrypter();
-                string newPasswordEncrypted = sha256PasswordEncrypter.Encypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                string newPasswordEncrypted = sha256PasswordEncrypter.Encrypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 
                 if (newPassword != confirmNewPassword)
                 {

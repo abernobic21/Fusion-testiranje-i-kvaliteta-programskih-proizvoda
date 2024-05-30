@@ -8,6 +8,6 @@ namespace BusinessLogicLayer
 {
     public interface IPasswordEncrypter
     {
-        string Encypt(string password, string salt);
+        string Encrypt(string password, string salt);
     }
 }
