@@ -22,14 +22,10 @@ namespace BusinessLogicLayer.Email_classes
         public override MailMessage GenerateEmailContent()
         {
             MailMessage message = new MailMessage();
-
             message.Subject = "Poziv na projekt";
-
             string messageBody = "<html> <body>" + GenerateHeader() + GenerateBody() + GenerateFooter() + " </body></html>";
-
             message.IsBodyHtml = true;
             message.Body = messageBody;
-
 
             return message;
         }
@@ -47,7 +43,6 @@ namespace BusinessLogicLayer.Email_classes
         protected override string GenerateBody()
         {
             string body;
-
             body = $"Poštovani, pozvani ste da se pridružite projektu {ProjectName}";
 
             return body;
@@ -56,7 +51,6 @@ namespace BusinessLogicLayer.Email_classes
         protected override string GenerateFooter()
         {
             string footer;
-
             footer = "<footer>";
             footer += "<br>";
             footer += $"<b>S poštovanjem, projektni vođa</b>";

@@ -15,28 +15,22 @@ namespace BusinessLogicLayer
     {
         public static ProjectRole UsersProjectRole { get; set; }
 
-        public static void SetProjectRole( int projectId )
-        {
-            int userId = Authenticator.LoggedInUser.Id;
-
+        public static void SetProjectRole( int projectId ) {
             var teamMemberService = new TeamMemberService();
-
+            int userId = Authenticator.LoggedInUser.Id;
             var teamMember = teamMemberService.GetTeamMember(userId, projectId);
-
-            if (teamMember != null)
-            {
+            
+            if (teamMember != null) {
                 UsersProjectRole = teamMember.ProjectRole;
             }
 
-            }
+        }
 
-        public static void ResetProjectRole()
-        {
+        public static void ResetProjectRole() {
             UsersProjectRole = null;
         }
 
-        public static bool IsProjectLeader()
-        {
+        public static bool IsProjectLeader() {
             return UsersProjectRole != null && UsersProjectRole.Name == "Voditelj";
         }
 

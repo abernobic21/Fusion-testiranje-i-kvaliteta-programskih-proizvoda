@@ -81,8 +81,8 @@ namespace PresentationLayer.ScreenUserControls
         }
 
         private void SendEmail(string email, string projectName) {
-            ProjectTeamEmailContentGenerator registrationEmailContentGenerator = new ProjectTeamEmailContentGenerator(projectName);
-            EmailSender emailSender = new EmailSender(registrationEmailContentGenerator);
+            ProjectTeamEmailContentGenerator projectTeamEmailContentGenerator = new ProjectTeamEmailContentGenerator(projectName);
+            EmailSender emailSender = new EmailSender(projectTeamEmailContentGenerator);
             try
             {
                 emailSender.SendEmail(email);
