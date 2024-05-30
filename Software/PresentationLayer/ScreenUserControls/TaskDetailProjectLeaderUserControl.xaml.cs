@@ -71,7 +71,6 @@ namespace PresentationLayer.ScreenUserControls
             dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").Header = "Datum";
             dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").Header = "Komentar";
 
-
         }
 
         private bool CheckAuthorization()
@@ -82,50 +81,110 @@ namespace PresentationLayer.ScreenUserControls
             return userIsAssignee;
         }
 
-        private void CheckTaskStatus()
-        {
+        private void CheckTaskStatus() {
             string status = SelectedTask.TaskStatus.Name.ToLower();
             bool isAssignee = CheckAuthorization();
 
-            if (status == "nije započet" && isAssignee)
-            {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnStartTask.Visibility = Visibility.Visible;
-            }
-            if (status == "u tijeku" && isAssignee) 
-            {
-                btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+            switch (status) {
+                case "nije započet":
 
-            }
-            else if (status == "u tijeku" && !isAssignee) {
-                btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+                    HideComments();
+                    if (isAssignee) {
+                        ShowStartButton();
+                    } else {
+                        ShowFinishButton();
+                    }
+                    break;
+                case "u tijeku":
+                    ShowFinishButton();
+                    break;
+                case "čeka pregled":
+                    ShowReturnForReworkButton();
+                    break;
+                case "završen":
 
-            } 
-            else if(status == "nije započet" && !isAssignee)
-            {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+                    HideCost();
+                    HideFinnishButton();
+                    break;
             }
-            else if (status == "čeka pregled")
-            {
-                btnReturnForRework.Visibility = Visibility.Visible;
-                btnReturnForRework.Margin = new Thickness(20, 0, 50, 0);
-            }
-            else if (status == "završen")
-            {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                lblCost.Visibility = Visibility.Collapsed;
-                decCost.Visibility = Visibility.Collapsed;
-                btnFinishTask.Visibility = Visibility.Collapsed;
-            }
+        }
+        /*
+        if (status == "nije započet" && isAssignee)
+        {
+            txtComment.Visibility = Visibility.Hidden;
+            btnAddComment.Visibility = Visibility.Hidden;
+            lblComment.Visibility = Visibility.Hidden;
+            btnStartTask.Visibility = Visibility.Visible;
+        }
+         else if(status == "nije započet" && !isAssignee)
+        {
+            txtComment.Visibility = Visibility.Hidden;
+            btnAddComment.Visibility = Visibility.Hidden;
+            lblComment.Visibility = Visibility.Hidden;
+            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+        }
+        if (status == "u tijeku" && isAssignee) 
+        {
+            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
 
         }
+        else if (status == "u tijeku" && !isAssignee) {
+            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+
+        } 
+
+        else if (status == "čeka pregled")
+        {
+            btnReturnForRework.Visibility = Visibility.Visible;
+            btnReturnForRework.Margin = new Thickness(20, 0, 50, 0);
+        }
+        else if (status == "završen")
+        {
+            txtComment.Visibility = Visibility.Hidden;
+            btnAddComment.Visibility = Visibility.Hidden;
+            lblComment.Visibility = Visibility.Hidden;
+            lblCost.Visibility = Visibility.Collapsed;
+            decCost.Visibility = Visibility.Collapsed;
+            btnFinishTask.Visibility = Visibility.Collapsed;
+        }
+        */
+
+        private void ShowComments() {
+            txtComment.Visibility = Visibility.Visible;
+            btnAddComment.Visibility = Visibility.Visible;
+            lblComment.Visibility = Visibility.Visible;
+        }
+        private void HideComments() {
+            txtComment.Visibility = Visibility.Hidden;
+            btnAddComment.Visibility = Visibility.Hidden;
+            lblComment.Visibility = Visibility.Hidden;
+        }
+        private void HideCost() {
+            lblCost.Visibility = Visibility.Collapsed;
+            decCost.Visibility = Visibility.Collapsed;
+        }
+        private void ShowFinishButton() {
+            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+        }
+        private void HideFinnishButton() {
+            btnFinishTask.Visibility = Visibility.Collapsed;
+        }
+        private void ShowStartButton() {
+            btnStartTask.Visibility = Visibility.Visible;
+        }
+        private void ShowReturnForReworkButton() {
+            btnReturnForRework.Visibility = Visibility.Visible;
+            btnReturnForRework.Margin = new Thickness(20, 0, 50, 0);
+        }
+        private void HideReturnForReworkButton() {
+            btnReturnForRework.Visibility = Visibility.Collapsed;
+        }
+
+        private void HideStartButton() {
+            btnStartTask.Visibility = Visibility.Hidden;
+        }
+
+
 
         private void btnAddComment_Click(object sender, RoutedEventArgs e)
         {
@@ -151,36 +210,32 @@ namespace PresentationLayer.ScreenUserControls
         /// <summary>
         /// <Author> Gabriel Vesel </Author>
         /// </summary>
-        private void btnFinishTask_Click(object sender, RoutedEventArgs e)
-        {
+        private void btnFinishTask_Click(object sender, RoutedEventArgs e) {
             var taskStatusService = new TaskStatusService();
-                decimal cost = (decimal)decCost.Value;
-                EntitiesLayer.TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
+            decimal cost = (decimal)decCost.Value;
+            EntitiesLayer.TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
 
-                var taskService = new TaskService();
+            var taskService = new TaskService();
 
-                SelectedTask.TaskStatusId = finishedStatus.Id;
-                SelectedTask.Expenses = cost;
-                SelectedTask.FinishTime = DateTime.Now;
+            SelectedTask.TaskStatusId = finishedStatus.Id;
+            SelectedTask.Expenses = cost;
+            SelectedTask.FinishTime = DateTime.Now;
 
-                if (SelectedTask.StartTime == null)
-                {
-                    SelectedTask.StartTime = DateTime.Now;
-                }
-
-                txtTaskStatus.Text = finishedStatus.Name;
-
-                taskService.Update(SelectedTask);
-
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnFinishTask.Visibility = Visibility.Collapsed;
-                decCost.Visibility = Visibility.Collapsed;
-                lblCost.Visibility = Visibility.Collapsed;
-                btnStartTask.Visibility = Visibility.Hidden;
-                btnReturnForRework.Visibility = Visibility.Collapsed;
+            if (SelectedTask.StartTime == null) {
+                SelectedTask.StartTime = DateTime.Now;
             }
+
+            txtTaskStatus.Text = finishedStatus.Name;
+
+            taskService.Update(SelectedTask);
+
+            HideComments();
+            HideFinnishButton();
+            HideCost();
+            HideReturnForReworkButton();
+            HideStartButton();
+
+        }
     
             
         
@@ -197,19 +252,19 @@ namespace PresentationLayer.ScreenUserControls
 
             SelectedTask.TaskStatusId = inProgressStatus.Id;
             txtTaskStatus.Text = inProgressStatus.Name;
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+
+            ShowFinishButton();
             taskService.Update(SelectedTask);
 
-            btnReturnForRework.Visibility = Visibility.Collapsed;
+            HideReturnForReworkButton();
         }
 
         private void btnStartTask_Click(object sender, RoutedEventArgs e)
         {
-            txtComment.Visibility = Visibility.Visible;
-            btnAddComment.Visibility = Visibility.Visible;
-            lblComment.Visibility = Visibility.Visible;
-            btnStartTask.Visibility = Visibility.Collapsed;
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+            ShowComments();
+
+            HideStartButton();
+            ShowFinishButton();
 
             var taskStatusService = new TaskStatusService();
             EntitiesLayer.TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
