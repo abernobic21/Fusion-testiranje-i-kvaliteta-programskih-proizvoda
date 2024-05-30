@@ -99,6 +99,18 @@ namespace DataAccessLayer.EntitiyRepositories
         }
 
         /// <summary>
+        /// <Author>Antonio Bernobič</Author>
+        /// </summary>
+        public Task GetTaskByProjectIdAndName(int projectId, string name) {
+            var query = from t in Entities
+                        where t.ProjectId == projectId && t.Name == name
+                        select t;
+
+            return query.FirstOrDefault();
+        }
+
+
+        /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
         public override int Add(Task entity)

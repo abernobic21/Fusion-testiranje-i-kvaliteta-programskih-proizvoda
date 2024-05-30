@@ -35,38 +35,39 @@ namespace PresentationLayer.ScreenUserControls
         {
             if (ValidateData())
             {
-                TaskPriority selectedTaskPriority = cmbPriority.SelectedItem as TaskPriority;
-                List<TeamMember> responsibleMembers = ltvResponsibleMembers.SelectedItems.Cast<TeamMember>().ToList();
+                if (IsTaskNameTaken(txtTaskName.Text)) {
 
-                var taskStatusService = new TaskStatusService();
-                EntitiesLayer.Task task = new EntitiesLayer.Task()
-                {
-                    ProjectId = SelectedProject.Id,
-                    Name = txtTaskName.Text,
-                    Description = txtDescription.Text,
-                    Deadline = dtpDateTime.Value,
-                    TaskStatusId = taskStatusService.GetNotStartedStatus().Id,
-                    TaskPriorityId = selectedTaskPriority.Id
-                };
+                } else {
+                    TaskPriority selectedTaskPriority = cmbPriority.SelectedItem as TaskPriority;
+                    List<TeamMember> responsibleMembers = ltvResponsibleMembers.SelectedItems.Cast<TeamMember>().ToList();
 
-                TaskService taskService = new TaskService();
-
-                foreach (var member in responsibleMembers)
-                {
-                    Assignee assignee = new Assignee()
-                    {
-                        TeamMemberUserId = member.UserId,
-                        TeamMemberProjectId = SelectedProject.Id
+                    var taskStatusService = new TaskStatusService();
+                    EntitiesLayer.Task task = new EntitiesLayer.Task() {
+                        ProjectId = SelectedProject.Id,
+                        Name = txtTaskName.Text,
+                        Description = txtDescription.Text,
+                        Deadline = dtpDateTime.Value,
+                        TaskStatusId = taskStatusService.GetNotStartedStatus().Id,
+                        TaskPriorityId = selectedTaskPriority.Id
                     };
-                    task.Assignees.Add(assignee);
+
+                    TaskService taskService = new TaskService();
+
+                    foreach (var member in responsibleMembers) {
+                        Assignee assignee = new Assignee() {
+                            TeamMemberUserId = member.UserId,
+                            TeamMemberProjectId = SelectedProject.Id
+                        };
+                        task.Assignees.Add(assignee);
+                    }
+
+                    taskService.AddTask(task);
+
+                    ProjectDetailsUserControl projectDetailsUserControl = new ProjectDetailsUserControl(SelectedProject);
+                    MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+                    MainUserControl mainUserControl = mainWindow.contentControl.Content as MainUserControl;
+                    mainUserControl.contentControl.Content = projectDetailsUserControl;
                 }
-
-                taskService.AddTask(task);
-
-                ProjectDetailsUserControl projectDetailsUserControl = new ProjectDetailsUserControl(SelectedProject);
-                MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-                MainUserControl mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-                mainUserControl.contentControl.Content = projectDetailsUserControl;
             }
             else
             {
@@ -74,6 +75,16 @@ namespace PresentationLayer.ScreenUserControls
             }
             
 
+        }
+
+        private bool IsTaskNameTaken(string taskName) {
+            TaskService taskService = new TaskService();
+
+            if (taskService.GetTaskByProjectIdAndName(SelectedProject.Id, taskName) != null) {
+                return true;
+            } else {
+                return false;
+            }
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
