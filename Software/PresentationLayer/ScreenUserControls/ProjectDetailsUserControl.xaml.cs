@@ -325,9 +325,13 @@ namespace PresentationLayer.ScreenUserControls
             Task task = dgTasks.SelectedItem as Task;
             if(task != null)
             {
-                var taskService = new TaskService();
-                taskService.RemoveTask(task);
-                LoadTaskData();
+                MessageBoxResult deleteConfiramation = System.Windows.MessageBox.Show("Jeste li sigurni da želite izbrisati zadatak?", "Brisanje zadatka", MessageBoxButton.YesNo, MessageBoxImage.Question);
+
+                if (deleteConfiramation == MessageBoxResult.Yes) {
+                    var taskService = new TaskService();
+                    taskService.RemoveTask(task);
+                    LoadTaskData();
+                }
             }
         }
 
