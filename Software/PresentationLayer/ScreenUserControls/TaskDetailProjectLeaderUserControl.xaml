@@ -86,7 +86,7 @@
                 <Label x:Name="lblError" Content="Morate upisati trošak" FontSize="16" VerticalAlignment="Center" Visibility="Collapsed"/>
                
                 <Label x:Name="lblCost" Content="Trošak:" FontSize="16" VerticalAlignment="Center" Margin="0, 0, 5, 0"/>
-                <ewpf:DecimalUpDown x:Name="decCost" Minimum="0" Width="150" Height="40" TextAlignment="Left" PreviewTextInput="decCost_PreviewTextInput"/>
+                <ewpf:DecimalUpDown x:Name="decCost" Minimum="0" Maximum="9999" Width="150" Height="40" TextAlignment="Left" PreviewTextInput="decCost_PreviewTextInput"/>
                 <Button x:Name="btnFinishTask" Style="{StaticResource ButtonStyle}" Content="Završi" Width="120" Height="40" Margin="20,0,20,0" Click="btnFinishTask_Click"/>
                 <Button x:Name="btnReturnForRework" Style="{StaticResource ButtonStyle}" Content="Vrati na doradu" Width="120" Height="40" Margin="0,0,0,0" Visibility="Collapsed" Click="btnReturnForRework_Click"/>
                 <Button x:Name="btnStartTask" Style="{StaticResource ButtonStyle}" Content="Započni" Margin="20,0,50,0" Width="120" Height="40" Visibility="Collapsed" Click="btnStartTask_Click" />
