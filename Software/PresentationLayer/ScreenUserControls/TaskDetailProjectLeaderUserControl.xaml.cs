@@ -96,58 +96,21 @@ namespace PresentationLayer.ScreenUserControls
                     }
                     break;
                 case "u tijeku":
+                    if (!isAssignee)
+                        HideComments();
                     ShowFinishButton();
                     break;
                 case "čeka pregled":
+                    if (!isAssignee)
+                        HideComments();
                     ShowReturnForReworkButton();
                     break;
                 case "završen":
-
                     HideCost();
                     HideFinnishButton();
                     break;
             }
         }
-        /*
-        if (status == "nije započet" && isAssignee)
-        {
-            txtComment.Visibility = Visibility.Hidden;
-            btnAddComment.Visibility = Visibility.Hidden;
-            lblComment.Visibility = Visibility.Hidden;
-            btnStartTask.Visibility = Visibility.Visible;
-        }
-         else if(status == "nije započet" && !isAssignee)
-        {
-            txtComment.Visibility = Visibility.Hidden;
-            btnAddComment.Visibility = Visibility.Hidden;
-            lblComment.Visibility = Visibility.Hidden;
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
-        }
-        if (status == "u tijeku" && isAssignee) 
-        {
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
-
-        }
-        else if (status == "u tijeku" && !isAssignee) {
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
-
-        } 
-
-        else if (status == "čeka pregled")
-        {
-            btnReturnForRework.Visibility = Visibility.Visible;
-            btnReturnForRework.Margin = new Thickness(20, 0, 50, 0);
-        }
-        else if (status == "završen")
-        {
-            txtComment.Visibility = Visibility.Hidden;
-            btnAddComment.Visibility = Visibility.Hidden;
-            lblComment.Visibility = Visibility.Hidden;
-            lblCost.Visibility = Visibility.Collapsed;
-            decCost.Visibility = Visibility.Collapsed;
-            btnFinishTask.Visibility = Visibility.Collapsed;
-        }
-        */
 
         private void ShowComments() {
             txtComment.Visibility = Visibility.Visible;
