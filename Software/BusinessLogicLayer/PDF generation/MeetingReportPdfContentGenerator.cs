@@ -104,14 +104,14 @@ namespace BusinessLogicLayer.PDF_generation {
 
             sb.Append("<span>");
             sb.Append("<b>Vrijeme početka sastanka: </b>");
-            sb.Append(SelectedMeeting.HoldingTime.ToLocalTime());
+            sb.Append(SelectedMeeting.HoldingTime.ToString());
             sb.Append("</span>");
             sb.Append("<br> <br>");
 
             if (SelectedMeeting.FinishTime != null) {
                 sb.Append("<span>");
                 sb.Append("<b>Vrijeme završetka sastanka: </b>");
-                sb.Append(SelectedMeeting.FinishTime.Value.ToLocalTime());
+                sb.Append(SelectedMeeting.FinishTime.Value.ToString());
                 sb.Append("</span>");
                 sb.Append("<br> <br>");
 
