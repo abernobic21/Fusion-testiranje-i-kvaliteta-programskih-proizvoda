@@ -209,14 +209,14 @@ namespace BusinessLogicLayer.PDF_generation
                 if (task.StartTime != null)
                 {
                     sb.Append("<b>Vrijeme početka: </b>");
-                    sb.Append(task.StartTime.Value.ToLocalTime());
+                    sb.Append(task.StartTime.Value.ToString());
                     sb.Append("</br>");
                 }
                 if (task.FinishTime != null)
                 {
                     sb.Append("<span>");
                     sb.Append("<b>Vrijeme završetka: </b>");
-                    sb.Append(task.FinishTime.Value.ToLocalTime());
+                    sb.Append(task.FinishTime.Value.ToString());
                     sb.Append("</span>");
                     sb.Append("</br>");
                 }
@@ -242,7 +242,7 @@ namespace BusinessLogicLayer.PDF_generation
 
                 sb.Append("<span >");
                 sb.Append("<b>Rok: </b>");
-                sb.Append(task.Deadline.Value.ToLocalTime());
+                sb.Append(task.Deadline.Value.ToString());
                 sb.Append("</span>");
 
 

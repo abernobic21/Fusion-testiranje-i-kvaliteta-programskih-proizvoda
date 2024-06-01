@@ -89,15 +89,15 @@ namespace PresentationLayer.ScreenUserControls
 
             var startDateFinishedProjectsColumn = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "StartTime") as DataGridTextColumn;
             var binding = startDateFinishedProjectsColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
+            binding.StringFormat = "dd.MM.yyyy HH:mm";
 
             var deadlineColumn = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline") as DataGridTextColumn;
             binding = deadlineColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
+            binding.StringFormat = "dd.MM.yyyy HH:mm";
 
             var finishTimeColumn = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime") as DataGridTextColumn;
             binding = finishTimeColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
+            binding.StringFormat = "dd.MM.yyyy HH:mm";
 
             dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").Header = "Naziv";
             dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").Header = "Opis";
