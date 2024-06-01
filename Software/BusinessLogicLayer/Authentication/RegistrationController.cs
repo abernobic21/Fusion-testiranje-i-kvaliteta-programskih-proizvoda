@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.Services;
+using BusinessLogicLayer.Validation;
 using EmailTest;
 using EntitiesLayer;
 using System;
@@ -10,10 +11,10 @@ using System.Threading.Tasks;
 
 namespace BusinessLogicLayer
 {
-    /// <summary>
-    /// <Author>Gabriel Vesel</Author>
-    /// </summary>
-    public class RegistrationController
+	/// <summary>
+	/// <Author>Gabriel Vesel</Author>
+	/// </summary>
+	public class RegistrationController
     {
         private IPasswordEncrypter PasswordEncrypter;
         private string ConfirmationCode;
