@@ -17,6 +17,7 @@ using System.Threading.Tasks;
 using Task = EntitiesLayer.Task;
 using TaskStatus = EntitiesLayer.TaskStatus;
 using BusinessLogicLayer.Authorization;
+using System.Collections.Generic;
 
 namespace PresentationLayer.ScreenUserControls {
 
@@ -59,7 +60,6 @@ namespace PresentationLayer.ScreenUserControls {
             }
         }
 
-        
         private void LoadTaskData()
         {
             var taskStatusService = new TaskStatusService();
@@ -70,45 +70,51 @@ namespace PresentationLayer.ScreenUserControls {
             ChangeTaskDataGridColumnHeaders();
         }
 
-        private void ChangeTaskDataGridColumnHeaders() { 
-        
-            dgTasks.Columns.SingleOrDefault(c=>c.Header.ToString()=="Id").Visibility = Visibility.Hidden;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectId").Visibility = Visibility.Hidden;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "TaskStatusId").Visibility = Visibility.Hidden;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "TaskPriorityId").Visibility = Visibility.Hidden;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Assignees").Visibility = Visibility.Hidden;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").Visibility = Visibility.Hidden;
+        private void ChangeTaskDataGridColumnHeaders() {
+            HideTaskHeaders();
+            ChangeTaskHeadersIndexes();
+            ChangeTaskDateFormats();
+            RenameTaskHeaders();
+        }
 
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").DisplayIndex = 0;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").DisplayIndex = 1;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "StartTime").DisplayIndex =2;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline").DisplayIndex = 3;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime").DisplayIndex = 4;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "TaskPriority").DisplayIndex = 5;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "TaskStatus").DisplayIndex = 6;
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Expenses").DisplayIndex = 7;
+        private void HideTaskHeaders() {
+            var headersToHide = new List<string> { "Id", "ProjectId", "TaskStatusId", "TaskPriorityId", "Assignees", "Project" };
+            dgTasks.HideHeaders(headersToHide);
+        }
 
-            var startDateFinishedProjectsColumn = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "StartTime") as DataGridTextColumn;
-            var binding = startDateFinishedProjectsColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy HH:mm";
+        private void ChangeTaskHeadersIndexes() {
+            var headerIndexes = new Dictionary<string, int>
+            {
+                { "Name", 0 },
+                { "StartDate", 1 },
+                { "Deadline", 2 },
+                { "FinishTime", 3 },
+                { "TaskPriority", 4 },
+                { "TaskStatus", 5 },
+                { "Expenses", 6 },
+            };
+            dgTasks.ChangeHeaderIndexes(headerIndexes);
+        }
 
-            var deadlineColumn = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline") as DataGridTextColumn;
-            binding = deadlineColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy HH:mm";
+        private void ChangeTaskDateFormats() {
+            dgTasks.SetStandardDateFormat("StartDate");
+            dgTasks.SetStandardDateTimeFormat("Deadline");
+            dgTasks.SetStandardDateFormat("FinishTime");
+        }
 
-            var finishTimeColumn = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime") as DataGridTextColumn;
-            binding = finishTimeColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy HH:mm";
-
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").Header = "Naziv";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").Header = "Opis";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline").Header = "Rok";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "Expenses").Header = "Troškovi";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "StartTime").Header = "Vrijeme početka";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime").Header = "Vrijeme Završetka";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "TaskPriority").Header = "Prioritet";
-            dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == "TaskStatus").Header = "Status";
-
+        private void RenameTaskHeaders() {
+        var headerNames = new Dictionary<string, string>
+            {
+                { "Name", "Naziv" },
+                { "Description", "Opis" },
+                { "Deadline", "Rok" },
+                { "Expenses", "Troškovi" },
+                { "StartTime", "Vrijeme početka" },
+                { "FinishTime", "Vrijeme Završetka" },
+                { "TaskPriority", "Prioritet" },
+                { "TaskStatus", "Status" }
+            };
+            dgTasks.RenameHeaders(headerNames);
         }
 
         /// <summary>
@@ -119,25 +125,36 @@ namespace PresentationLayer.ScreenUserControls {
             var teamMemberService = new TeamMemberService();
             dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
             ChangeTeamMembersDataGridColumnHeaders();
-            
         }
 
         private void ChangeTeamMembersDataGridColumnHeaders()
         {
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "UserId").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectId").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "InviteAccepted").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectRoleId").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "Assignees").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "Attendees").Visibility = Visibility.Hidden;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").Visibility = Visibility.Hidden;
+            HideTeamMembersHeaders();
+            ChangeTeamMembersHeadersIndexes();
+            RenameTeamMembersHeaders();
+        }
 
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "User").DisplayIndex = 0;
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectRole").DisplayIndex = 1;
+        private void HideTeamMembersHeaders() {
+            var headersToHide = new List<string> { "UserId", "ProjectId", "InviteAccepted", "ProjectRoleId", "Assignees", "Project", "Attendees" };
+            dgTeamMembers.HideHeaders(headersToHide);
+        }
 
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "User").Header = "Korisničko ime";
-            dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectRole").Header = "Uloga";
+        private void ChangeTeamMembersHeadersIndexes() {
+            var headerIndexes = new Dictionary<string, int>
+            {
+                { "User", 0 },
+                { "ProjectRole", 1 },
+            };
+            dgTeamMembers.ChangeHeaderIndexes(headerIndexes);
+        }
 
+        private void RenameTeamMembersHeaders() {
+            var headerNames = new Dictionary<string, string>
+            {
+                { "User", "Korisničko ime" },
+                { "ProjectRole", "Uloga" },
+            };
+            dgTeamMembers.RenameHeaders(headerNames);
         }
 
 

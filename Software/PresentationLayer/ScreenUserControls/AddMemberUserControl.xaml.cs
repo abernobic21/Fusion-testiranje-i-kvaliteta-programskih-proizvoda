@@ -100,45 +100,33 @@ namespace PresentationLayer.ScreenUserControls
         }
 
         private void ChangeTeamMembersDataGridColumnHeaders() {
+
             HideHeaders();
             ChangeHeadersIndexes();
             RenameHeaders();
         }
-
+        
         private void HideHeaders() {
             var headersToHide = new List<string> { "UserId", "ProjectId", "InviteAccepted", "ProjectRoleId", "Assignees", "Attendees", "Project" };
-            foreach (var header in headersToHide) {
-                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null) {
-                    column.Visibility = Visibility.Hidden;
-                }
-            }
+            dgTeamMembers.HideHeaders(headersToHide);
         }
-
+        
         private void ChangeHeadersIndexes() {
-            var headerIndexes = new Dictionary<string, int> {
+            var headerIndexes = new Dictionary<string, int>
+            {
                 { "User", 0 },
                 { "ProjectRole", 1 }
             };
-            foreach (var index in headerIndexes) {
-                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
-                if (column != null) {
-                    column.DisplayIndex = index.Value;
-                }
-            }
+            dgTeamMembers.ChangeHeaderIndexes(headerIndexes);
         }
 
         private void RenameHeaders() {
-            var headerMappings = new Dictionary<string, string> {
+            var headerNames = new Dictionary<string, string>
+{
                 { "User", "Korisničko ime" },
                 { "ProjectRole", "Uloga" }
             };
-            foreach (var mapping in headerMappings) {
-                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
-                if (column != null) {
-                    column.Header = mapping.Value;
-                }
-            }
+            dgTeamMembers.RenameHeaders(headerNames);
         }
 
         private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {

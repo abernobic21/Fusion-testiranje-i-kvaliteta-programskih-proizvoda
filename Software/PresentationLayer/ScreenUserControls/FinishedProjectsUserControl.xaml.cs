@@ -56,57 +56,37 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void HideFinishedProjectsHeaders() {
             var headersToHide = new List<string> { "Id", "Finished", "Description", "Meetings", "Tasks", "TeamMembers" };
-            foreach (var header in headersToHide) {
-                var column = dgFinishedProjects.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null) {
-                    column.Visibility = Visibility.Hidden;
-                }
-            }
-        }
-
-        private void ChangeFinishedProjectsDateFormats() {
-            var dateHeaders = new List<string> { "StartDate", "FinishDate", "Deadline" };
-            foreach (var header in dateHeaders) {
-                var column = dgFinishedProjects.Columns.SingleOrDefault(c => c.Header.ToString() == header) as DataGridTextColumn;
-                if (column != null) {
-                    var binding = column.Binding as Binding;
-                    if (binding != null) {
-                        binding.StringFormat = "dd.MM.yyyy";
-                    }
-                }
-            }
+            dgFinishedProjects.HideHeaders(headersToHide);
         }
 
         private void ChangeFinishedProjectsHeadersIndexes() {
-            var headerIndexes = new Dictionary<string, int> {
+            var headerIndexes = new Dictionary<string, int>
+            {
                 { "Name", 0 },
                 { "StartDate", 1 },
                 { "FinishDate", 2 },
                 { "Deadline", 3 },
                 { "Budget", 4 }
             };
-            foreach (var index in headerIndexes) {
-                var column = dgFinishedProjects.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
-                if (column != null) {
-                    column.DisplayIndex = index.Value;
-                }
-            }
+            dgFinishedProjects.ChangeHeaderIndexes(headerIndexes);
         }
 
         private void RenameFinishedProjectsHeaders() {
-            var headerMappings = new Dictionary<string, string> {
+            var headerNames = new Dictionary<string, string>
+            {
                 { "Name", "Naziv" },
                 { "StartDate", "Datum početka" },
                 { "FinishDate", "Datum završetka" },
                 { "Deadline", "Rok" },
                 { "Budget", "Budžet" }
             };
-            foreach (var mapping in headerMappings) {
-                var column = dgFinishedProjects.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
-                if (column != null) {
-                    column.Header = mapping.Value;
-                }
-            }
+            dgFinishedProjects.RenameHeaders(headerNames);
+        }
+
+        private void ChangeFinishedProjectsDateFormats() {
+            dgFinishedProjects.SetStandardDateFormat("StartDate");
+            dgFinishedProjects.SetStandardDateFormat("FinishDate");
+            dgFinishedProjects.SetStandardDateFormat("Deadline");
         }
 
     }

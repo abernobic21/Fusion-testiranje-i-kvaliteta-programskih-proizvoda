@@ -74,30 +74,13 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void HideTaskHeaders() {
-            var headersToHide = new List<string> { "Id","Description", "ProjectId", "TaskStatusId", "TaskPriorityId", "Assignees", "Project" };
-            foreach (var header in headersToHide) {
-                var column = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null) {
-                    column.Visibility = Visibility.Hidden;
-                }
-            }
-        }
-
-        private void ChangeTaskDateFormats() {
-            var dateHeaders = new List<string> { "StartTime", "FinishTime", "Deadline" };
-            foreach (var header in dateHeaders) {
-                var column = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == header) as DataGridTextColumn;
-                if (column != null) {
-                    var binding = column.Binding as System.Windows.Data.Binding;
-                    if (binding != null) {
-                        binding.StringFormat = "dd.MM.yyyy hh:MM";
-                    }
-                }
-            }
+            var headersToHide = new List<string> { "Id", "Description", "ProjectId", "TaskStatusId", "TaskPriorityId", "Assignees", "Project" };
+            dgTasks.HideHeaders(headersToHide);
         }
 
         private void ChangeTaskHeadersIndexes() {
-            var headerIndexes = new Dictionary<string, int> {
+            var headerIndexes = new Dictionary<string, int>
+            {
                 { "Name", 0 },
                 { "StartTime", 1 },
                 { "Deadline", 2 },
@@ -106,16 +89,12 @@ namespace PresentationLayer.ScreenUserControls {
                 { "TaskStatus", 5 },
                 { "Expenses", 6 }
             };
-            foreach (var index in headerIndexes) {
-                var column = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
-                if (column != null) {
-                    column.DisplayIndex = index.Value;
-                }
-            }
+            dgTasks.ChangeHeaderIndexes(headerIndexes);
         }
 
         private void RenameTaskHeaders() {
-            var headerMappings = new Dictionary<string, string> {
+            var headerNames = new Dictionary<string, string>
+            {           
                 { "Name", "Naziv" },
                 { "StartTime", "Vrijeme početka" },
                 { "FinishTime", "Vrijeme završetka" },
@@ -124,12 +103,13 @@ namespace PresentationLayer.ScreenUserControls {
                 { "TaskStatus", "Status" },
                 { "Expenses", "Troškovi" }
             };
-            foreach (var mapping in headerMappings) {
-                var column = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
-                if (column != null) {
-                    column.Header = mapping.Value;
-                }
-            }
+            dgTasks.RenameHeaders(headerNames);
+        }
+
+        private void ChangeTaskDateFormats() {
+            dgTasks.SetStandardDateFormat("StartDate");
+            dgTasks.SetStandardDateFormat("FinishDate");
+            dgTasks.SetStandardDateFormat("Deadline");
         }
 
         private void ChangeTeamMembersDataGridColumnHeaders() {
@@ -139,39 +119,26 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void HideTeamMembersHeaders() {
-            var headersToHide = new List<string> { "UserId", "ProjectId", "ProjectRoleId", "InviteAccepted", "Project", "Assignees","Attendees", "Project", "Description" };
-            foreach (var header in headersToHide) {
-                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null) {
-                    column.Visibility = Visibility.Hidden;
-                }
-            }
+            var headersToHide = new List<string> { "UserId", "ProjectId", "ProjectRoleId", "InviteAccepted", "Project", "Assignees", "Attendees", "Project", "Description" };
+            dgTeamMembers.HideHeaders(headersToHide);
         }
 
         private void ChangeTeamMemberHeadersIndexes() {
-            var headerIndexes = new Dictionary<string, int> {
+            var headerIndexes = new Dictionary<string, int>
+            {
                 { "User", 0 },
                 { "ProjectRole", 1 },
             };
-            foreach (var index in headerIndexes) {
-                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
-                if (column != null) {
-                    column.DisplayIndex = index.Value;
-                }
-            }
+            dgTeamMembers.ChangeHeaderIndexes(headerIndexes);
         }
 
         private void RenameTeamMemberHeaders() {
-            var headerMappings = new Dictionary<string, string> {
+            var headerNames = new Dictionary<string, string>
+            {
                 { "User", "Korisničko ime" },
                 { "ProjectRole", "Uloga" },
             };
-            foreach (var mapping in headerMappings) {
-                var column = dgTeamMembers.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
-                if (column != null) {
-                    column.Header = mapping.Value;
-                }
-            }
+            dgTeamMembers.RenameHeaders(headerNames);
         }
 
         private string GetSavePath() {
