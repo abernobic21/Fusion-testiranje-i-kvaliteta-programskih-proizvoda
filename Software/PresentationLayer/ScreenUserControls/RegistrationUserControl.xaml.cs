@@ -1,26 +1,16 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Authentication;
+using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Exceptions;
 using EntitiesLayer;
 using System;
-using System.Collections.Generic;
 using System.Diagnostics;
-using System.IO;
-using System.Linq;
-using System.Text;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for RegistrationUserControl.xaml
     /// <Author> Gabriel Vesel </Author>

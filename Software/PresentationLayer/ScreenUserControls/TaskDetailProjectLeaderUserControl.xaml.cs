@@ -2,32 +2,22 @@
 using BusinessLogicLayer;
 using EntitiesLayer;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using PresentationLayer.UserControls;
 using Xceed.Wpf.Toolkit;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for TaskDetailProjectLeaderUserControl.xaml
     /// <Author> Nino Lončar, Gabriel Vesel prilagodio za project leader-a </Author>
     /// </summary>
     public partial class TaskDetailProjectLeaderUserControl : UserControl
     {
-        private EntitiesLayer.Task SelectedTask;
-        public TaskDetailProjectLeaderUserControl(EntitiesLayer.Task selectedTask)
+        private Task SelectedTask;
+        public TaskDetailProjectLeaderUserControl(Task selectedTask)
         {
             InitializeComponent();
             SelectedTask = selectedTask;
@@ -176,7 +166,7 @@ namespace PresentationLayer.ScreenUserControls
         private void btnFinishTask_Click(object sender, RoutedEventArgs e) {
             var taskStatusService = new TaskStatusService();
             decimal cost = (decimal)decCost.Value;
-            EntitiesLayer.TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
+            TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
 
             var taskService = new TaskService();
 
@@ -209,7 +199,7 @@ namespace PresentationLayer.ScreenUserControls
         private void btnReturnForRework_Click(object sender, RoutedEventArgs e)
         {
             var taskStatusService = new TaskStatusService();
-            EntitiesLayer.TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
             var taskService = new TaskService();
 
@@ -230,7 +220,7 @@ namespace PresentationLayer.ScreenUserControls
             ShowFinishButton();
 
             var taskStatusService = new TaskStatusService();
-            EntitiesLayer.TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
             var taskService = new TaskService();
 

@@ -1,24 +1,16 @@
-﻿using Org.BouncyCastle.Utilities;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 
-namespace BusinessLogicLayer
-{
+namespace BusinessLogicLayer.Encrypting {
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>
-    public class Sha256PasswordEncrypter : IPasswordEncrypter
-    {
-        public string Encrypt(string password, string salt)
-        {
+    public class Sha256PasswordEncrypter : IPasswordEncrypter {
+        public string Encrypt(string password, string salt) {
             byte[] hashBytes = ComputeHash(password, salt);
 
             return ConvertBytesToHexString(hashBytes);
-            
+
         }
 
         private byte[] ComputeHash(string password, string salt) {

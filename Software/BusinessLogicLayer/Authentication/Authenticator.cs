@@ -1,4 +1,5 @@
-﻿using BusinessLogicLayer.Services;
+﻿using BusinessLogicLayer.Encrypting;
+using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
@@ -6,8 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLogicLayer
-{
+namespace BusinessLogicLayer {
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>

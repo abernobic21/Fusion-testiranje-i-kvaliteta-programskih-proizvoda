@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using EntitiesLayer.Views;
@@ -18,8 +19,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// <Author>Nino Lončar</Author>
     /// </summary>
