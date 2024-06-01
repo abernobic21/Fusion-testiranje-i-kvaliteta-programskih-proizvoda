@@ -1,13 +1,11 @@
 ﻿using BusinessLogicLayer.Services;
 using EntitiesLayer;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
-namespace BusinessLogicLayer.PDF_generation {
-    public class MeetingReportPdfContentGenerator : PdfContentGenerator {
+namespace BusinessLogicLayer.PDF_generation
+{
+	public class MeetingReportPdfContentGenerator : PdfContentGenerator {
         private Meeting SelectedMeeting { get; set; }
         public MeetingReportPdfContentGenerator(Meeting selectedMeeting) {
             SelectedMeeting = selectedMeeting;
