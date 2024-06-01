@@ -24,171 +24,218 @@ namespace PresentationLayer.ScreenUserControls
     /// </summary>
     public partial class TaskDetailsUserControl : UserControl
     {
-        private Task SelectedTask;
-        public TaskDetailsUserControl(Task selectedTask)
+        private readonly Task SelectedTask;
+		private readonly ProgressCommentService progressCommentService;
+		private readonly TaskStatusService taskStatusService;
+		private readonly TaskService taskService;
+		private readonly ProjectService projectService;
+		private readonly AssigneeService assigneeService;
+		public TaskDetailsUserControl(Task selectedTask)
         {
             InitializeComponent();
             SelectedTask = selectedTask;
-        }
+
+		    assigneeService = new AssigneeService();
+			progressCommentService = new ProgressCommentService();
+			taskStatusService = new TaskStatusService();
+			taskService = new TaskService();
+			projectService = new ProjectService();
+
+		}
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            lblTaskName.Content = SelectedTask.Name;
-            txtDeadline.Text = SelectedTask.Deadline.ToString();
-            txtTaskPriority.Text = SelectedTask.TaskPriority.Name;
-            txtTaskStatus.Text = SelectedTask.TaskStatus.Name;
-            txtTaskDescription.Text = SelectedTask.Description;
+			btnBack.Content = new BackButton();
 
-            btnBack.Content = new BackButton();
-
+			ShowTaskData();
             LoadComments();
             LoadAssignees();
-
             DisplayControls();
 
         }
+
+        private void ShowTaskData()
+        {
+			lblTaskName.Content = SelectedTask.Name;
+			txtDeadline.Text = SelectedTask.Deadline.ToString();
+			txtTaskPriority.Text = SelectedTask.TaskPriority.Name;
+			txtTaskStatus.Text = SelectedTask.TaskStatus.Name;
+			txtTaskDescription.Text = SelectedTask.Description;
+		}
 
         private void DisplayControls()
         {
             var taskAuthorizer = new TaskAuthorizer();
             bool userIsAssignee = taskAuthorizer.CheckIfUserIsAssignee(SelectedTask.Id);
 
-            if (userIsAssignee == false)
+            if (!userIsAssignee)
             {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-            }
+                HideCommentingControls();
+
+			}
             else
             {
                 CheckTaskStatus();
             }
         }
 
+        private void HideCommentingControls()
+        {
+			txtComment.Visibility = Visibility.Hidden;
+			btnAddComment.Visibility = Visibility.Hidden;
+			lblComment.Visibility = Visibility.Hidden;
+		}
+
         private void LoadAssignees()
         {
-            var assigneeService = new AssigneeService();
+
             dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
 
-            dgAssignees.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").Header = "Korisničko ime";
-            dgAssignees.Columns.FirstOrDefault(c => c.Header.ToString() == "ProjectRole").Header = "Uloga";
-        }
+			var headerNames = new Dictionary<string, string>
+			{
+				{"Username","Korisničko ime" },
+				{"ProjectRole","Uloga" },
+			};
 
-        private void LoadComments()
+            dgAssignees.RenameHeaders(headerNames);
+
+
+		}
+		private void LoadComments()
         {
-            var progressCommentService = new ProgressCommentService();
             dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
+			
+            var headerIndexes = new Dictionary<string, int>
+			{
+				{"Username",0 },
+				{"Date",1 },
+				{"Comment",2 }
+			};
+			dgComments.ChangeHeaderIndexes(headerIndexes);
 
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").DisplayIndex = 0;
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").DisplayIndex = 1;
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").DisplayIndex = 2;
+			var headerNames = new Dictionary<string, string>
+			{
+				{"Username","Korisničko ime" },
+				{"Date","Datum" },
+				{"Comment","Komentar" }
+			};
 
+			dgComments.RenameHeaders(headerNames);
 
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").Header = "Korisničko ime";
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").Header = "Datum";
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").Header = "Komentar";
+		}
 
-
-        }
-
-        private void CheckTaskStatus()
+		private void CheckTaskStatus()
         {
             string status = SelectedTask.TaskStatus.Name.ToLower();
 
             if(status =="nije započet")
             {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnStartTask.Visibility = Visibility.Visible;
-                btnStartTask.Margin = new Thickness(20, 0, 50, 0);
+                HideCommentingControls();
+                ShowButton(btnStartTask);
 
             } 
             else if (status =="u tijeku")
             {
-                btnGiveForReview.Visibility = Visibility.Visible;
-                btnGiveForReview.Margin = new Thickness(20, 0, 50, 0);
+                ShowButton(btnGiveForReview);
             }
             else if(status == "završen")
             {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-            }
+                HideCommentingControls();
+
+			}
 
         }
+        private void ShowButton(Button button)
+        {
+            button.Visibility = Visibility.Visible;
+            button.Margin = new Thickness(20, 0, 50, 0);
+		}
 
         private void btnAddComment_Click(object sender, RoutedEventArgs e)
         {
 
             if(txtComment.Text.Length > 0)
             {
-                ProgressComment progressComment = new ProgressComment
-                {
-                    AssigneeTaskId = SelectedTask.Id,
-                    AssigneeTeamMemberProjectId = SelectedTask.ProjectId,
-                    AssigneeTeamMemberUserId = Authenticator.LoggedInUser.Id,
-                    Date = DateTime.Now,
-                    Comment = txtComment.Text
-                };
+                AddComment();
 
-                txtComment.Text = "";
-                var progressCommentService = new ProgressCommentService();
-                progressCommentService.AddProgressComment(progressComment);
-                LoadComments();
+				txtComment.Text = "";
+				LoadComments();
 				lblMessage.Visibility = Visibility.Hidden;
 			}
             else
             {
-                lblMessage.Foreground = Brushes.DarkRed;
-				lblMessage.Visibility = Visibility.Visible;
-            }
+                ShowErrorMessage();
+
+			}
         }
+
+		private void AddComment()
+		{
+			ProgressComment progressComment = new ProgressComment
+			{
+				AssigneeTaskId = SelectedTask.Id,
+				AssigneeTeamMemberProjectId = SelectedTask.ProjectId,
+				AssigneeTeamMemberUserId = Authenticator.LoggedInUser.Id,
+				Date = DateTime.Now,
+				Comment = txtComment.Text
+			};
+			progressCommentService.AddProgressComment(progressComment);
+		}
+
+
+		private void ShowErrorMessage()
+        {
+			lblMessage.Foreground = Brushes.DarkRed;
+			lblMessage.Visibility = Visibility.Visible;
+		}
+
         private void btnStartTask_Click(object sender, RoutedEventArgs e)
         {
-            btnGiveForReview.Visibility = Visibility.Visible;
-            txtComment.Visibility = Visibility.Visible;
-            btnAddComment.Visibility = Visibility.Visible;
-            lblComment.Visibility = Visibility.Visible;
-            btnStartTask.Visibility = Visibility.Collapsed;
-            btnGiveForReview.Margin = new Thickness(20, 0, 50, 0);
+            UpdateUiForStartedTask();
+            SetTaskStatusToInProgress();
 
-            var taskStatusService = new TaskStatusService();
-            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+		}
+        private void UpdateUiForStartedTask()
+        {
+			btnStartTask.Visibility = Visibility.Collapsed;
+            ShowCommentingControls();
+			ShowButton(btnGiveForReview);
+		}
+        private void ShowCommentingControls()
+        {
+			txtComment.Visibility = Visibility.Visible;
+			btnAddComment.Visibility = Visibility.Visible;
+			lblComment.Visibility = Visibility.Visible;
+		}
+        private void SetTaskStatusToInProgress()
+        {
+			TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
-            var taskService = new TaskService();
+			SelectedTask.TaskStatusId = inProgressStatus.Id;
+			SelectedTask.StartTime = DateTime.Now;
+			txtTaskStatus.Text = inProgressStatus.Name;
 
-            SelectedTask.TaskStatusId = inProgressStatus.Id;
-            SelectedTask.StartTime = DateTime.Now;
-            txtTaskStatus.Text = inProgressStatus.Name;
-
-            taskService.Update(SelectedTask);
-            
-
-
-        }
-
+			taskService.Update(SelectedTask);
+		}
         private void btnGiveForReview_Click(object sender, RoutedEventArgs e)
         {
             btnGiveForReview.Visibility = Visibility.Collapsed;
+			SetTaskStatusToWaitingForReview();
+		}
+		private void SetTaskStatusToWaitingForReview()
+		{
+			TaskStatus waitingForReviewStatus = taskStatusService.GetWaitingForReviewStatus();
 
-            var taskStatusService = new TaskStatusService();
-            TaskStatus waitingForReviewStatus = taskStatusService.GetWaitingForReviewStatus();
+			SelectedTask.TaskStatusId = waitingForReviewStatus.Id;
+			txtTaskStatus.Text = waitingForReviewStatus.Name;
 
-            var taskService = new TaskService();
+			taskService.Update(SelectedTask);
+		}
 
-            SelectedTask.TaskStatusId = waitingForReviewStatus.Id;
-            txtTaskStatus.Text = waitingForReviewStatus.Name;
-
-            taskService.Update(SelectedTask);
-
-        }
-
-        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+		private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             try
             {
-                ProjectService projectService = new ProjectService();
                 Project project = projectService.GetProjectById(SelectedTask.ProjectId);
 
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
