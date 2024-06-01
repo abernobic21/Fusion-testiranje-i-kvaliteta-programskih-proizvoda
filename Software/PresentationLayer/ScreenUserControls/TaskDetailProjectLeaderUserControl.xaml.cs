@@ -83,6 +83,7 @@ namespace PresentationLayer.ScreenUserControls {
                         ShowStartButton();
                     } else {
                         ShowFinishButton();
+                        HideComments();
                     }
                     break;
                 case "u tijeku":
@@ -96,6 +97,7 @@ namespace PresentationLayer.ScreenUserControls {
                     ShowReturnForReworkButton();
                     break;
                 case "završen":
+                    HideComments();
                     HideCost();
                     HideFinnishButton();
                     break;
