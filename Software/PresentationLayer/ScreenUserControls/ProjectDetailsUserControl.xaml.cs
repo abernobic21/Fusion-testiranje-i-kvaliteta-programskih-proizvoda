@@ -55,6 +55,7 @@ namespace PresentationLayer.ScreenUserControls {
                 btnAddMember.Visibility = Visibility.Collapsed;
                 btnDeleteTask.Visibility = Visibility.Collapsed;
                 btnAddTask.Visibility = Visibility.Collapsed;
+                btnFinishProject.Visibility = Visibility.Collapsed;
             }
         }
 
