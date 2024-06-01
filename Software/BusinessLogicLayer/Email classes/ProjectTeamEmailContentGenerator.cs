@@ -13,7 +13,7 @@ namespace BusinessLogicLayer.Email_classes
     /// </summary>
     public class ProjectTeamEmailContentGenerator : EmailContentGenerator
     {
-        private string ProjectName;
+        private readonly string ProjectName;
 
         public ProjectTeamEmailContentGenerator(string projectName)
         {
