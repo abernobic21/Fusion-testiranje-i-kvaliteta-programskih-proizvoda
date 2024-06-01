@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Text;
 
 namespace BusinessLogicLayer.PDF_generation
 {
-    /// <summary>
-    /// <Author>Nino Lončar</Author>
-    /// </summary>
-    public abstract class PdfContentGenerator : IPdfContentGenerator
+	/// <summary>
+	/// <Author>Nino Lončar</Author>
+	/// </summary>
+	public abstract class PdfContentGenerator : IPdfContentGenerator
     {
         public abstract string GenerateContent();
 

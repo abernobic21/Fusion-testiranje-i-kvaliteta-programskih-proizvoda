@@ -1,23 +1,18 @@
 ﻿using BusinessLogicLayer.Exceptions;
 using iText.Html2pdf;
-using iText.IO.Font;
 using iText.IO.Font.Constants;
 using iText.Kernel.Font;
 using iText.Kernel.Pdf;
 using iText.Layout;
 using iText.Layout.Font;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLogicLayer.PDF_generation
 {
-    /// <summary>
-    /// <Author>Nino Lončar</Author>
-    /// </summary>
-    public class PdfGenerator
+	/// <summary>
+	/// <Author>Nino Lončar</Author>
+	/// </summary>
+	public class PdfGenerator
     {
         public IPdfContentGenerator PdfContentGenerator { get; set; }
 

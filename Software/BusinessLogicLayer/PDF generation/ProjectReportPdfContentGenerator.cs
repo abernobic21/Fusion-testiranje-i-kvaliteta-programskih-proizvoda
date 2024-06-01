@@ -2,17 +2,14 @@
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Text;
-
-
 
 namespace BusinessLogicLayer.PDF_generation
 {
-    /// <summary>
-    /// <Author>Nino Lončar</Author>
-    /// </summary>
-    public class ProjectReportPdfContentGenerator : PdfContentGenerator
+	/// <summary>
+	/// <Author>Nino Lončar</Author>
+	/// </summary>
+	public class ProjectReportPdfContentGenerator : PdfContentGenerator
     {
         private Project SelectedProject { get; set; }
 
