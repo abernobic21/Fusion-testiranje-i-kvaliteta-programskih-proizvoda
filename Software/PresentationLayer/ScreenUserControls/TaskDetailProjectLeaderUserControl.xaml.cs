@@ -17,6 +17,7 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using PresentationLayer.UserControls;
 using Xceed.Wpf.Toolkit;
+using BusinessLogicLayer.Authorization;
 
 namespace PresentationLayer.ScreenUserControls
 {
