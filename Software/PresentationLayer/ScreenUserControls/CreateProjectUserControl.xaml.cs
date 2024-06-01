@@ -49,6 +49,10 @@ namespace PresentationLayer.ScreenUserControls {
                 lblExceptionMessage.Content = ex.Info;
                 return;
             }
+            CreateProject();
+        }
+
+        private void CreateProject() {
             ProjectService projectService = new ProjectService();
             TeamMember projectLeader = BuildProjectLeader();
             Project project = BuildProject();
@@ -56,6 +60,7 @@ namespace PresentationLayer.ScreenUserControls {
             projectService.AddProject(project);
             ChangeScreen();
         }
+
         private Project BuildProject() {
             return new Project {
                 Name = txtName.Text,

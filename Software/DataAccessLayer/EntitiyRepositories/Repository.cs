@@ -13,7 +13,7 @@ namespace DataAccessLayer.EntitiyRepositories
 
         protected DbSet<T> Entities { get; set; }
 
-        public Repository(DatabaseModel context)
+        protected Repository(DatabaseModel context)
         {
             Context = new DatabaseModel();
             Entities = Context.Set<T>();

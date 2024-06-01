@@ -38,6 +38,7 @@ namespace DataAccessLayer.EntitiyRepositories {
 
         public override int Update(Meeting entity) {
             var existingMeeting = Entities.SingleOrDefault(m => m.Id == entity.Id);
+            if (existingMeeting == null) return SaveChanges();
             existingMeeting.Description = entity.Description;
             existingMeeting.Record = entity.Record;
             existingMeeting.FinishTime = entity.FinishTime;
@@ -54,7 +55,7 @@ namespace DataAccessLayer.EntitiyRepositories {
 
         public IQueryable<Meeting> GetAllIncomingMeetingsByUserId(int userId) {
             var query = from m in Entities.Include("Project")
-                        where m.Project.Finished != true
+                        where !m.Project.Finished
                         && m.FinishTime == null
                         && m.Attendees.Any(a => a.TeamMember.UserId == userId)
                         && m.Attendees.Any(a => a.TeamMemberProjectId == m.ProjectId)

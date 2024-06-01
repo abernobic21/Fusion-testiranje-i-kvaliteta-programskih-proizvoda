@@ -31,7 +31,7 @@ namespace DataAccessLayer.EntitiyRepositories {
         public IQueryable<TeamMember> GetTeamMembersByProjectId(int projectId)
         {
             var query = from t in Entities.Include("ProjectRole").Include("User")
-                        where t.ProjectId == projectId && t.InviteAccepted == true
+                        where t.ProjectId == projectId && t.InviteAccepted
                         orderby t.ProjectRole.Name descending
                         select t;
             return query;
@@ -59,7 +59,9 @@ namespace DataAccessLayer.EntitiyRepositories {
         public int AcceptInvitation(int userId, int projectId)
         {
             var teamMember = Entities.FirstOrDefault(t => t.UserId == userId && t.ProjectId == projectId);
-            teamMember.InviteAccepted = true;
+            if (teamMember != null) {
+                teamMember.InviteAccepted = true;
+            }
             return SaveChanges();
         }
 
@@ -106,7 +108,7 @@ namespace DataAccessLayer.EntitiyRepositories {
         {
             var query = from t in Entities.Include("ProjectRole").Include("User")
                         where t.ProjectId == projectId
-                        where t.ProjectId == projectId && t.InviteAccepted == true
+                        where t.ProjectId == projectId && t.InviteAccepted
                         select t;
             return query;
         }
