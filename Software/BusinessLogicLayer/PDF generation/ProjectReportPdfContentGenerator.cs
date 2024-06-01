@@ -10,275 +10,220 @@ namespace BusinessLogicLayer.PDF_generation
 	/// <Author>Nino Lončar</Author>
 	/// </summary>
 	public class ProjectReportPdfContentGenerator : PdfContentGenerator
-    {
-        private Project SelectedProject { get; set; }
+	{
+		private Project SelectedProject { get; set; }
 
-        public ProjectReportPdfContentGenerator(Project selectedProject) {
-        SelectedProject = selectedProject;
-        }
-        public override string GenerateContent()
-        {
-            StringBuilder sb = new StringBuilder();
+		private readonly TaskService taskService = new TaskService();
+		private readonly TeamMemberService teamMemberService = new TeamMemberService();
+		public ProjectReportPdfContentGenerator(Project selectedProject)
+		{
+			SelectedProject = selectedProject;
+		}
+		public override string GenerateContent()
+		{
+			StringBuilder sb = new StringBuilder();
 
-            sb.Append("<html lang=\"hr\">");
+			sb.Append("<html lang=\"hr\">");
 
-            sb.Append("<head>");
-            sb.Append("<meta charset=\"UTF-8\"/>");
-            sb.Append(GenerateCssStyle());
-            sb.Append("</head>");
+			sb.Append("<head> <meta charset=\"UTF-8\"/>");
+			sb.Append(GenerateCssStyle());
+			sb.Append("</head> <body>");
 
-            sb.Append("<body>");
+			sb.Append(GenerateHeader());
+			sb.Append(GenerateBody());
+			sb.Append(GenerateFooter());
 
-            sb.Append(GenerateHeader());
-            sb.Append(GenerateBody());
-            sb.Append(GenerateFooter());
+			sb.Append("</body> </html>");
 
-            sb.Append("</body>");
-
-            sb.Append("</html>");
-
-            return sb.ToString();
-        }
+			return sb.ToString();
+		}
 
 
-        protected override string GenerateBody()
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append(GenerateBasicInfoContent());
-            sb.Append(GenerateTeamMembersTable());
-            sb.Append(GenerateTaskReport());
-            return sb.ToString();
+		protected override string GenerateBody()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append(GenerateProjectInfo());
+			sb.Append(GenerateTeamMembersTable());
+			sb.Append(GenerateTaskReport());
+			return sb.ToString();
 
-        }
-        private string GenerateBasicInfoContent()
-        {
+		}
+		private string GenerateProjectInfo()
+		{
+			StringBuilder sb = new StringBuilder();
 
-            var taskService = new TaskService();
+			sb.Append(GenerateLabelValuePairString("Naziv projekta: ", SelectedProject.Name));
+			sb.Append(GenerateLabelValuePairString("Opis projekta: ", SelectedProject.Description));
+			sb.Append(GenerateLabelValuePairString("Datum početka: ", FormatDate(SelectedProject.StartDate)));
+			sb.Append(GenerateLabelValuePairString("Datum završetka: ", FormatDate(SelectedProject.FinishDate)));
+			sb.Append(GenerateLabelValuePairString("Rok: ", FormatDate(SelectedProject.Deadline)));
 
-            StringBuilder sb = new StringBuilder();
+			sb.Append(GenerateTimeSpanInDaysString("Projekt je trajao: ", SelectedProject.GetProjectDuration()));
+			sb.Append(GenerateTimeSpanInDaysString("Projekt je kasnio: ", SelectedProject.GetProjectDelay()));
 
-            sb.Append("<span>");
-            sb.Append("<b>Naziv projekta: </b>");
-            sb.Append(SelectedProject.Name);
-            sb.Append("</span>");
-            sb.Append("<br>");
+			sb.Append(GenerateLabelValuePairString("Budžet: ", SelectedProject.Budget.ToString()));
 
-            sb.Append("<span>");
-            sb.Append("<b>Opis projekta: </b>");
-            sb.Append(SelectedProject.Description);
-            sb.Append("</span>");
-            sb.Append("<br>");
+			decimal expenses = taskService.GetTaskExpensesSumByProjectId(SelectedProject.Id);
+			sb.Append(GenerateLabelValuePairString("Troškovi: ", expenses.ToString()));
 
+			decimal difference = (decimal)(SelectedProject.Budget - expenses);
+			sb.Append(GenerateDiffernceString(difference));
 
-            sb.Append("<span>");
-            sb.Append("<b>Datum početka: </b>");
-            sb.Append(SelectedProject.StartDate.GetValueOrDefault().ToLocalTime().ToShortDateString());
-            sb.Append("</span>");
-            sb.Append("</br>");
+			sb.Append("<br><br><br>");
 
-            if (SelectedProject.FinishDate != null)
-            {
-                sb.Append("<span>");
-                sb.Append("<b>Datum završetka: </b>");
-                sb.Append(SelectedProject.FinishDate.GetValueOrDefault().ToLocalTime().ToShortDateString());
-                sb.Append("</span>");
-                sb.Append("</br>");
-            }
+			return sb.ToString();
+		}
 
-            sb.Append("<span >");
-            sb.Append("<b>Rok: </b>");
-            sb.Append(SelectedProject.Deadline.GetValueOrDefault().ToLocalTime().ToShortDateString());
-            sb.Append("</span>");
-            sb.Append("<br>");
+		private string GenerateLabelValuePairString(string label, string value)
+		{
+			string labelValuePair = "";
 
-            TimeSpan? projectDuration = SelectedProject.GetProjectDuration();
-            if (projectDuration != null && projectDuration.Value.TotalDays>0)
-            {
-                sb.Append("<span>");
-                sb.Append("<b>Projekt je trajao: </b>");
-                sb.Append($"{projectDuration.Value.TotalDays} dana");
-                sb.Append("</span>");
-                sb.Append("<br>");
-            }
+			if (!string.IsNullOrEmpty(value))
+			{
+				labelValuePair= $"<span><b>{label}</b>{value}</span><br>";
+			}
+			return labelValuePair;
+		}
 
-            TimeSpan? projectDelay = SelectedProject.GetProjectDelay();
-            if (projectDelay != null && projectDelay.Value.TotalDays > 0)
-            {
-                sb.Append("<span>");
-                sb.Append("<b>Projekt je kasnio: </b>");
-                sb.Append($"{projectDelay.Value.TotalDays} dana");
-                sb.Append("</span>");
-                sb.Append("<br>");
+		private string GenerateDiffernceString(decimal difference)
+		{
+			string cssClass = "";
 
-            }
+			if (difference > 0)
+			{
+				cssClass = "green-text";
+			}
+			else if (difference < 0)
+			{
+				cssClass = "red-text";
+			}
 
+			string differnceString = $"<b>Razlika: </b><span class=\"{cssClass}\">{difference}</span><br>";
 
-            sb.Append("<span>");
-            sb.Append("<b>Budžet: </b>");
-            sb.Append($"{SelectedProject.Budget}");
-            sb.Append("</span>");
-            sb.Append("<br>");
+			return differnceString;
+		}
 
-            decimal expenses = taskService.GetTaskExpensesSumByProjectId(SelectedProject.Id);
+		private string GenerateTimeSpanInDaysString(string label, TimeSpan? duration)
+		{
+			string durationString = "";
+			if (duration.HasValue && duration.Value.TotalDays > 0)
+			{
+				durationString = GenerateLabelValuePairString(label, $"{duration.Value.TotalDays} dana");
+			}
+			return durationString;
+		}
 
-            sb.Append("<span>");
-            sb.Append("<b>Troškovi: </b>");
-            sb.Append($"{expenses}");
-            sb.Append("</span>");
-            sb.Append("<br>");
+		private string FormatDate(DateTime? date)
+		{
+			if (date != null)
+			{
+				return date.Value.ToShortDateString();
+			}
+			else
+			{
+				return "";
+			}
+		}
+		private string GenerateTeamMembersTable()
+		{
+			List<TeamMember> teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
 
-            decimal difference = (decimal)(SelectedProject.Budget - expenses);
+			StringBuilder sb = new StringBuilder();
 
+			sb.Append("<div class=\"text-center\"><b>Projektni tim</b> </div>");
+			sb.Append("<br>");
+			sb.Append("<table class=\"horizontal-center\"> <tbody>");
 
-            sb.Append("<b>Razlika: </b>");
-            if (difference > 0)
-            {
-                sb.Append("<span class=\"green-text\">");
-                sb.Append($"{difference}");
-            }
-            else if((difference < 0))
-            {
-                sb.Append("<span class=\"red-text\">");
-                sb.Append($"{difference}");
-            }
-            else
-            {
-                sb.Append("<span>");
-                sb.Append($"{difference}");
-            }
-            sb.Append("</span>");
-            sb.Append("<br>");
+			foreach (TeamMember teamMember in teamMembers)
+			{
+				sb.Append(GenerateTeamMemberTableRow(teamMember.User.Username, teamMember.ProjectRole.Name));
+			}
 
-            sb.Append("<br>");
-            sb.Append("<br>");
-            sb.Append("<br>");
-            return sb.ToString();
-        }
+			sb.Append("</tbody> </table>");
+			return sb.ToString();
+		}
 
-        private string GenerateTeamMembersTable()
-        {
-            var teamMemberService = new TeamMemberService();
+		private string GenerateTeamMemberTableRow(string username, string roleName)
+		{
+			return $"<tr> <td> {username} </td> <td> {roleName} </td> </tr>";
+		}
 
-            List<TeamMember> teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
+		private string GenerateTaskReport()
+		{
+			List<Task> tasks = taskService.GetTasksByProjectId(SelectedProject.Id);
 
-            StringBuilder sb = new StringBuilder();
+			StringBuilder sb = new StringBuilder();
 
-            sb.Append("<div class=\"text-center\"><b>Projektni tim</b></div>");
-            sb.Append("<br>");
-            sb.Append("<table class=\"horizontal-center\"><tbody>");
-
-            foreach(TeamMember teamMemmber in teamMembers)
-            {
-                sb.Append("<tr>");
-                sb.Append($"<td>{teamMemmber.User.Username}</td>");
-                sb.Append($"<td>{teamMemmber.ProjectRole.Name}</td>");
-                sb.Append("</tr>");
-            }
-            sb.Append("</tbody></table>");
-            return sb.ToString();
-        }
+			sb.Append("<br> <br> <br>");
+			sb.Append("<h2> Zadaci </h2>");
+			sb.Append("<br> <hr>");
 
 
-        private string GenerateTaskReport()
-        {
-            var taskService = new TaskService();
+			foreach (Task task in tasks)
+			{
 
-            List<Task> tasks = taskService.GetTasksByProjectId(SelectedProject.Id);
+				sb.Append(GenerateTaskDetails(task));
+				sb.Append(GenerateAssigneeList(task));
+				sb.Append("<hr>");
+			}
 
-            StringBuilder sb = new StringBuilder();
+			sb.Append("<br> <br>");
+			return sb.ToString();
+		}
+		private string GenerateTaskDetails(Task task)
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append(GenerateLabelValuePairString("Naziv: ", task.Name));
+			sb.Append(GenerateLabelValuePairString("Opis: ", task.Description));
+			sb.Append(GenerateLabelValuePairString("Prioritet: ", task.TaskPriority.Name));
+			sb.Append(GenerateLabelValuePairString("Status: ", task.TaskStatus.Name));
 
-            sb.Append("<br>");
-            sb.Append("<br>");
-            sb.Append("<br>");
+			if (task.StartTime != null)
+				sb.Append(GenerateLabelValuePairString("Vrijeme početka: ", task.StartTime.ToString()));
+			
+			if (task.FinishTime != null)
+				sb.Append(GenerateLabelValuePairString("Vrijeme završetka: ", task.FinishTime.ToString()));
 
-            sb.Append("<h2>Zadaci</h2>");
-            sb.Append("<br>");
-            sb.Append("<hr>");
+			if (task.StartTime != null && task.FinishTime != null)
+				sb.Append(GenerateLabelValuePairString("Zadatak je trajao: ", $"{GetTimeSpanString(task.GetTaskDuration().Value)}"));
+			
+			var taskDelay = task.GetTaskDelay();
+			if (taskDelay != null && taskDelay.Value.TotalHours > 0)
+				sb.Append(GenerateLabelValuePairString("Zadatak je kasnio: ", $"{GetTimeSpanString(taskDelay.Value)}"));
 
-            foreach (Task task in tasks)
-            {
-                sb.Append($"<b>Naziv: </b>{task.Name} <br>");
-                sb.Append($"<b>Opis: </b>{task.Description}<br>");
-                sb.Append($"<b>Prioritet: </b>{task.TaskPriority.Name}<br>");
-                sb.Append($"<b>Status: </b>{task.TaskStatus.Name}<br>");
+			sb.Append(GenerateLabelValuePairString("Rok: ", task.Deadline.Value.ToString()));
 
+			return sb.ToString();
+		}
 
-                if (task.StartTime != null)
-                {
-                    sb.Append("<b>Vrijeme početka: </b>");
-                    sb.Append(task.StartTime.Value.ToString());
-                    sb.Append("</br>");
-                }
-                if (task.FinishTime != null)
-                {
-                    sb.Append("<span>");
-                    sb.Append("<b>Vrijeme završetka: </b>");
-                    sb.Append(task.FinishTime.Value.ToString());
-                    sb.Append("</span>");
-                    sb.Append("</br>");
-                }
+		private string GenerateAssigneeList(Task task) {
+			
+			StringBuilder sb = new StringBuilder();
 
-                if (task.StartTime != null && task.FinishTime != null)
-                {
-                    sb.Append("<span>");
-                    sb.Append("<b>Zadatak je trajao: </b>");
-                    sb.Append($"{GetTimeSpanString(task.GetTaskDuration().Value)}");
-                    sb.Append("</span>");
-                    sb.Append("</br>");
-                }
+			sb.Append($"<br><b>Sudionici: </b><br>");
 
-                var taskDelay = task.GetTaskDelay();
-               if (taskDelay != null && taskDelay.Value.TotalHours>0)
-                {
-                    sb.Append("<span>");
-                    sb.Append("<b>Zadatak je kasnio: </b>");
-                    sb.Append($"{GetTimeSpanString(taskDelay.Value)}");
-                    sb.Append("</span>");
-                    sb.Append("</br>");
-                }
+			foreach (Assignee assignee in task.Assignees)
+			{
 
-                sb.Append("<span >");
-                sb.Append("<b>Rok: </b>");
-                sb.Append(task.Deadline.Value.ToString());
-                sb.Append("</span>");
+				sb.Append($"{assignee.TeamMember.User.Username}<br>");
 
+			}
+			return sb.ToString();
+		}
+		private string GetTimeSpanString(TimeSpan timeSpan)
+		{
+			return $"{timeSpan.Days} dana, {timeSpan.Hours}h, {timeSpan.Minutes}min, {timeSpan.Seconds}s";
+		}
 
-                sb.Append("<br>");
-                sb.Append($"<b>Sudionici: </b><br>");
-
-                foreach(Assignee assignee in task.Assignees)
-                {
-
-                    sb.Append($"{assignee.TeamMember.User.Username}<br>");
-
-                }
-                sb.Append("<hr>");
-            }
-
-            sb.Append("<br>");
-            sb.Append("<br>");
-            return sb.ToString();
-        }
-
-        private string GetTimeSpanString(TimeSpan timeSpan)
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append($"{timeSpan.Days} dana, ");
-            sb.Append($"{timeSpan.Hours}h, ");
-            sb.Append($"{timeSpan.Minutes}min, ");
-            sb.Append($"{timeSpan.Seconds}s ");
-            return sb.ToString();
-        }
-
-        protected override string GenerateCssStyle()
-        {
-            StringBuilder sb = new StringBuilder();
-            sb.Append(base.GenerateCssStyle());
-            sb.Append("<style>");
-            sb.Append(".red-text { color: red;}");
-            sb.Append(".green-text { color: green;}");
-            sb.Append("</style>");
-            return sb.ToString();
-        }
-    }
+		protected override string GenerateCssStyle()
+		{
+			StringBuilder sb = new StringBuilder();
+			sb.Append(base.GenerateCssStyle());
+			sb.Append("<style>");
+			sb.Append(".red-text { color: red;}");
+			sb.Append(".green-text { color: green;}");
+			sb.Append("</style>");
+			return sb.ToString();
+		}
+	}
 }
