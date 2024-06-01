@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace PresentationLayer
@@ -21,7 +22,18 @@ namespace PresentationLayer
 			}
 		}
 
-		public static void ChangeHeaderIndexes(this DataGrid dataGrid, Dictionary<string, int> headerIndexes)
+        public static void HideHeaders(this DataGrid dataGrid, List<string> headersToHide) {
+            foreach (var header in headersToHide) 
+			{
+                var column = dataGrid.Columns.FirstOrDefault(c => c.Header.ToString() == header);
+                if (column != null) 
+				{
+                    column.Visibility = Visibility.Hidden;
+                }
+            }
+        }
+
+        public static void ChangeHeaderIndexes(this DataGrid dataGrid, Dictionary<string, int> headerIndexes)
 		{
 
 			foreach (var index in headerIndexes)
