@@ -33,5 +33,15 @@ namespace PresentationLayer
 				}
 			}
 		}
+		public static void SetStandardDateFormat(this DataGrid dataGrid, string headerName)
+		{
+			var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == headerName) as DataGridTextColumn;
+			if (column != null)
+			{
+				var binding = column.Binding as System.Windows.Data.Binding;
+				binding.StringFormat = "dd.MM.yyyy";
+			}
+
+		}
 	}
 }

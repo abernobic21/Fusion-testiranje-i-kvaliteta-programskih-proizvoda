@@ -1,24 +1,9 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Validation;
-using EntitiesLayer;
-using EntitiesLayer.Views;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Forms;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PresentationLayer.ScreenUserControls
 {
@@ -27,6 +12,10 @@ namespace PresentationLayer.ScreenUserControls
 	/// </summary>
 	public partial class ProfileUserControl : System.Windows.Controls.UserControl
 	{
+
+		private readonly ProjectService projectService = new ProjectService();
+		private readonly UserService userService = new UserService();
+		private readonly Sha256PasswordEncrypter encrypter = new Sha256PasswordEncrypter();
 		public ProfileUserControl()
 		{
 			InitializeComponent();
@@ -34,46 +23,51 @@ namespace PresentationLayer.ScreenUserControls
 
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
-			LoadData();
+			ShowUserInformation();
+			LoadCurrentProjects();
+			LoadFinishedProjects();
 		}
-
-		private void LoadData()
+		private void LoadCurrentProjects()
 		{
-			var projectService = new ProjectService();
-
 			dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
-			dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
-			ChangeDataGridHeaderNames();
 
+			dgCurrentProjects.SetStandardDateFormat("StartDate");
+
+			var headerNames = new Dictionary<string, string>
+			{
+				{"Name", "Naziv" },
+				{"Description", "Opis" },
+				{"StartDate", "Datum početka" },
+				{"FinishDate", "Datum završetka" }
+			};
+
+			dgFinishedProjects.RenameHeaders(headerNames);
+
+		}
+		private void LoadFinishedProjects()
+		{
+			dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+
+			dgFinishedProjects.SetStandardDateFormat("StartDate");
+			dgFinishedProjects.SetStandardDateFormat("FinishDate");
+
+			var headerNames = new Dictionary<string, string>
+			{
+				{"Name", "Naziv" },
+				{"Description", "Opis" },
+				{"StartDate", "Datum početka" }
+
+			};
+			dgCurrentProjects.RenameHeaders(headerNames);
+		}
+		private void ShowUserInformation()
+		{
 			lblEmail.Content = Authenticator.LoggedInUser.Email;
 			lblUsername.Content = Authenticator.LoggedInUser.Username;
 			cbxOpenProfile.IsChecked = Authenticator.LoggedInUser.OpenProfile;
 		}
 
-		private void ChangeDataGridHeaderNames()
-		{
 
-			var startDateColumnCurrentProjectsColumn = dgCurrentProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate") as DataGridTextColumn;
-			var binding = startDateColumnCurrentProjectsColumn.Binding as System.Windows.Data.Binding;
-			binding.StringFormat = "dd.MM.yyyy";
-
-			var startDateFinishedProjectsColumn = dgFinishedProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate") as DataGridTextColumn;
-			binding = startDateFinishedProjectsColumn.Binding as System.Windows.Data.Binding;
-			binding.StringFormat = "dd.MM.yyyy";
-
-			var finishDateColumn = dgFinishedProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishDate") as DataGridTextColumn;
-			binding = finishDateColumn.Binding as System.Windows.Data.Binding;
-			binding.StringFormat = "dd.MM.yyyy";
-
-			dgFinishedProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "Name").Header = "Naziv";
-			dgFinishedProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "Description").Header = "Opis";
-			dgFinishedProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "StartDate").Header = "Datum početka";
-			dgFinishedProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "FinishDate").Header = "Datum završetka";
-
-			dgCurrentProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "Name").Header = "Naziv";
-			dgCurrentProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "Description").Header = "Opis";
-			dgCurrentProjects.Columns.FirstOrDefault(c => c.Header.ToString() == "StartDate").Header = "Datum početka";
-		}
 
 		private void btnChangeUsername_Click(object sender, RoutedEventArgs e)
 		{
@@ -116,22 +110,7 @@ namespace PresentationLayer.ScreenUserControls
 
 			if (inputUsernameIsValid)
 			{
-				Authenticator.LoggedInUser.Username = txtUsername.Text;
-				UserService userService = new UserService();
-
-				bool updateSuccessful = userService.UpdateUser(Authenticator.LoggedInUser);
-
-				if (updateSuccessful)
-				{
-					lblUsername.Content = Authenticator.LoggedInUser.Username;
-					HideChangeUsernameControls();
-				}
-				else
-				{
-					lblSaveUsername.Foreground = Brushes.DarkRed;
-					lblSaveUsername.Content = "Promijene nisu spremljene";
-				}
-
+				UpdateUsername();
 			}
 
 		}
@@ -142,16 +121,14 @@ namespace PresentationLayer.ScreenUserControls
 
 			if (inputUsername == "")
 			{
-				lblSaveUsername.Foreground = Brushes.DarkRed;
-				lblSaveUsername.Content = "Popunite polje";
+				DisplayUsernameError("Popunite polje");
 				return false;
 			}
 
 			bool containsSpecialCharacters = RegexValidator.ContainsSpecialCharacters(inputUsername);
 			if (containsSpecialCharacters)
 			{
-				lblSaveUsername.Foreground = Brushes.DarkRed;
-				lblSaveUsername.Content = "Korisničko ime ne može sadržavati posebne znakove";
+				DisplayUsernameError("Korisničko ime ne može sadržavati posebne znakove");
 				return false;
 			}
 
@@ -166,14 +143,35 @@ namespace PresentationLayer.ScreenUserControls
 
 			if (!inputedUsernameAvailable)
 			{
-				lblSaveUsername.Foreground = Brushes.DarkRed;
-				lblSaveUsername.Content = "Korisničko ime je zauzeto";
+				DisplayUsernameError("Korisničko ime je zauzeto");
 				return false;
 			}
+
 			return true;
 		}
 
+		private void UpdateUsername()
+		{
+			Authenticator.LoggedInUser.Username = txtUsername.Text;
 
+			bool updateSuccessful = userService.UpdateUser(Authenticator.LoggedInUser);
+
+			if (updateSuccessful)
+			{
+				lblUsername.Content = Authenticator.LoggedInUser.Username;
+				HideChangeUsernameControls();
+			}
+			else
+			{
+				DisplayUsernameError("Promijene nisu spremljene");
+			}
+		}
+
+		private void DisplayUsernameError(string message)
+		{
+			lblSaveUsername.Foreground = Brushes.DarkRed;
+			lblSaveUsername.Content = message;
+		}
 
 
 		private void btnSavePassword_Click(object sender, RoutedEventArgs e)
@@ -182,33 +180,37 @@ namespace PresentationLayer.ScreenUserControls
 
 			if (inputPasswordIsValid)
 			{
-				Sha256PasswordEncrypter sha256PasswordEncrypter = new Sha256PasswordEncrypter();
-
-				string newPassword = sha256PasswordEncrypter.Encypt(txtNewPassword.Password, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+				string newPassword = encrypter.Encypt(txtNewPassword.Password, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 				Authenticator.LoggedInUser.Password = newPassword;
 
-				UserService userService = new UserService();
 				bool updateSuccessful = userService.UpdateUser(Authenticator.LoggedInUser);
 
 				if (updateSuccessful)
 				{
-					lblSavePassword.Foreground = Brushes.DarkGreen;
-					lblSavePassword.Content = "Promijene spremljene";
-					txtNewPassword.Password = "";
-					txtConfirmNewPassword.Password = "";
-
-					LoadData();
+					DisplayPasswordSuccess("Promijene spremljene");
+					EmptyPasswordControls();
 				}
 				else
 				{
-					lblSavePassword.Foreground = Brushes.DarkRed;
-					lblSavePassword.Content = "Promijene nisu spremljene";
+					DisplayPasswordError("Promijene nisu spremljene");
 				}
-
 			}
-
 		}
-
+		private void EmptyPasswordControls()
+		{
+			txtNewPassword.Password = "";
+			txtConfirmNewPassword.Password = "";
+		}
+		private void DisplayPasswordError(string message)
+		{
+			lblSavePassword.Foreground = Brushes.DarkRed;
+			lblSavePassword.Content = message;
+		}
+		private void DisplayPasswordSuccess(string message)
+		{
+			lblSavePassword.Foreground = Brushes.DarkGreen;
+			lblSavePassword.Content = message;
+		}
 		private bool ValidatePassword()
 		{
 			string newPassword = txtNewPassword.Password;
@@ -216,46 +218,36 @@ namespace PresentationLayer.ScreenUserControls
 
 			if (newPassword == "" || confirmNewPassword == "")
 			{
-				lblSavePassword.Foreground = Brushes.DarkRed;
-				lblSavePassword.Content = "Popunite polja";
+				DisplayPasswordError("Popunite polja");
 				return false;
 			}
 
-			Sha256PasswordEncrypter sha256PasswordEncrypter = new Sha256PasswordEncrypter();
-			string newPasswordEncrypted = sha256PasswordEncrypter.Encypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
-
-			if(newPassword.Length < 8)
+			if (newPassword.Length < 8)
 			{
-				lblSavePassword.Foreground = Brushes.DarkRed;
-				lblSavePassword.Content = "Lozinka mora imati barem 8 znakova";
+				DisplayPasswordError("Lozinka mora imati barem 8 znakova");
 				return false;
 			}
-			
+
 			if (newPassword != confirmNewPassword)
 			{
-				lblSavePassword.Foreground = Brushes.DarkRed;
-				lblSavePassword.Content = "Unesene lozinke nisu jednake";
+				DisplayPasswordError("Unesene lozinke nisu jednake");
 				return false;
 
 			}
-			 if (newPasswordEncrypted == Authenticator.LoggedInUser.Password)
+			string newPasswordEncrypted = encrypter.Encypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+
+			if (newPasswordEncrypted == Authenticator.LoggedInUser.Password)
 			{
-				lblSavePassword.Foreground = Brushes.DarkRed;
-				lblSavePassword.Content = "Nova lozinka ne može biti jednaka trenutnoj";
+				DisplayPasswordError("Nova lozinka ne može biti jednaka trenutnoj");
 				return false;
 			}
-			
-			
-				return true;
-			
-
+			return true;
 		}
 
 		private void cbxOpenProfile_Click(object sender, RoutedEventArgs e)
 		{
 			Authenticator.LoggedInUser.OpenProfile = !Authenticator.LoggedInUser.OpenProfile;
 
-			UserService userService = new UserService();
 			userService.UpdateUser(Authenticator.LoggedInUser);
 		}
 	}
