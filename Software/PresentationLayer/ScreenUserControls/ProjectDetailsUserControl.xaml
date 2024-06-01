@@ -16,7 +16,7 @@
             <RowDefinition/>
         </Grid.RowDefinitions>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Top">
-            <Label x:Name="lblProjectName" Content="Naziv projekta" Style="{StaticResource NormalFontStyle}" FontSize="32" Margin="50,0,20,0"/>
+            <Label x:Name="lblProjectName" Content="Naziv projekta" Style="{StaticResource NormalFontStyle}" FontSize="32" Margin="50,0,20,0" MaxWidth="1100"/>
             <UserControl x:Name="btnEditProject" MouseLeftButtonDown="btnEditProject_MouseLeftButtonDown" />
             <UserControl x:Name="btnDeleteProject" MouseLeftButtonDown="btnDeleteProject_MouseLeftButtonDown" Margin="20,0,0,0"/>
             <UserControl x:Name="btnLeaveProject" MouseLeftButtonDown="btnLeaveProject_MouseLeftButtonDown"/>

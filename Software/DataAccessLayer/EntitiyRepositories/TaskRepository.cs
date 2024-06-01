@@ -18,16 +18,16 @@ namespace DataAccessLayer.EntitiyRepositories
         public override int Update(Task entity)
         {
             var task = Entities.SingleOrDefault(t => t.Id == entity.Id);
-
-            task.TaskStatusId = entity.TaskStatusId;
-            task.Deadline = entity.Deadline;
-            task.Description = entity.Description;
-            task.Expenses = entity.Expenses;
-            task.FinishTime = entity.FinishTime;
-            task.Name = entity.Name;
-            task.TaskPriorityId = entity.TaskPriorityId;
-            task.StartTime = entity.StartTime;
-
+            if (task != null) {
+                task.TaskStatusId = entity.TaskStatusId;
+                task.Deadline = entity.Deadline;
+                task.Description = entity.Description;
+                task.Expenses = entity.Expenses;
+                task.FinishTime = entity.FinishTime;
+                task.Name = entity.Name;
+                task.TaskPriorityId = entity.TaskPriorityId;
+                task.StartTime = entity.StartTime;
+            }
             return SaveChanges();
         }
 

@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using System;
@@ -34,27 +35,13 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void btnOpenProject_Click(object sender, RoutedEventArgs e) {
             var selectedProject = dgProjects.SelectedItem as Project;
-            
             if (selectedProject == null)
                 return;
-
-            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-            try {
-                var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-                mainUserControl.contentControl.Content = new ProjectDetailsUserControl(selectedProject);
-            } catch (Exception ex) {
-                MessageBox.Show(ex.ToString());
-            }
+            ChangeScreen(new ProjectDetailsUserControl(selectedProject));
         }
 
         private void btnCreateProject_Click(object sender, RoutedEventArgs e) {
-            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-            try {
-                var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-                mainUserControl.contentControl.Content = new CreateProjectUserControl();
-            } catch (Exception ex) {
-                MessageBox.Show(ex.ToString());
-            }
+            ChangeScreen(new CreateProjectUserControl());
         }
 
         private void CheckBox_Checked(object sender, RoutedEventArgs e) {
@@ -79,33 +66,75 @@ namespace PresentationLayer.ScreenUserControls {
             ChangeTaskDataGridColumnHeaders();
         }
 
-        private void ChangeTaskDataGridColumnHeaders() {   
-            dgProjects.Columns.SingleOrDefault(c=>c.Header.ToString()=="Id").Visibility = Visibility.Hidden;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").Visibility = Visibility.Hidden;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Finished").Visibility = Visibility.Hidden;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishDate").Visibility = Visibility.Hidden;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Meetings").Visibility = Visibility.Hidden;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Tasks").Visibility = Visibility.Hidden;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "TeamMembers").Visibility = Visibility.Hidden;
+        private void ChangeTaskDataGridColumnHeaders() {
+            HideHeaders();
+            ChangeDateFormats();
+            ChangeHeadersIndexes();
+            RenameHeaders();
 
-            var startDateColumn = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate") as DataGridTextColumn;      
-            var binding = startDateColumn.Binding as Binding;
-            binding.StringFormat = "dd.MM.yyyy";
+        }
 
-            var deadlineColumn = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline") as DataGridTextColumn;
-            binding = deadlineColumn.Binding as Binding;
-            binding.StringFormat = "dd.MM.yyyy";
+        private void HideHeaders() {
+            var headersToHide = new List<string> { "Id", "Description", "Finished", "FinishDate", "Meetings", "Tasks", "TeamMembers" };
+            foreach (var header in headersToHide) {
+                var column = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == header);
+                if (column != null) {
+                    column.Visibility = Visibility.Hidden;
+                }
+            }
+        }
 
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").DisplayIndex = 0;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate").DisplayIndex =1;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline").DisplayIndex = 2;
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Budget").DisplayIndex = 3;
+        private void ChangeDateFormats() {
+            var dateHeaders = new List<string> { "StartDate", "Deadline" };
+            foreach (var header in dateHeaders) {
+                var column = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == header) as DataGridTextColumn;
+                if (column != null) {
+                    var binding = column.Binding as Binding;
+                    if (binding != null) {
+                        binding.StringFormat = "dd.MM.yyyy";
+                    }
+                }
+            }
+        }
 
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").Header = "Naziv";
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate").Header = "Datum početka";
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline").Header = "Rok";
-            dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Budget").Header = "Budžet";
+        private void ChangeHeadersIndexes() {
+            var headerIndexes = new Dictionary<string, int> {
+                { "Name", 0 },
+                { "StartDate", 1 },
+                { "Deadline", 2 },
+                { "Budget", 3 }
+            };
+            foreach (var index in headerIndexes) {
+                var column = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
+                if (column != null) {
+                    column.DisplayIndex = index.Value;
+                }
+            }
+        }
 
+        private void RenameHeaders() {
+            var headerMappings = new Dictionary<string, string> {
+                { "Name", "Naziv" },
+                { "StartDate", "Datum početka" },
+                { "Deadline", "Rok" },
+                { "Budget", "Budžet" }
+            };
+            foreach (var mapping in headerMappings) {
+                var column = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
+                if (column != null) {
+                    column.Header = mapping.Value;
+                }
+            }
+        }
+
+        private void ChangeScreen(UserControl userControl) {
+            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            try {
+                var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
+                mainUserControl.contentControl.Content = userControl;
+            } catch (Exception ex) {
+                System.Windows.MessageBox.Show(ex.ToString());
+            }
         }
     }
 }

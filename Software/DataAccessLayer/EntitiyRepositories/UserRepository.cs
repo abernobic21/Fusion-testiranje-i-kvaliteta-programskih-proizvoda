@@ -19,11 +19,11 @@ namespace DataAccessLayer.EntitiyRepositories
         public override int Update(User entity)
         {
             var user = Entities.SingleOrDefault(u => u.Id == entity.Id);
-
-            user.Username = entity.Username;
-            user.Password = entity.Password;
-            user.OpenProfile = entity.OpenProfile;
-
+            if (user != null) {
+                user.Username = entity.Username;
+                user.Password = entity.Password;
+                user.OpenProfile = entity.OpenProfile;
+            }
             return SaveChanges();
         }
 

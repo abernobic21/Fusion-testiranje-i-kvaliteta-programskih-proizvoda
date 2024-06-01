@@ -69,24 +69,62 @@ namespace PresentationLayer.ScreenUserControls
 
         private void ChangeInvitationGridColumnHeaders()
         {
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Id").Visibility = Visibility.Hidden;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").Visibility = Visibility.Hidden;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Finished").Visibility = Visibility.Hidden;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishDate").Visibility = Visibility.Hidden;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Meetings").Visibility = Visibility.Hidden;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Tasks").Visibility = Visibility.Hidden;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "TeamMembers").Visibility = Visibility.Hidden;
-
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").DisplayIndex = 0;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate").DisplayIndex = 1;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline").DisplayIndex = 2;
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Budget").DisplayIndex = 3;
-
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Name").Header = "Naziv";
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate").Header = "Datum početka";
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline").Header = "Rok";
-            dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == "Budget").Header = "Budžet";
+            HideHeaders();
+            ChangeDateFormats();
+            ChangeHeadersIndexes();
+            RenameHeaders();
         }
 
+        private void HideHeaders() {
+            var headersToHide = new List<string> { "Id", "Description", "Finished", "FinishDate", "Meetings", "Tasks", "TeamMembers" };
+            foreach (var header in headersToHide) {
+                var column = dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == header);
+                if (column != null) {
+                    column.Visibility = Visibility.Hidden;
+                }
+            }
+        }
+
+        private void ChangeDateFormats() {
+            var dateHeaders = new List<string> { "StartDate", "Deadline" };
+            foreach (var header in dateHeaders) {
+                var column = dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == header) as DataGridTextColumn;
+                if (column != null) {
+                    var binding = column.Binding as Binding;
+                    if (binding != null) {
+                        binding.StringFormat = "dd.MM.yyyy";
+                    }
+                }
+            }
+        }
+
+        private void ChangeHeadersIndexes() {
+            var headerIndexes = new Dictionary<string, int> {
+                { "Name", 0 },
+                { "StartDate", 1 },
+                { "Deadline", 2 },
+                { "Budget", 3 }
+            };
+            foreach (var index in headerIndexes) {
+                var column = dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
+                if (column != null) {
+                    column.DisplayIndex = index.Value;
+                }
+            }
+        }
+        private void RenameHeaders() {
+            var headerMappings = new Dictionary<string, string> {
+                { "Name", "Naziv" },
+                { "StartDate", "Datum početka" },
+                { "Deadline", "Rok" },
+                { "Budget", "Budžet" }
+            };
+            foreach (var mapping in headerMappings) {
+                var column = dgInvitations.Columns.SingleOrDefault(c => c.Header.ToString() == mapping.Key);
+                if (column != null) {
+                    column.Header = mapping.Value;
+                }
+            }
+        }
     }
 }

@@ -16,9 +16,9 @@ using BusinessLogicLayer.Exceptions;
 using System.Threading.Tasks;
 using Task = EntitiesLayer.Task;
 using TaskStatus = EntitiesLayer.TaskStatus;
+using BusinessLogicLayer.Authorization;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
 
     public partial class ProjectDetailsUserControl : System.Windows.Controls.UserControl
     {
