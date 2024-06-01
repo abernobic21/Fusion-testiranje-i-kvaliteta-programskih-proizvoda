@@ -6,20 +6,18 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLogicLayer
-{
+namespace BusinessLogicLayer.Authorization {
     /// <summary>
     /// <Author>Nino Lončar</Author>
     /// </summary>
-    public static class ProjectAuthorizer
-    {
+    public static class ProjectAuthorizer {
         public static ProjectRole UsersProjectRole { get; set; }
 
-        public static void SetProjectRole( int projectId ) {
+        public static void SetProjectRole(int projectId) {
             var teamMemberService = new TeamMemberService();
             int userId = Authenticator.LoggedInUser.Id;
             var teamMember = teamMemberService.GetTeamMember(userId, projectId);
-            
+
             if (teamMember != null) {
                 UsersProjectRole = teamMember.ProjectRole;
             }
