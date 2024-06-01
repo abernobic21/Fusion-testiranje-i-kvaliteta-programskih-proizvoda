@@ -5,24 +5,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLogicLayer
+namespace BusinessLogicLayer.Authorization
 {
-            /// <summary>
-        /// <Author>Nino Lončar</Author>
-        /// </summary>
-    public class TaskAuthorizer
-    {
-        public bool CheckIfUserIsAssignee(int taskId)
-        {
-            var assigneeSerivce = new AssigneeService();
-            int userId = Authenticator.LoggedInUser.Id;
-            var assignee = assigneeSerivce.GetAssignee(taskId, userId);
+	/// <summary>
+	/// <Author>Nino Lončar</Author>
+	/// </summary>
+	public class TaskAuthorizer
+	{
+		private readonly AssigneeService assigneeService = new AssigneeService();
 
-            if (assignee != null)
-            {
-                return true;
-            }
-            else { return false; }
-        }
-    }
+		public bool CheckIfUserIsAssignee(int taskId)
+		{
+			int userId = Authenticator.LoggedInUser.Id;
+			var assignee = assigneeService.GetAssignee(taskId, userId);
+
+			return assignee != null;
+		}
+	}
 }
