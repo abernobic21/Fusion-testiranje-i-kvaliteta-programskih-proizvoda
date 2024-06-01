@@ -29,12 +29,12 @@
 
         <DockPanel Grid.Column="1">
             <Label DockPanel.Dock="Top" Content="Moji aktualni projekti:" Style="{StaticResource NormalFontStyle}" Margin="10,20,50,0"/>
-                <DataGrid x:Name="dgCurrentProjects" IsReadOnly="True" ColumnWidth="*" Style="{StaticResource DataGridStyle}" Margin="10,10,50,20" />
+                <DataGrid x:Name="dgCurrentProjects" IsReadOnly="True" Style="{StaticResource DataGridStyle}" Margin="10,10,50,20" />
         </DockPanel>
 
         <DockPanel Grid.Column="1" Grid.Row="1">
             <Label DockPanel.Dock="Top" Content="Moji završeni projekti:" Style="{StaticResource NormalFontStyle}" Margin="10,20,50,0"/>
-                <DataGrid x:Name="dgFinishedProjects" IsReadOnly="True" ColumnWidth="*" Style="{StaticResource DataGridStyle}" Margin="10,10,50,50" />
+                <DataGrid x:Name="dgFinishedProjects" IsReadOnly="True"  Style="{StaticResource DataGridStyle}" Margin="10,10,50,50" />
         </DockPanel>
 
         <Grid>
