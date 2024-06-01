@@ -1,4 +1,4 @@
-﻿using BusinessLogicLayer;
+﻿using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.PDF_generation;
 using BusinessLogicLayer.Services;

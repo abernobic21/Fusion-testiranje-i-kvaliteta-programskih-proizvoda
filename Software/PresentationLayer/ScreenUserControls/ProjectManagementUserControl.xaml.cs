@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using System;
@@ -84,23 +85,17 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void ChangeDateFormats() {
-            var startDateColumn = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "StartDate") as DataGridTextColumn;
-            if (startDateColumn != null) {
-                var binding = startDateColumn.Binding as Binding;
-                if (binding != null) {
-                    binding.StringFormat = "dd.MM.yyyy";
-                }
-            }
-
-            var deadlineColumn = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == "Deadline") as DataGridTextColumn;
-            if (deadlineColumn != null) {
-                var binding = deadlineColumn.Binding as Binding;
-                if (binding != null) {
-                    binding.StringFormat = "dd.MM.yyyy";
+            var dateHeaders = new List<string> { "StartDate", "Deadline" };
+            foreach (var header in dateHeaders) {
+                var column = dgProjects.Columns.SingleOrDefault(c => c.Header.ToString() == header) as DataGridTextColumn;
+                if (column != null) {
+                    var binding = column.Binding as Binding;
+                    if (binding != null) {
+                        binding.StringFormat = "dd.MM.yyyy";
+                    }
                 }
             }
         }
-
 
         private void ChangeHeadersIndexes() {
             var headerIndexes = new Dictionary<string, int> {

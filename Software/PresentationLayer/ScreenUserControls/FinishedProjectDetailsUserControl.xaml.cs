@@ -74,7 +74,7 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void HideTaskHeaders() {
-            var headersToHide = new List<string> { "Id", "ProjectId", "TaskStatusId", "TaskPriorityId", "Assignees", "Project" };
+            var headersToHide = new List<string> { "Id","Description", "ProjectId", "TaskStatusId", "TaskPriorityId", "Assignees", "Project" };
             foreach (var header in headersToHide) {
                 var column = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == header);
                 if (column != null) {
@@ -99,13 +99,12 @@ namespace PresentationLayer.ScreenUserControls {
         private void ChangeTaskHeadersIndexes() {
             var headerIndexes = new Dictionary<string, int> {
                 { "Name", 0 },
-                { "Description", 1 },
-                { "StartTime", 2 },
-                { "Deadline", 3 },
-                { "FinishTime", 4 },
-                { "TaskPriority", 5 },
-                { "TaskStatus", 6 },
-                { "Expenses", 7 }
+                { "StartTime", 1 },
+                { "Deadline", 2 },
+                { "FinishTime", 3 },
+                { "TaskPriority", 4 },
+                { "TaskStatus", 5 },
+                { "Expenses", 6 }
             };
             foreach (var index in headerIndexes) {
                 var column = dgTasks.Columns.SingleOrDefault(c => c.Header.ToString() == index.Key);
@@ -118,7 +117,6 @@ namespace PresentationLayer.ScreenUserControls {
         private void RenameTaskHeaders() {
             var headerMappings = new Dictionary<string, string> {
                 { "Name", "Naziv" },
-                { "Description", "Opis" },
                 { "StartTime", "Vrijeme početka" },
                 { "FinishTime", "Vrijeme završetka" },
                 { "Deadline", "Rok" },
@@ -175,7 +173,6 @@ namespace PresentationLayer.ScreenUserControls {
                 }
             }
         }
-
 
         private string GetSavePath() {
             SaveFileDialog saveFileDialog = new SaveFileDialog();
