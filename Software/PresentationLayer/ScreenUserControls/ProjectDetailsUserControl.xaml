@@ -31,29 +31,7 @@
             </Grid.ColumnDefinitions>
 
             <Grid Grid.Column="1">
-                <Grid.RowDefinitions>
-                    <RowDefinition/>
-                    <RowDefinition Height="4*"/>
-                    <RowDefinition/>
-                </Grid.RowDefinitions>
-
-                <Label Style="{StaticResource NormalFontStyle}" Content="Zadaci" VerticalAlignment="Bottom" Margin="20,0,0,0"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <Label Content="Prikaži samo moje zadatke" VerticalAlignment="Bottom" Style="{StaticResource NormalFontStyle}"/>
-                    <CheckBox Height="21" x:Name="chbShowMyTasks" VerticalAlignment="Bottom" Margin="10,0,20,0" Checked="chbShowMyTasks_Checked" Unchecked="chbShowMyTasks_Unchecked"/>
-                    <Button x:Name="btnFilterTasks" Content="Filtriraj" Style="{StaticResource ButtonStyle}" VerticalAlignment="Bottom" Margin="20,0,20,0" Click="btnFilterTasks_Click"/>
-                    <ComboBox x:Name="cboTaskStatus"   VerticalAlignment="Bottom" Height="30" Width="150" VerticalContentAlignment="Center"/>
-                    <UserControl x:Name="btnClearFilter" Width="30" Height="30"  VerticalAlignment="Bottom" Margin="20,0,50,0" Visibility="Hidden" MouseLeftButtonDown="btnClearFilter_MouseLeftButtonDown"/>
-                 
-                </StackPanel>
-
-                <DataGrid x:Name="dgTasks" IsReadOnly="True" Grid.Row="1" Style="{StaticResource DataGridStyle}" Margin="20,20,50,20" />
-
-                <StackPanel Orientation="Horizontal" Grid.Row="2" HorizontalAlignment="Right" VerticalAlignment="Top">
-                    <Button x:Name="btnDeleteTask" Click="btnDeleteTask_Click" Content="Obriši zadatak" Style="{StaticResource ButtonStyle}" VerticalAlignment="Bottom" Margin="10,0,20,0"/>
-                    <Button x:Name="btnAddTask" Click="btnAddTask_Click" Content="Dodaj zadatak" Style="{StaticResource ButtonStyle}" VerticalAlignment="Bottom" Margin="20,0,20,0"/>
-                    <Button x:Name="btnOpenTask" Content="Otvori zadatak" Style="{StaticResource ButtonStyle}" VerticalAlignment="Bottom" Margin="20,0,50,0" Click="btnOpenTask_Click"/>
-                </StackPanel>
+                <ContentControl x:Name="tasksControl"/>
             </Grid>
 
             <Grid>

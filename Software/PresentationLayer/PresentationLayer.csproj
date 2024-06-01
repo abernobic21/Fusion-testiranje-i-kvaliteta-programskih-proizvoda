@@ -151,6 +151,9 @@
     <Compile Include="ScreenUserControls\UpdateProjectUserControl.xaml.cs">
       <DependentUpon>UpdateProjectUserControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="SupportUserControls\ProjectDetailsTasksUserControl.xaml.cs">
+      <DependentUpon>ProjectDetailsTasksUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="UserControls\BackButton.xaml.cs">
       <DependentUpon>BackButton.xaml</DependentUpon>
     </Compile>
@@ -255,6 +258,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="ScreenUserControls\UpdateProjectUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="SupportUserControls\ProjectDetailsTasksUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
