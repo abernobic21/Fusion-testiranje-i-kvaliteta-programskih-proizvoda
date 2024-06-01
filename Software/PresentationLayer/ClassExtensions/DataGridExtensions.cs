@@ -41,7 +41,16 @@ namespace PresentationLayer
 				var binding = column.Binding as System.Windows.Data.Binding;
 				binding.StringFormat = "dd.MM.yyyy";
 			}
-
 		}
+		public static void SetStandardDateTimeFormat(this DataGrid dataGrid, string headerName)
+		{
+			var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == headerName) as DataGridTextColumn;
+			if (column != null)
+			{
+				var binding = column.Binding as System.Windows.Data.Binding;
+				binding.StringFormat = "HH:mm:ss dd.MM.yyyy";
+			}
+		}
+
 	}
 }

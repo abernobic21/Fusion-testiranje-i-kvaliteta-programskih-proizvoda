@@ -98,8 +98,10 @@ namespace PresentationLayer.ScreenUserControls
 		private void LoadComments()
         {
             dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
-			
-            var headerIndexes = new Dictionary<string, int>
+
+			dgComments.SetStandardDateTimeFormat("Date");
+
+			var headerIndexes = new Dictionary<string, int>
 			{
 				{"Username",0 },
 				{"Date",1 },
@@ -115,6 +117,7 @@ namespace PresentationLayer.ScreenUserControls
 			};
 
 			dgComments.RenameHeaders(headerNames);
+
 
 		}
 
