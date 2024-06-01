@@ -1,7 +1,5 @@
 ﻿using BusinessLogicLayer.Exceptions;
 using iText.Html2pdf;
-using iText.IO.Font.Constants;
-using iText.Kernel.Font;
 using iText.Kernel.Pdf;
 using iText.Layout;
 using iText.Layout.Font;
@@ -26,39 +24,43 @@ namespace BusinessLogicLayer.PDF_generation
         {
             try
             {
-                WriterProperties writerProperties = new WriterProperties();
-                writerProperties.SetFullCompressionMode(true);
-
-                using (PdfWriter writer = new PdfWriter(path, writerProperties))
-                {
-
-
-                    using (PdfDocument pdf = new PdfDocument(writer))
+				using (PdfWriter writer = GetPdfWriter(path))
+				using (PdfDocument pdf = new PdfDocument(writer))
                     {
-                        PdfFont globalFont = PdfFontFactory.CreateFont(StandardFonts.HELVETICA);
-
                         string htmlContent = PdfContentGenerator.GenerateContent();
+					    ConverterProperties converterProperties = GetConverterProperties();
 
-                        Document document = new Document(pdf);
-
-                        ConverterProperties converterProperties = new ConverterProperties();
-                        converterProperties.SetCharset("UTF-8");
-
-                        FontProvider fontProvider = new FontProvider();
-                        fontProvider.AddStandardPdfFonts();
-                        fontProvider.AddSystemFonts();
-                        converterProperties.SetFontProvider(fontProvider);
-
+					    Document document = new Document(pdf);
                         HtmlConverter.ConvertToPdf(htmlContent, pdf, converterProperties);
-
                         document.Close();
                     }
-                }
+                
             }
-            catch (Exception ex)
-            {
-                throw new PdfGenerationException("Dogodila se greška. Pokušajte opet ili nas kontaktirajte na fusion.project.management.app@gmail.com");
+            catch (Exception)
+			{
+                throw new PdfGenerationException("Dogodila se greška tijekom generiranja PDF dokumenta.");
             }
         }
+
+        private PdfWriter GetPdfWriter(string path)
+        {
+			WriterProperties writerProperties = new WriterProperties();
+			writerProperties.SetFullCompressionMode(true);
+			return new PdfWriter(path, writerProperties);
+
+		}
+        private ConverterProperties GetConverterProperties()
+        {
+			ConverterProperties converterProperties = new ConverterProperties();
+			converterProperties.SetCharset("UTF-8");
+
+			FontProvider fontProvider = new FontProvider();
+			fontProvider.AddStandardPdfFonts();
+			fontProvider.AddSystemFonts();
+
+			converterProperties.SetFontProvider(fontProvider);
+
+            return converterProperties;
+		}
     }
 }
