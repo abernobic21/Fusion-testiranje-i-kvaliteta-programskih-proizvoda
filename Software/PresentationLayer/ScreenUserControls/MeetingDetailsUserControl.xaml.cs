@@ -30,7 +30,7 @@ namespace PresentationLayer.ScreenUserControls
             lblMeetingName.Content += SelectedMeeting.Subject;
             lblMeetingHoldingTime.Content += SelectedMeeting.HoldingTime.ToString();
             txtMeetingDescription.Text = SelectedMeeting.Description;
-            ltvAttendees.ItemsSource = attendeeService.GetNotAttendedMeetingAttendees(SelectedMeeting.Id);
+            ltvAttendees.ItemsSource = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
             txtMeetingRecord.Text = SelectedMeeting.Record;
         }
 
@@ -42,6 +42,11 @@ namespace PresentationLayer.ScreenUserControls
                 meeting.FinishTime = DateTime.Now;
                 UpdateMeeting(meeting);
                 ChangeContent();
+            }
+            catch (BusinessLogicLayer.Exceptions.ValidationException ex)
+            {
+                MessageBox.Show(ex.Info);
+                return;
             }
             catch (Exception ex)
             {
@@ -76,6 +81,11 @@ namespace PresentationLayer.ScreenUserControls
 
         private Meeting PrepareMeetingForUpdate()
         {
+            if (string.IsNullOrWhiteSpace(txtMeetingRecord.Text) || ltvAttendees.SelectedItems.Count == 0)
+            {
+                throw new BusinessLogicLayer.Exceptions.ValidationException("Kako bi završili sastanak, morate evidentirati članove i napisati zapisnik.");
+            }
+
             Meeting meeting = new Meeting
             {
                 Id = SelectedMeeting.Id,
