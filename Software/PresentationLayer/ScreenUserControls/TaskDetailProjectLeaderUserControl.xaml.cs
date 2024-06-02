@@ -8,6 +8,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using PresentationLayer.UserControls;
 using Xceed.Wpf.Toolkit;
+using System.Collections.Generic;
 
 namespace PresentationLayer.ScreenUserControls {
     /// <summary>
@@ -43,8 +44,13 @@ namespace PresentationLayer.ScreenUserControls {
             var assigneeService = new AssigneeService();
             dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
 
-            dgAssignees.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").Header = "Korisničko ime";
-            dgAssignees.Columns.FirstOrDefault(c => c.Header.ToString() == "ProjectRole").Header = "Uloga";
+            var headerNames = new System.Collections.Generic.Dictionary<string, string> {
+                { "Username", "Korisničko ime" },
+                { "ProjectRole", "Uloga" }
+            };
+
+            dgAssignees.RenameHeaders(headerNames);
+
         }
 
         private void LoadComments()
@@ -52,14 +58,21 @@ namespace PresentationLayer.ScreenUserControls {
             var progressCommentService = new ProgressCommentService();
             dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
 
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").DisplayIndex = 0;
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").DisplayIndex = 1;
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").DisplayIndex = 2;
+            var headerIndexes = new Dictionary<string, int> {
+                { "Username", 0 },
+                { "Date", 1 },
+                { "Comment", 2 }
+            };
 
+            dgComments.ChangeHeaderIndexes(headerIndexes);
 
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").Header = "Korisničko ime";
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").Header = "Datum";
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").Header = "Komentar";
+            var headerNames = new Dictionary<string, string> {
+                { "Username", "Korisničko ime" },
+                { "Date", "Datum" },
+                { "Comment", "Komentar" }
+            };
+
+            dgComments.RenameHeaders(headerNames);
 
         }
 
