@@ -3,87 +3,99 @@ using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PresentationLayer.ScreenUserControls {
+namespace PresentationLayer.ScreenUserControls
+{
     /// <summary>
     /// Interaction logic for MeetingDetailsUserControl.xaml
     /// <Author> Karlo Miloš </Author>
     /// </summary>
-    public partial class MeetingDetailsUserControl : UserControl {
+    public partial class MeetingDetailsUserControl : UserControl
+    {
         private Meeting SelectedMeeting;
-        public MeetingDetailsUserControl(Meeting selectedMeeting) {
+        public MeetingDetailsUserControl(Meeting selectedMeeting)
+        {
             InitializeComponent();
             SelectedMeeting = selectedMeeting;
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e) {
+        private void UserControl_Loaded(object sender, RoutedEventArgs e)
+        {
             AttendeeService attendeeService = new AttendeeService();
             SetButtonsByUsersProjectRole();
             btnBack.Content = new BackButton();
             lblMeetingName.Content += SelectedMeeting.Subject;
             lblMeetingHoldingTime.Content += SelectedMeeting.HoldingTime.ToString();
             txtMeetingDescription.Text = SelectedMeeting.Description;
-            ltvAttendees.ItemsSource = attendeeService.GetNotAttendedMeetingAttendees(SelectedMeeting.Id);
+            ltvAttendees.ItemsSource = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
             txtMeetingRecord.Text = SelectedMeeting.Record;
         }
 
-        private void btnFinishMeeting_Click(object sender, RoutedEventArgs e) {
-            Meeting meeting = PrepareMeetingForUpdate();
-            meeting.FinishTime = DateTime.Now;
-            MeetingService meetingService = new MeetingService();
-            meetingService.UpdateMeeting(meeting);
-            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-            try {
-                var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-                mainUserControl.contentControl.Content = new MeetingsManagementUserControl(SelectedMeeting.Project);
-            } catch (Exception ex) {
+        private void btnFinishMeeting_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Meeting meeting = PrepareMeetingForUpdate();
+                meeting.FinishTime = DateTime.Now;
+                UpdateMeeting(meeting);
+                ChangeContent();
+            }
+            catch (BusinessLogicLayer.Exceptions.ValidationException ex)
+            {
+                MessageBox.Show(ex.Info);
+                return;
+            }
+            catch (Exception ex)
+            {
                 MessageBox.Show(ex.ToString());
             }
         }
 
-        private void SetButtonsByUsersProjectRole() {
-            if (ProjectAuthorizer.UsersProjectRole.Name == "Član") {
+        private void SetButtonsByUsersProjectRole()
+        {
+            if (ProjectAuthorizer.UsersProjectRole.Name == "Član")
+            {
                 btnFinishMeeting.Visibility = Visibility.Collapsed;
                 btnSave.Visibility = Visibility.Collapsed;
 
             }
         }
 
-        private void btnSave_Click(object sender, RoutedEventArgs e) {
-            Meeting meeting = PrepareMeetingForUpdate();
-            meeting.FinishTime = null;
-            MeetingService meetingService = new MeetingService();
-            meetingService.UpdateMeeting(meeting);
-            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-            try {
-                var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-                mainUserControl.contentControl.Content = new MeetingsManagementUserControl(SelectedMeeting.Project);
-            } catch (Exception ex) {
+        private void btnSave_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Meeting meeting = PrepareMeetingForUpdate();
+                meeting.FinishTime = null;
+                UpdateMeeting(meeting);
+                ChangeContent();
+            }
+            catch (Exception ex)
+            {
                 MessageBox.Show(ex.ToString());
             }
         }
 
-        private Meeting PrepareMeetingForUpdate() {
-            Meeting meeting = new Meeting {
+        private Meeting PrepareMeetingForUpdate()
+        {
+            if (string.IsNullOrWhiteSpace(txtMeetingRecord.Text) || ltvAttendees.SelectedItems.Count == 0)
+            {
+                throw new BusinessLogicLayer.Exceptions.ValidationException("Kako bi završili sastanak, morate evidentirati članove i napisati zapisnik.");
+            }
+
+            Meeting meeting = new Meeting
+            {
                 Id = SelectedMeeting.Id,
                 Record = txtMeetingRecord.Text,
                 Description = txtMeetingDescription.Text,
             };
-            foreach (Attendee selectedAttendee in ltvAttendees.SelectedItems) {
-                Attendee attendee = new Attendee {
+            foreach (Attendee selectedAttendee in ltvAttendees.SelectedItems)
+            {
+                Attendee attendee = new Attendee
+                {
                     TeamMemberUserId = selectedAttendee.TeamMemberUserId,
                     Attended = true,
                     MeetingId = selectedAttendee.MeetingId,
@@ -91,6 +103,22 @@ namespace PresentationLayer.ScreenUserControls {
                 meeting.Attendees.Add(attendee);
             }
             return meeting;
+        }
+
+        private void UpdateMeeting(Meeting meeting)
+        {
+            MeetingService meetingService = new MeetingService();
+            meetingService.UpdateMeeting(meeting);
+        }
+
+        private void ChangeContent()
+        {
+            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
+            if (mainUserControl != null)
+            {
+                mainUserControl.contentControl.Content = new MeetingsManagementUserControl(SelectedMeeting.Project);
+            }
         }
 
         private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

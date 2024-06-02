@@ -1,11 +1,8 @@
 ﻿using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Services;
 using EntitiesLayer;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLogicLayer {
     /// <summary>
@@ -17,22 +14,33 @@ namespace BusinessLogicLayer {
 
         public static bool AuthenticateUser(string usernameOrEmail, string password)
         {
-            
             var userService = new UserService();
             List<User> users = userService.GetUsersByUsernameOrEmail(usernameOrEmail);
-            if(users.Count==1)
-            {   
-                string encryptedPassword = EncryptPassword(password, users.First().RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
-                if(users.First().Password != encryptedPassword)
-                {
-                    return false;
-                }
-                LoggedInUser = users.First();
-                return true;
-            }else
+
+            if (users.Count != 1)
             {
                 return false;
             }
+
+            User user = users.First();
+            if (!IsPasswordValid(user, password))
+            {
+                return false;
+            }
+
+            SetLoggedInUser(user);
+            return true;
+        }
+
+        private static bool IsPasswordValid(User user, string password)
+        {
+            string encryptedPassword = EncryptPassword(password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+            return user.Password == encryptedPassword;
+        }
+
+        private static void SetLoggedInUser(User user)
+        {
+            LoggedInUser = user;
         }
 
         private static string EncryptPassword(string password, string registrationDate)

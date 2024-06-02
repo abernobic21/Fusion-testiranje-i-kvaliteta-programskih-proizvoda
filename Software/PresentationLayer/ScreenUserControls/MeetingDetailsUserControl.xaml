@@ -32,7 +32,23 @@
             <Label Content="Opis sastanka:" Style="{StaticResource NormalFontStyle}" Grid.Row="1" Grid.Column="0" Margin="50,0,0,0"/>
             <TextBox x:Name="txtMeetingDescription" Grid.Row="1" MaxLength="255" Margin="50,25,25,0" TextWrapping="Wrap" AcceptsReturn="True" />
             <Label Content="Evidentiraj članove:" Style="{StaticResource NormalFontStyle}" Grid.Row="2" Grid.Column="0" Margin="50,0,0,0"/>
-            <ListView x:Name="ltvAttendees" SelectionMode="Multiple" Grid.Row="2" Margin="50,25,25,0"/>
+            <ListView x:Name="ltvAttendees" ItemsSource="{Binding Attendees}" SelectionMode="Multiple" Grid.Row="2" Margin="50,25,25,0">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                            <TextBlock Text="{Binding}" >
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Attended}" Value="True">
+                                                <Setter Property="Foreground" Value="LimeGreen"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
         </Grid>
         <Label Content="Zapisnik:" Style="{StaticResource NormalFontStyle}" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10,0,0,0"/>
         <TextBox x:Name="txtMeetingRecord" Grid.Row="1" Grid.Column="1" Margin="10,25,50,0" TextWrapping="Wrap" AcceptsReturn="True"/>
