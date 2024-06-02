@@ -4,20 +4,11 @@ using PresentationLayer.UserControls;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for AddTaskUserControl.xaml
     /// <Author> Gabriel Vesel </Author>
@@ -31,16 +22,13 @@ namespace PresentationLayer.ScreenUserControls
             SelectedProject = selectedProject;
         }
 
-        private void btnAddTask_Click(object sender, RoutedEventArgs e)
-        {
-            if (ValidateData())
-            {
+        private void btnAddTask_Click(object sender, RoutedEventArgs e) {
+            if (ValidateData()) {
+
                 TaskPriority selectedTaskPriority = cmbPriority.SelectedItem as TaskPriority;
-                List<TeamMember> responsibleMembers = ltvResponsibleMembers.SelectedItems.Cast<TeamMember>().ToList();
 
                 var taskStatusService = new TaskStatusService();
-                EntitiesLayer.Task task = new EntitiesLayer.Task()
-                {
+                Task task = new Task() {
                     ProjectId = SelectedProject.Id,
                     Name = txtTaskName.Text,
                     Description = txtDescription.Text,
@@ -49,31 +37,41 @@ namespace PresentationLayer.ScreenUserControls
                     TaskPriorityId = selectedTaskPriority.Id
                 };
 
+                AddResponsibleMembersToTask(task);
+
                 TaskService taskService = new TaskService();
-
-                foreach (var member in responsibleMembers)
-                {
-                    Assignee assignee = new Assignee()
-                    {
-                        TeamMemberUserId = member.UserId,
-                        TeamMemberProjectId = SelectedProject.Id
-                    };
-                    task.Assignees.Add(assignee);
-                }
-
                 taskService.AddTask(task);
 
-                ProjectDetailsUserControl projectDetailsUserControl = new ProjectDetailsUserControl(SelectedProject);
-                MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
-                MainUserControl mainUserControl = mainWindow.contentControl.Content as MainUserControl;
-                mainUserControl.contentControl.Content = projectDetailsUserControl;
+                OpenProjectDetailsUserControl();
             }
-            else
-            {
-                lblWrongData.Visibility = Visibility.Visible;
-            }
-            
+        }
 
+        private void OpenProjectDetailsUserControl() {
+            ProjectDetailsUserControl projectDetailsUserControl = new ProjectDetailsUserControl(SelectedProject);
+            MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            MainUserControl mainUserControl = mainWindow.contentControl.Content as MainUserControl;
+            mainUserControl.contentControl.Content = projectDetailsUserControl;
+        }
+
+        private void AddResponsibleMembersToTask(Task task) {
+            List<TeamMember> responsibleMembers = ltvResponsibleMembers.SelectedItems.Cast<TeamMember>().ToList();
+            foreach (var member in responsibleMembers) {
+                Assignee assignee = new Assignee() {
+                    TeamMemberUserId = member.UserId,
+                    TeamMemberProjectId = SelectedProject.Id
+                };
+                task.Assignees.Add(assignee);
+            }
+        }
+
+        private bool IsTaskNameTaken(string taskName) {
+            TaskService taskService = new TaskService();
+
+            if (taskService.GetTaskByProjectIdAndName(SelectedProject.Id, taskName) != null) {
+                return true;
+            } else {
+                return false;
+            }
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -104,26 +102,40 @@ namespace PresentationLayer.ScreenUserControls
         {
             if(txtTaskName.Text == "")
             {
+                ShowWarning("Unesite naziv zadatka!");
                 return false;
             }
             if(txtDescription.Text == "")
             {
+                ShowWarning("Unesite opis zadatka!");
                 return false;
             }
             if(dtpDateTime.Value == null)
             {
+                ShowWarning("Unesite rok završetka!");
                 return false;
             }
             if(cmbPriority.SelectedItem == null)
             {
+                ShowWarning("Unesite prioritet zadatka!");
                 return false;
             }
             if(ltvResponsibleMembers.SelectedItems.Count == 0)
             {
+                ShowWarning("Unesite zadužene članove!");
+                return false;
+            }
+            if (IsTaskNameTaken(txtTaskName.Text)) {
+                ShowWarning("Naziv zadatka već postoji u projektu!");
                 return false;
             }
 
             return true;
+        }
+
+        private void ShowWarning(string message) {
+            lblWarning.Content = message;
+            lblWarning.Visibility = Visibility.Visible;
         }
 
         private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)

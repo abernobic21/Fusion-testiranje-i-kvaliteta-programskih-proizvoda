@@ -14,13 +14,13 @@ namespace PresentationLayer
 		{
 			foreach (var name in headerNames)
 			{
-				var column = dataGrid.Columns.FirstOrDefault(c => c.Header.ToString() == name.Key);
+                var column = dataGrid.Columns.FirstOrDefault(c => c.Header.ToString() == name.Key);
 				if (column != null)
 				{
-					column.Header = name.Value;
-				}
-			}
-		}
+                    column.Header = name.Value;
+                }
+            }
+        }
 
         public static void HideHeaders(this DataGrid dataGrid, List<string> headersToHide) {
             foreach (var header in headersToHide) 
@@ -38,31 +38,31 @@ namespace PresentationLayer
 
 			foreach (var index in headerIndexes)
 			{
-				var column = dataGrid.Columns.FirstOrDefault(c => c.Header.ToString() == index.Key);
+                var column = dataGrid.Columns.FirstOrDefault(c => c.Header.ToString() == index.Key);
 				if (column != null)
 				{
-					column.DisplayIndex = index.Value;
-				}
-			}
-		}
+                    column.DisplayIndex = index.Value;
+                }
+            }
+        }
 		public static void SetStandardDateFormat(this DataGrid dataGrid, string headerName)
 		{
-			var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == headerName) as DataGridTextColumn;
+            var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == headerName) as DataGridTextColumn;
 			if (column != null)
 			{
-				var binding = column.Binding as System.Windows.Data.Binding;
-				binding.StringFormat = "dd.MM.yyyy";
-			}
-		}
+                var binding = column.Binding as System.Windows.Data.Binding;
+                binding.StringFormat = "dd.MM.yyyy";
+            }
+        }
 		public static void SetStandardDateTimeFormat(this DataGrid dataGrid, string headerName)
 		{
-			var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == headerName) as DataGridTextColumn;
+            var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == headerName) as DataGridTextColumn;
 			if (column != null)
 			{
-				var binding = column.Binding as System.Windows.Data.Binding;
-				binding.StringFormat = "HH:mm:ss dd.MM.yyyy";
-			}
-		}
+                var binding = column.Binding as System.Windows.Data.Binding;
+                binding.StringFormat = "HH:mm:ss dd.MM.yyyy";
+            }
+        }
 
-	}
+    }
 }

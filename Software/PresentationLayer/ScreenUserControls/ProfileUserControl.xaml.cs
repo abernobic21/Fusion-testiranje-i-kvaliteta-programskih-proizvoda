@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Validation;
 using System.Collections.Generic;
@@ -180,7 +181,7 @@ namespace PresentationLayer.ScreenUserControls
 
 			if (inputPasswordIsValid)
 			{
-				string newPassword = encrypter.Encypt(txtNewPassword.Password, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+				string newPassword = encrypter.Encrypt(txtNewPassword.Password, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 				Authenticator.LoggedInUser.Password = newPassword;
 
 				bool updateSuccessful = userService.UpdateUser(Authenticator.LoggedInUser);

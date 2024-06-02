@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using EmailTest;
 using System.Net.Mail;
-using System.Reflection;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace EmailTest
-{
+namespace BusinessLogicLayer.Email_classes {
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>

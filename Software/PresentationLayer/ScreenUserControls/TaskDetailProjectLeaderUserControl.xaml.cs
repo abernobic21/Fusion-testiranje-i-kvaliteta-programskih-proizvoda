@@ -2,33 +2,24 @@
 using BusinessLogicLayer;
 using EntitiesLayer;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using PresentationLayer.UserControls;
 using Xceed.Wpf.Toolkit;
+using System.Collections.Generic;
 using BusinessLogicLayer.Authorization;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for TaskDetailProjectLeaderUserControl.xaml
     /// <Author> Nino Lončar, Gabriel Vesel prilagodio za project leader-a </Author>
     /// </summary>
     public partial class TaskDetailProjectLeaderUserControl : UserControl
     {
-        private EntitiesLayer.Task SelectedTask;
-        public TaskDetailProjectLeaderUserControl(EntitiesLayer.Task selectedTask)
+        private Task SelectedTask;
+        public TaskDetailProjectLeaderUserControl(Task selectedTask)
         {
             InitializeComponent();
             SelectedTask = selectedTask;
@@ -54,8 +45,13 @@ namespace PresentationLayer.ScreenUserControls
             var assigneeService = new AssigneeService();
             dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
 
-            dgAssignees.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").Header = "Korisničko ime";
-            dgAssignees.Columns.FirstOrDefault(c => c.Header.ToString() == "ProjectRole").Header = "Uloga";
+            var headerNames = new System.Collections.Generic.Dictionary<string, string> {
+                { "Username", "Korisničko ime" },
+                { "ProjectRole", "Uloga" }
+            };
+
+            dgAssignees.RenameHeaders(headerNames);
+
         }
 
         private void LoadComments()
@@ -63,15 +59,21 @@ namespace PresentationLayer.ScreenUserControls
             var progressCommentService = new ProgressCommentService();
             dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
 
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").DisplayIndex = 0;
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").DisplayIndex = 1;
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").DisplayIndex = 2;
+            var headerIndexes = new Dictionary<string, int> {
+                { "Username", 0 },
+                { "Date", 1 },
+                { "Comment", 2 }
+            };
 
+            dgComments.ChangeHeaderIndexes(headerIndexes);
 
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Username").Header = "Korisničko ime";
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Date").Header = "Datum";
-            dgComments.Columns.FirstOrDefault(c => c.Header.ToString() == "Comment").Header = "Komentar";
+            var headerNames = new Dictionary<string, string> {
+                { "Username", "Korisničko ime" },
+                { "Date", "Datum" },
+                { "Comment", "Komentar" }
+            };
 
+            dgComments.RenameHeaders(headerNames);
 
         }
 
@@ -83,50 +85,75 @@ namespace PresentationLayer.ScreenUserControls
             return userIsAssignee;
         }
 
-        private void CheckTaskStatus()
-        {
+        private void CheckTaskStatus() {
             string status = SelectedTask.TaskStatus.Name.ToLower();
             bool isAssignee = CheckAuthorization();
 
-            if (status == "nije započet" && isAssignee)
-            {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnStartTask.Visibility = Visibility.Visible;
-            }
-            if (status == "u tijeku" && isAssignee) 
-            {
-                btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+            switch (status) {
+                case "nije započet":
 
+                    HideComments();
+                    if (isAssignee) {
+                        ShowStartButton();
+                    } else {
+                        ShowFinishButton();
+                        HideComments();
+                    }
+                    break;
+                case "u tijeku":
+                    if (!isAssignee)
+                        HideComments();
+                    ShowFinishButton();
+                    break;
+                case "čeka pregled":
+                    if (!isAssignee)
+                        HideComments();
+                    ShowReturnForReworkButton();
+                    break;
+                case "završen":
+                    HideComments();
+                    HideCost();
+                    HideFinnishButton();
+                    break;
             }
-            else if (status == "u tijeku" && !isAssignee) {
-                btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
-
-            } 
-            else if(status == "nije započet" && !isAssignee)
-            {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
-            }
-            else if (status == "čeka pregled")
-            {
-                btnReturnForRework.Visibility = Visibility.Visible;
-                btnReturnForRework.Margin = new Thickness(20, 0, 50, 0);
-            }
-            else if (status == "završen")
-            {
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                lblCost.Visibility = Visibility.Collapsed;
-                decCost.Visibility = Visibility.Collapsed;
-                btnFinishTask.Visibility = Visibility.Collapsed;
-            }
-
         }
+
+        private void ShowComments() {
+            txtComment.Visibility = Visibility.Visible;
+            btnAddComment.Visibility = Visibility.Visible;
+            lblComment.Visibility = Visibility.Visible;
+        }
+        private void HideComments() {
+            txtComment.Visibility = Visibility.Hidden;
+            btnAddComment.Visibility = Visibility.Hidden;
+            lblComment.Visibility = Visibility.Hidden;
+        }
+        private void HideCost() {
+            lblCost.Visibility = Visibility.Collapsed;
+            decCost.Visibility = Visibility.Collapsed;
+        }
+        private void ShowFinishButton() {
+            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+        }
+        private void HideFinnishButton() {
+            btnFinishTask.Visibility = Visibility.Collapsed;
+        }
+        private void ShowStartButton() {
+            btnStartTask.Visibility = Visibility.Visible;
+        }
+        private void ShowReturnForReworkButton() {
+            btnReturnForRework.Visibility = Visibility.Visible;
+            btnReturnForRework.Margin = new Thickness(20, 0, 50, 0);
+        }
+        private void HideReturnForReworkButton() {
+            btnReturnForRework.Visibility = Visibility.Collapsed;
+        }
+
+        private void HideStartButton() {
+            btnStartTask.Visibility = Visibility.Hidden;
+        }
+
+
 
         private void btnAddComment_Click(object sender, RoutedEventArgs e)
         {
@@ -152,36 +179,32 @@ namespace PresentationLayer.ScreenUserControls
         /// <summary>
         /// <Author> Gabriel Vesel </Author>
         /// </summary>
-        private void btnFinishTask_Click(object sender, RoutedEventArgs e)
-        {
+        private void btnFinishTask_Click(object sender, RoutedEventArgs e) {
             var taskStatusService = new TaskStatusService();
-                decimal cost = (decimal)decCost.Value;
-                EntitiesLayer.TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
+            decimal cost = (decimal)decCost.Value;
+            TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
 
-                var taskService = new TaskService();
+            var taskService = new TaskService();
 
-                SelectedTask.TaskStatusId = finishedStatus.Id;
-                SelectedTask.Expenses = cost;
-                SelectedTask.FinishTime = DateTime.Now;
+            SelectedTask.TaskStatusId = finishedStatus.Id;
+            SelectedTask.Expenses = cost;
+            SelectedTask.FinishTime = DateTime.Now;
 
-                if (SelectedTask.StartTime == null)
-                {
-                    SelectedTask.StartTime = DateTime.Now;
-                }
-
-                txtTaskStatus.Text = finishedStatus.Name;
-
-                taskService.Update(SelectedTask);
-
-                txtComment.Visibility = Visibility.Hidden;
-                btnAddComment.Visibility = Visibility.Hidden;
-                lblComment.Visibility = Visibility.Hidden;
-                btnFinishTask.Visibility = Visibility.Collapsed;
-                decCost.Visibility = Visibility.Collapsed;
-                lblCost.Visibility = Visibility.Collapsed;
-                btnStartTask.Visibility = Visibility.Hidden;
-                btnReturnForRework.Visibility = Visibility.Collapsed;
+            if (SelectedTask.StartTime == null) {
+                SelectedTask.StartTime = DateTime.Now;
             }
+
+            txtTaskStatus.Text = finishedStatus.Name;
+
+            taskService.Update(SelectedTask);
+
+            HideComments();
+            HideFinnishButton();
+            HideCost();
+            HideReturnForReworkButton();
+            HideStartButton();
+
+        }
     
             
         
@@ -192,28 +215,28 @@ namespace PresentationLayer.ScreenUserControls
         private void btnReturnForRework_Click(object sender, RoutedEventArgs e)
         {
             var taskStatusService = new TaskStatusService();
-            EntitiesLayer.TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
             var taskService = new TaskService();
 
             SelectedTask.TaskStatusId = inProgressStatus.Id;
             txtTaskStatus.Text = inProgressStatus.Name;
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+
+            ShowFinishButton();
             taskService.Update(SelectedTask);
 
-            btnReturnForRework.Visibility = Visibility.Collapsed;
+            HideReturnForReworkButton();
         }
 
         private void btnStartTask_Click(object sender, RoutedEventArgs e)
         {
-            txtComment.Visibility = Visibility.Visible;
-            btnAddComment.Visibility = Visibility.Visible;
-            lblComment.Visibility = Visibility.Visible;
-            btnStartTask.Visibility = Visibility.Collapsed;
-            btnFinishTask.Margin = new Thickness(20, 0, 50, 0);
+            ShowComments();
+
+            HideStartButton();
+            ShowFinishButton();
 
             var taskStatusService = new TaskStatusService();
-            EntitiesLayer.TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
             var taskService = new TaskService();
 

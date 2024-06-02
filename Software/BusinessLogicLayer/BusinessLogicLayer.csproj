@@ -130,7 +130,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Authentication\Authenticator.cs" />
-    <Compile Include="Authentication\ConfirmCodeGenerator.cs" />
+    <Compile Include="Authentication\ConfirmationCodeGenerator.cs" />
     <Compile Include="Email classes\EmailContentGenerator.cs" />
     <Compile Include="Email classes\EmailSender.cs" />
     <Compile Include="Email classes\IEmailContentGenerator.cs" />

@@ -49,7 +49,7 @@ namespace BusinessLogicLayer.PDF_generation
             sb.Append("<span style='white-space: pre-line;'>");
             sb.Append("<b>Zapisnik: </b>");
             sb.Append("<br>");
-            sb.Append(SelectedMeeting.Record);
+            AddRecord(sb);
             sb.Append("</span>");
             sb.Append("<br>");
 
@@ -96,26 +96,67 @@ namespace BusinessLogicLayer.PDF_generation
 
             sb.Append("<span>");
             sb.Append("<b>Opis sastanka: </b>");
-            sb.Append(SelectedMeeting.Description);
+            AddDescription(sb);
             sb.Append("</span>");
             sb.Append("<br> <br>");
 
             sb.Append("<span>");
             sb.Append("<b>Vrijeme početka sastanka: </b>");
-            sb.Append(SelectedMeeting.HoldingTime.ToLocalTime());
+            sb.Append(SelectedMeeting.HoldingTime.ToString());
             sb.Append("</span>");
             sb.Append("<br> <br>");
 
             if (SelectedMeeting.FinishTime != null) {
                 sb.Append("<span>");
                 sb.Append("<b>Vrijeme završetka sastanka: </b>");
-                sb.Append(SelectedMeeting.FinishTime.Value.ToLocalTime());
+                sb.Append(SelectedMeeting.FinishTime.Value.ToString());
                 sb.Append("</span>");
                 sb.Append("<br> <br>");
 
             }
 
             return sb.ToString();
+        }
+
+        private void AddDescription(StringBuilder sb) {
+            string description = SelectedMeeting.Description;
+            
+            var descriptionWords = description.Split(' ');
+
+            foreach(string word in descriptionWords) {
+                if (word.Length > 50) {
+                    SliceWord(sb, word);
+                } else {
+                    sb.Append(word);
+                }
+                sb.Append(" ");
+            }
+        }
+
+        private void AddRecord(StringBuilder sb) {
+            string record = SelectedMeeting.Record;
+
+            var recordWords = record.Split(' ');
+
+            foreach (string word in recordWords) {
+                if (word.Length > 50) {
+                    SliceWord(sb, word);
+                } else {
+                    sb.Append(word);
+                }
+                sb.Append(" ");
+            }
+        }
+
+        private void SliceWord(StringBuilder sb, string wordToSlice) {
+            const int maximumWordLenght = 50;
+            while (wordToSlice.Length > maximumWordLenght) {
+                sb.Append(wordToSlice.Substring(0, maximumWordLenght));
+                sb.Append("<br>");
+                wordToSlice = wordToSlice.Substring(maximumWordLenght);
+            }
+            sb.Append(" ");
+            sb.Append(wordToSlice);
         }
     }
 }

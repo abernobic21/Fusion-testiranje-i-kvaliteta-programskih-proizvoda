@@ -1,4 +1,5 @@
-﻿using BusinessLogicLayer.Services;
+﻿using BusinessLogicLayer.Encrypting;
+using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
@@ -6,8 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLogicLayer
-{
+namespace BusinessLogicLayer {
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>
@@ -38,7 +38,7 @@ namespace BusinessLogicLayer
         private static string EncryptPassword(string password, string registrationDate)
         {
             IPasswordEncrypter passwordEncrypter = new Sha256PasswordEncrypter();
-            return passwordEncrypter.Encypt(password, registrationDate);
+            return passwordEncrypter.Encrypt(password, registrationDate);
         }
     }
 }

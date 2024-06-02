@@ -77,6 +77,15 @@ namespace BusinessLogicLayer.Services
         }
 
         /// <summary>
+        /// <Author>Antonio Bernobić</Author>
+        /// </summary>
+        public Task GetTaskByProjectIdAndName(int projectId, string name) {
+            using (var taskRepository = new TaskRepository()) {
+                return taskRepository.GetTaskByProjectIdAndName(projectId, name);
+            }
+        }
+
+        /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
         public int AddTask(Task task)
