@@ -98,7 +98,15 @@ namespace PresentationLayer.ScreenUserControls
             bool dataEntered = true;
 
             if (txtMeetingName.Text == "")
+            {
                 dataEntered = false;
+            }
+            else if (txtMeetingName.Text.Length < 5)
+            {
+                throw new BusinessLogicLayer.Exceptions.ValidationException("Naziv treba biti informativan. Unesite barem 5 znakova.");
+            }
+
+
             if (!dtpDateTime.Value.HasValue)
                 dataEntered = false;
 
@@ -112,6 +120,11 @@ namespace PresentationLayer.ScreenUserControls
             if (!attendeesInvited)
             {
                 throw new BusinessLogicLayer.Exceptions.ValidationException("Niste pozvali niti jednog člana projekta!");
+            }
+
+            if (ltvAttendees.SelectedIndex == 0 && ltvAttendees.SelectedItems.Count == 1)
+            {
+                throw new BusinessLogicLayer.Exceptions.ValidationException("Na sastanak ne možete pozvati samo sebe!");
             }
         }
 
