@@ -235,7 +235,7 @@ namespace PresentationLayer.ScreenUserControls
 				return false;
 
 			}
-			string newPasswordEncrypted = encrypter.Encypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+			string newPasswordEncrypted = encrypter.Encrypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 
 			if (newPasswordEncrypted == Authenticator.LoggedInUser.Password)
 			{
