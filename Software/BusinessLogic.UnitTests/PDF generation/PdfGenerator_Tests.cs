@@ -41,5 +41,23 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Throws<PdfGenerationException>(act);
 
 		}
+		
+		[Fact]
+		public void GeneratePdf_GivenContentGeneratorThrowsException_ThrowsPdfGenerationException()
+		{
+			//Arrange
+			var contentGenerator = A.Fake<IPdfContentGenerator>();
+			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+			A.CallTo(() => contentGenerator.GenerateContent()).Throws<Exception>();
+			string savePath = "test.pdf";
+
+			//Act
+			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
+
+			//Assert
+			Assert.Throws<PdfGenerationException>(act);
+
+		}
+
 	}
 }
