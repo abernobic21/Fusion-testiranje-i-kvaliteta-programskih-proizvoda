@@ -20,7 +20,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var teamMemberRepository = new TeamMemberRepository())
             {
-                return teamMemberRepository.GetTeamMember(userId, projectId).ToList().FirstOrDefault();
+                return teamMemberRepository.GetTeamMember(userId, projectId).AsEnumerable().FirstOrDefault();
             }      
         }
 

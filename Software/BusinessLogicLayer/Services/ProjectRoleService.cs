@@ -16,12 +16,12 @@ namespace BusinessLogicLayer.Services {
 
         public ProjectRole GetProjectLeaderRole() {
             using (var projectRoleRepository = new ProjectRoleRepository()) {
-                return projectRoleRepository.GetProjectLeaderRole().ToList().FirstOrDefault();
+                return projectRoleRepository.GetProjectLeaderRole().AsEnumerable().FirstOrDefault();
             }
         }
         public ProjectRole GetProjectMemberRole() {
             using (var projectRoleRepository = new ProjectRoleRepository()) {
-                return projectRoleRepository.GetProjectMemberRole().ToList().FirstOrDefault();
+                return projectRoleRepository.GetProjectMemberRole().AsEnumerable().FirstOrDefault();
             }
         }
 

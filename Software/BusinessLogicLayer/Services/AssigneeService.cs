@@ -26,7 +26,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var assigneeRepository = new AssigneeRepository())
             {
-                return assigneeRepository.GetAssignee(taskId, userId).ToList().FirstOrDefault();
+                return assigneeRepository.GetAssignee(taskId, userId).AsEnumerable().FirstOrDefault();
             }
         }
 

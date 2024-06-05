@@ -29,7 +29,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var userRepository = new UserRepository())
             {
-                return userRepository.GetUserByUsername(username).ToList().FirstOrDefault();
+                return userRepository.GetUserByUsername(username).AsEnumerable().FirstOrDefault();
             }
         }
 
@@ -37,7 +37,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var userRepository = new UserRepository())
             {
-                return userRepository.GetUserByEmail(email).ToList().FirstOrDefault();
+                return userRepository.GetUserByEmail(email).AsEnumerable().FirstOrDefault();
             }
         }
 

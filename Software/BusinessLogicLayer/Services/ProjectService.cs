@@ -77,7 +77,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var projectRepository = new ProjectRepository())
             {
-                return projectRepository.GetProjectById(projectId).ToList().FirstOrDefault();
+                return projectRepository.GetProjectById(projectId).AsEnumerable().FirstOrDefault();
             }
         }
 

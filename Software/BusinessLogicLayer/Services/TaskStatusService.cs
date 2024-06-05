@@ -29,7 +29,7 @@ namespace BusinessLogicLayer.Services
         {
             using(var taskStatusRepository = new TaskStatusRepository())
             {
-                return taskStatusRepository.GetNotStartedStatus().ToList().FirstOrDefault();
+                return taskStatusRepository.GetNotStartedStatus().AsEnumerable().FirstOrDefault();
             }
         }
 
@@ -38,7 +38,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var taskStatusRepository = new TaskStatusRepository())
             {
-                return taskStatusRepository.GetInProgressStatus().ToList().FirstOrDefault();
+                return taskStatusRepository.GetInProgressStatus().AsEnumerable().FirstOrDefault();
             }
         }
 
@@ -47,7 +47,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var taskStatusRepository = new TaskStatusRepository())
             {
-                return taskStatusRepository.GetWaitingForReviewStatus().ToList().FirstOrDefault();
+                return taskStatusRepository.GetWaitingForReviewStatus().AsEnumerable().FirstOrDefault();
             }
         }
 
@@ -56,7 +56,7 @@ namespace BusinessLogicLayer.Services
         {
             using (var taskStatusRepository = new TaskStatusRepository())
             {
-                return taskStatusRepository.GetFinishedStatus().ToList().FirstOrDefault();
+                return taskStatusRepository.GetFinishedStatus().AsEnumerable().FirstOrDefault();
             }
         }
 

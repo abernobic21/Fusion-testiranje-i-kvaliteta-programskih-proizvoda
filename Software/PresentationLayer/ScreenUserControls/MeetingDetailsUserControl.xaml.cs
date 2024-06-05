@@ -46,7 +46,6 @@ namespace PresentationLayer.ScreenUserControls
             catch (BusinessLogicLayer.Exceptions.ValidationException ex)
             {
                 MessageBox.Show(ex.Info);
-                return;
             }
             catch (Exception ex)
             {
