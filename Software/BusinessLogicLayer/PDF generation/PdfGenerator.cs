@@ -12,7 +12,7 @@ namespace BusinessLogicLayer.PDF_generation
 	/// </summary>
 	public class PdfGenerator
     {
-        public IPdfContentGenerator PdfContentGenerator { get; set; }
+        private IPdfContentGenerator PdfContentGenerator { get; set; }
 
         public PdfGenerator(IPdfContentGenerator pdfContentGenerator)
         {

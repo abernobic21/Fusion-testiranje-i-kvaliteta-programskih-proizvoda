@@ -1,0 +1,28 @@
+﻿using BusinessLogicLayer.Exceptions;
+using BusinessLogicLayer.PDF_generation;
+using FakeItEasy;
+using System;
+using Xunit;
+
+namespace BusinessLogic.UnitTests.PDF_generation
+{
+	public class PdfGenerator_Tests
+	{
+		[Fact]
+
+		public void GeneratePdf_GivenEmptySavePath_ThrowsPdfGenerationException()
+		{
+			//Arrange
+			var contentGenerator = A.Fake<IPdfContentGenerator>();
+			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+			string savePath = "";
+
+			//Act
+			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
+
+			//Assert
+			Assert.Throws<PdfGenerationException>(act);
+
+		}
+	}
+}
