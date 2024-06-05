@@ -1,10 +1,12 @@
-﻿using BusinessLogicLayer.Services;
+﻿using BusinessLogicLayer.Encrypting;
+using BusinessLogicLayer.Services;
+using EntitiesLayer;
 
 namespace BusinessLogicLayer.Validation
 {
 	public class UserDataValidator
 	{
-		private readonly UserService userService;
+		private readonly UserService userService = new UserService();
 		/// <summary>
 		/// <Author>Nino Lončar</Author>
 		/// </summary>
@@ -22,6 +24,13 @@ namespace BusinessLogicLayer.Validation
 			var user = userService.GetUserByEmail(email);
 			return user == null;
 		}
+
+		public bool IsPasswordEqualToCurrent(IPasswordEncrypter passwordEncrypter, string newPassword, User user)
+		{
+			string newPasswordEncrypted = passwordEncrypter.Encrypt(newPassword, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+			return newPasswordEncrypted == user.Password;
+		}
+
 
 	}
 }

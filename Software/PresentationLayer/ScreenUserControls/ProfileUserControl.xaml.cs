@@ -17,6 +17,7 @@ namespace PresentationLayer.ScreenUserControls
 		private readonly ProjectService projectService = new ProjectService();
 		private readonly UserService userService = new UserService();
 		private readonly Sha256PasswordEncrypter encrypter = new Sha256PasswordEncrypter();
+		private readonly UserDataValidator userDataValidator = new UserDataValidator();
 		public ProfileUserControl()
 		{
 			InitializeComponent();
@@ -139,7 +140,7 @@ namespace PresentationLayer.ScreenUserControls
 				return false;
 			}
 
-			UserDataValidator userDataValidator = new UserDataValidator();
+
 			bool inputedUsernameAvailable = userDataValidator.CheckUsernameAvailability(inputUsername);
 
 			if (!inputedUsernameAvailable)
@@ -235,9 +236,9 @@ namespace PresentationLayer.ScreenUserControls
 				return false;
 
 			}
-			string newPasswordEncrypted = encrypter.Encrypt(newPassword, Authenticator.LoggedInUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+			bool isEqualToCurrentPassword = userDataValidator.IsPasswordEqualToCurrent(new Sha256PasswordEncrypter(), newPassword, Authenticator.LoggedInUser);
 
-			if (newPasswordEncrypted == Authenticator.LoggedInUser.Password)
+			if (isEqualToCurrentPassword)
 			{
 				DisplayPasswordError("Nova lozinka ne može biti jednaka trenutnoj");
 				return false;
