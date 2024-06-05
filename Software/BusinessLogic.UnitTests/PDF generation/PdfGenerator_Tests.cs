@@ -41,7 +41,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Throws<PdfGenerationException>(act);
 
 		}
-		
+
 		[Fact]
 		public void GeneratePdf_GivenContentGeneratorThrowsException_ThrowsPdfGenerationException()
 		{
@@ -53,11 +53,30 @@ namespace BusinessLogic.UnitTests.PDF_generation
 
 			//Act
 			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
-
+			var exception = Record.Exception(act);
 			//Assert
 			Assert.Throws<PdfGenerationException>(act);
+		}
+
+		[Fact]
+		public void GeneratePdf_GivenValidSavePath_DoesNotThrowException()
+		{
+			//Arrange
+			var contentGenerator = A.Fake<IPdfContentGenerator>();
+			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+			A.CallTo(() => contentGenerator.GenerateContent()).Returns("<body>Test</body>");
+			string savePath = "test.pdf";
+
+			//Act
+			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
+			var exception = Record.Exception(act);
+
+			//Assert
+
+			Assert.Null(exception);
 
 		}
+
 
 	}
 }
