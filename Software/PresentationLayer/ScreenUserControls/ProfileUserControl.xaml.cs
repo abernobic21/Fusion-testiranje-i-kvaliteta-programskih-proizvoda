@@ -42,7 +42,7 @@ namespace PresentationLayer.ScreenUserControls
 				{"FinishDate", "Datum završetka" }
 			};
 
-			dgFinishedProjects.RenameHeaders(headerNames);
+			dgCurrentProjects.RenameHeaders(headerNames);
 
 		}
 		private void LoadFinishedProjects()
@@ -59,7 +59,7 @@ namespace PresentationLayer.ScreenUserControls
 				{"StartDate", "Datum početka" }
 
 			};
-			dgCurrentProjects.RenameHeaders(headerNames);
+			dgFinishedProjects.RenameHeaders(headerNames);
 		}
 		private void ShowUserInformation()
 		{
