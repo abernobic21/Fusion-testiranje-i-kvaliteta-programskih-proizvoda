@@ -1,6 +1,6 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
-using System.Linq;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -24,59 +24,43 @@ namespace PresentationLayer.ScreenUserControls
         }
         private void ChangeScheaduledMeetingsHeader()
         {
-            HideColumns(dgIncomingMeetings, new string[] { "Id", "ProjectId", "Description", "Record", "Attendees", "FinishTime" });
-
-            SetColumnDisplayIndex(dgIncomingMeetings, new (string header, int index)[] {
-                ("Subject", 0),
-                ("Project", 1),
-                ("HoldingTime", 2)
-            });
-
-            var holdingTimeColumn = dgIncomingMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime") as DataGridTextColumn;
-            var binding = holdingTimeColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
-
-            SetColumnHeaders(dgIncomingMeetings, new (string header, string displayName)[] {
-                ("Subject", "Predmet"),
-                ("Project", "Projekt"),
-                ("HoldingTime", "Vrijeme početka")
-            });
+            HideHeaders();
+            ChangeTaskHeadersIndexes();
+            ChangeTaskDateFormats();
+            RenameTaskHeaders();
         }
 
-        private void HideColumns(DataGrid dataGrid, string[] columnHeaders)
+        private void HideHeaders()
         {
-            foreach (var header in columnHeaders)
-            {
-                var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null)
-                {
-                    column.Visibility = Visibility.Hidden;
-                }
-            }
+            var headersToHide = new List<string> { "Id", "ProjectId", "Description", "Record", "Attendees", "FinishTime" };
+            dgIncomingMeetings.HideHeaders(headersToHide);
         }
 
-        private void SetColumnDisplayIndex(DataGrid dataGrid, (string header, int index)[] columnIndex)
+        private void ChangeTaskHeadersIndexes()
         {
-            foreach (var (header, index) in columnIndex)
+            var headerIndexes = new Dictionary<string, int>
             {
-                var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null)
-                {
-                    column.DisplayIndex = index;
-                }
-            }
+                { "Subject", 0 },
+                { "Project", 1 },
+                { "HoldingTime", 2 }
+            };
+            dgIncomingMeetings.ChangeHeaderIndexes(headerIndexes);
         }
 
-        private void SetColumnHeaders(DataGrid dataGrid, (string header, string displayName)[] columnHeaders)
+        private void ChangeTaskDateFormats()
         {
-            foreach (var (header, displayName) in columnHeaders)
+            dgIncomingMeetings.SetStandardDateFormat("HoldingTime");
+        }
+
+        private void RenameTaskHeaders()
+        {
+            var headerNames = new Dictionary<string, string>
             {
-                var column = dataGrid.Columns.SingleOrDefault(c => c.Header.ToString() == header);
-                if (column != null)
-                {
-                    column.Header = displayName;
-                }
-            }
+                { "Subject", "Predmet" },
+                { "Project", "Projekt" },
+                { "HoldingTime", "Vrijeme početka" }
+            };
+            dgIncomingMeetings.RenameHeaders(headerNames);
         }
     }
 }

@@ -5,11 +5,12 @@ using BusinessLogicLayer.Services;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Forms;
 using System.Windows.Input;
+using DataGrid = System.Windows.Controls.DataGrid;
 
 namespace PresentationLayer.ScreenUserControls
 {
@@ -148,53 +149,75 @@ namespace PresentationLayer.ScreenUserControls
             dgScheaduledMeetings.SelectedItem = null;
         }
 
+        private void ChangeMeetingsHeader(DataGrid dgMeetings, bool isScheduledMeetingsHeader)
+        {
+            HideHeader(dgMeetings, isScheduledMeetingsHeader);
+            ChangeHeadersIndexes(dgMeetings, isScheduledMeetingsHeader);
+            SetDateTimeFormat(dgMeetings, isScheduledMeetingsHeader);
+            RenameHeaders(dgMeetings, isScheduledMeetingsHeader);
+        }
+
+        private void HideHeader(DataGrid dgMeetings, bool isScheduledMeetingsHeader)
+        {
+            var headersToHide = new List<string> { "Id", "ProjectId", "Description", "Record", "Attendees" };
+            if (isScheduledMeetingsHeader)
+            {
+                headersToHide.Add("FinishTime");
+            }
+            dgMeetings.HideHeaders(headersToHide);
+        }
+
+        private void ChangeHeadersIndexes(DataGrid dgMeetings, bool isScheduledMeetingsHeader)
+        {
+            var headerIndexes = new Dictionary<string, int>
+            {
+                { "Subject", 0 },
+                { "HoldingTime", 1 },
+                { "Project", isScheduledMeetingsHeader ? 2 : 3 }
+            };
+            if (!isScheduledMeetingsHeader)
+            {
+                headerIndexes["FinishTime"] = 2;
+            }
+            dgMeetings.ChangeHeaderIndexes(headerIndexes);
+        }
+
+        private void SetDateTimeFormat(DataGrid dgMeetings, bool isScheduledMeetingsHeader)
+        {
+            var dateTimeHeaders = new List<string> { "HoldingTime" };
+            if (!isScheduledMeetingsHeader)
+            {
+                dateTimeHeaders.Add("FinishTime");
+            }
+            foreach (var header in dateTimeHeaders)
+            {
+                dgMeetings.SetStandardDateTimeFormat(header);
+            }
+        }
+
+        private void RenameHeaders(DataGrid dgMeetings, bool isScheduledMeetingsHeader)
+        {
+            var headerNames = new Dictionary<string, string>
+                {
+                    { "Subject", "Predmet" },
+                    { "Project", "Projekt" },
+                    { "HoldingTime", "Vrijeme početka" }
+                };
+            if (!isScheduledMeetingsHeader)
+            {
+                headerNames["FinishTime"] = "Vrijeme završetka";
+            }
+            dgMeetings.RenameHeaders(headerNames);
+        }
+
         private void ChangeScheaduledMeetingsHeader()
         {
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Id").Visibility = Visibility.Hidden;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectId").Visibility = Visibility.Hidden;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").Visibility = Visibility.Hidden;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Record").Visibility = Visibility.Hidden;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Attendees").Visibility = Visibility.Hidden;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime").Visibility = Visibility.Hidden;
-
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Subject").DisplayIndex = 0;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime").DisplayIndex = 1;
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").DisplayIndex = 2;
-
-            var holdingTimeColumn = dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime") as DataGridTextColumn;
-            var binding = holdingTimeColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
-
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Subject").Header = "Predmet";
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").Header = "Projekt";
-            dgScheaduledMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime").Header = "Vrijeme početka";
+            ChangeMeetingsHeader(dgScheaduledMeetings, true);
         }
 
         private void ChangeFinishedMeetingsHeader()
         {
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Id").Visibility = Visibility.Hidden;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "ProjectId").Visibility = Visibility.Hidden;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Description").Visibility = Visibility.Hidden;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Record").Visibility = Visibility.Hidden;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Attendees").Visibility = Visibility.Hidden;
-
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Subject").DisplayIndex = 0;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime").DisplayIndex = 1;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime").DisplayIndex = 2;
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").DisplayIndex = 3;
-
-            var holdingTimeColumn = dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime") as DataGridTextColumn;
-            var binding = holdingTimeColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
-
-            var finishTimeColumn = dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime") as DataGridTextColumn;
-            binding = finishTimeColumn.Binding as System.Windows.Data.Binding;
-            binding.StringFormat = "dd.MM.yyyy hh:MM";
-
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Subject").Header = "Predmet";
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "Project").Header = "Projekt";
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "HoldingTime").Header = "Vrijeme početka";
-            dgFinishedMeetings.Columns.SingleOrDefault(c => c.Header.ToString() == "FinishTime").Header = "Vrijeme završetka";
+            ChangeMeetingsHeader(dgFinishedMeetings, false);
         }
 
         private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
