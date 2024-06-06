@@ -529,5 +529,96 @@ namespace BusinessLogic.UnitTests.Services
 			//Arrange
 			Assert.Equal(0, result);
 		}
+
+		[Fact]
+		public void GetAllUserTasks_GivenValidIds_ReturnsTaskList()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 1;
+			int userId = 1;
+			var user = new Assignee { TeamMemberUserId = userId, TeamMemberProjectId=projectId };
+			var task1 = new Task { Id = 1, ProjectId = projectId, Assignees = {user }};
+			var task2 = new Task { Id = 2, ProjectId = projectId, Assignees = { user } };
+			var tasks = new List<Task> { task1, task2 };
+
+			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetAllUserTasks(projectId,userId);
+
+			// Assert
+			Action[] actions = {
+				() => Assert.Contains(task1, result),
+				() => Assert.Contains(task2, result)
+			};
+
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GetAllUserTasks_GivenProjectIdWithNoUsersTasks_ReturnsEmptyList()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 1;
+			int userId = 1;
+			var tasks = new List<Task>();
+
+			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetAllUserTasks(projectId, userId);
+
+			// Assert
+			Assert.Empty(result);
+		}
+
+		[Fact]
+		public void GetAllUserTasks_GivenInvalidProjectId_ReturnsEmptyList()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 99;
+			int userId = 1;
+			var tasks = new List<Task>();
+
+			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetAllUserTasks(projectId, userId);
+
+			// Assert
+			Assert.Empty(result);
+		}
+
+		[Fact]
+		public void GetAllUserTasks_GivenInvalidUserId_ReturnsEmptyList()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 1;
+			int userId =99;
+			var tasks = new List<Task>();
+
+			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetAllUserTasks(projectId, userId);
+
+			// Assert
+			Assert.Empty(result);
+		}
+
+
+
 	}
 }
