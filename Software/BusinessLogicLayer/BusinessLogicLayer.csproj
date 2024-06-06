@@ -153,6 +153,7 @@
     <Compile Include="Services\AssigneeService.cs" />
     <Compile Include="Services\AttendeeService.cs" />
     <Compile Include="ServiceInterfaces\IAssigneeService.cs" />
+    <Compile Include="ServiceInterfaces\IUserService.cs" />
     <Compile Include="Services\MeetingService.cs" />
     <Compile Include="Services\ProgressCommentService.cs" />
     <Compile Include="Services\ProjectRoleService.cs" />
