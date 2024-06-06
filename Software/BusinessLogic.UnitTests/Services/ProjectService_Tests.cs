@@ -2,6 +2,7 @@
 using DataAccessLayer.EntitiyRepositories;
 using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
+using EntitiesLayer.Views;
 using FakeItEasy;
 using System;
 using System.Collections.Generic;
@@ -49,8 +50,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectsByUserId_GivenUserIdWithProjects_ReturnsProjectsList() { 
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project1 = new Project { Id = 1 };
-            var project2 = new Project { Id = 2 };
+            var project1 = new Project();
+            var project2 = new Project();
             var projects = new List<Project> { project1, project2 };
             int userId = 1;
             A.CallTo(() => projectRepository.GetProjectsByUserId(userId)).Returns(projects.AsQueryable());
@@ -216,6 +217,67 @@ namespace BusinessLogic.UnitTests.Services {
 
             // Assert
             Assert.Null(result);
+        }
+        
+        [Fact]
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenUserIdWithProjects_ReturnsProjectsViewsList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project1 = new UnfinishedProjectView();
+            var project2 = new UnfinishedProjectView();
+            var projects = new List<UnfinishedProjectView> { project1, project2 };
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetUnfinishedProjectsAsViewsByUserId(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetUnfinishedProjectsAsViewsByUserId(userId);
+
+
+            //Assert
+            Action[] actions = {
+                () => Assert.Contains(project1, result),
+                () => Assert.Contains(project2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenUserIdWithoutProjects_ReturnsEmptyProjectsViewsList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<UnfinishedProjectView>();
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetUnfinishedProjectsAsViewsByUserId(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetUnfinishedProjectsAsViewsByUserId(userId);
+
+
+            //Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenInvalidId_ReturnsEmptyProjectsViewsList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<UnfinishedProjectView>();
+            int userId = 0;
+            A.CallTo(() => projectRepository.GetUnfinishedProjectsAsViewsByUserId(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetUnfinishedProjectsAsViewsByUserId(userId);
+
+
+            //Assert
+            Assert.Empty(result);
         }
     }
 }
