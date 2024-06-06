@@ -350,6 +350,45 @@ namespace BusinessLogic.UnitTests.Services
 			Assert.Equal(expensesSum, result);
 		}
 
+		[Fact]
+		public void Update_TaskWasUpdated_ReturnsTrue()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			var taskForUpdating = new Task { Id = 1, Name = "Novi naziv" };
+			var rowsAffected = 1;
+
+			A.CallTo(() => taskRepository.Update(taskForUpdating)).Returns(rowsAffected);
+
+			var taskService = new TaskService(taskRepository);
+
+			// Act
+
+			var result = taskService.Update(taskForUpdating);
+
+			//Arrange
+			Assert.True(result);
+		}
+
+		[Fact]
+		public void Update_NothingWasUpdated_ReturnsFalse()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			var taskForUpdating = new Task { Id = 1, Name = "Novi naziv" };
+			var rowsAffected = 0;
+
+			A.CallTo(() => taskRepository.Update(taskForUpdating)).Returns(rowsAffected);
+
+			var taskService = new TaskService(taskRepository);
+
+			// Act
+
+			var result = taskService.Update(taskForUpdating);
+
+			//Arrange
+			Assert.False(result);
+		}
 
 	}
 }
