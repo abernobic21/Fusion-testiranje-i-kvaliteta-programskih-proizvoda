@@ -25,13 +25,18 @@ namespace PresentationLayer.ScreenUserControls
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            AttendeeService attendeeService = new AttendeeService();
             SetButtonsByUsersProjectRole();
             btnBack.Content = new BackButton();
             lblMeetingName.Content += SelectedMeeting.Subject;
             lblMeetingHoldingTime.Content += SelectedMeeting.HoldingTime.ToString();
             txtMeetingDescription.Text = SelectedMeeting.Description;
-            ltvAttendees.ItemsSource = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
+
+            using (var attendeeRepository = new AttendeeRepository())
+            {
+                AttendeeService attendeeService = new AttendeeService(attendeeRepository);
+                ltvAttendees.ItemsSource = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
+            }
+
             txtMeetingRecord.Text = SelectedMeeting.Record;
         }
 
@@ -39,7 +44,7 @@ namespace PresentationLayer.ScreenUserControls
         {
             try
             {
-                Meeting meeting = PrepareMeetingForUpdate();
+                Meeting meeting = PrepareMeetingForUpdate(true);
                 meeting.FinishTime = DateTime.Now;
                 UpdateMeeting(meeting);
                 ChangeContent();
@@ -68,7 +73,7 @@ namespace PresentationLayer.ScreenUserControls
         {
             try
             {
-                Meeting meeting = PrepareMeetingForUpdate();
+                Meeting meeting = PrepareMeetingForUpdate(false);
                 meeting.FinishTime = null;
                 UpdateMeeting(meeting);
                 ChangeContent();
@@ -79,9 +84,9 @@ namespace PresentationLayer.ScreenUserControls
             }
         }
 
-        private Meeting PrepareMeetingForUpdate()
+        private Meeting PrepareMeetingForUpdate(bool tryToFinishMeeting)
         {
-            if (string.IsNullOrWhiteSpace(txtMeetingRecord.Text) || ltvAttendees.SelectedItems.Count == 0)
+            if ((string.IsNullOrWhiteSpace(txtMeetingRecord.Text) || ltvAttendees.SelectedItems.Count == 0) && tryToFinishMeeting)
             {
                 throw new BusinessLogicLayer.Exceptions.ValidationException("Kako bi završili sastanak, morate evidentirati članove i napisati zapisnik.");
             }

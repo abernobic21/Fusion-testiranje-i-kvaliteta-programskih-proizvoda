@@ -1,16 +1,20 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System.Collections.Generic;
 using System.Text;
 
 namespace BusinessLogicLayer.PDF_generation
 {
-	public class MeetingReportPdfContentGenerator : PdfContentGenerator {
+    public class MeetingReportPdfContentGenerator : PdfContentGenerator
+    {
         private Meeting SelectedMeeting { get; set; }
-        public MeetingReportPdfContentGenerator(Meeting selectedMeeting) {
+        public MeetingReportPdfContentGenerator(Meeting selectedMeeting)
+        {
             SelectedMeeting = selectedMeeting;
         }
-        public override string GenerateContent() {
+        public override string GenerateContent()
+        {
             StringBuilder sb = new StringBuilder();
 
             sb.Append("<html lang=\"hr\">");
@@ -33,7 +37,8 @@ namespace BusinessLogicLayer.PDF_generation
             return sb.ToString();
         }
 
-        protected override string GenerateBody() {
+        protected override string GenerateBody()
+        {
             StringBuilder sb = new StringBuilder();
             sb.Append(GenerateBasicInfoContent());
             sb.Append(GenerateAttendeesTable());
@@ -41,7 +46,8 @@ namespace BusinessLogicLayer.PDF_generation
             return sb.ToString();
         }
 
-        private string GenerateReport() {
+        private string GenerateReport()
+        {
             StringBuilder sb = new StringBuilder();
             sb.Append("<br>");
             sb.Append("<br>");
@@ -59,33 +65,44 @@ namespace BusinessLogicLayer.PDF_generation
             return sb.ToString();
         }
 
-        private string GenerateAttendeesTable() {
+        private string GenerateAttendeesTable()
+        {
             StringBuilder sb = new StringBuilder();
-
-            var attendeeService = new AttendeeService();
-
-            List<Attendee> attendees = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
 
             sb.Append("<div class=\"text-center\"><b>Evidencija članova</b></div>");
             sb.Append("<br>");
             sb.Append("<table class=\"horizontal-center\"><tbody>");
 
-            foreach (Attendee attendee in attendees) {
-                sb.Append("<tr>");
-                sb.Append($"<td>{attendee.TeamMember.User.Username}</td>");
-                if (attendee.Attended == true) {
-                    sb.Append($"<td>Prisustovao</td>");
-                } else {
-                    sb.Append($"<td>Nije prisustovao</td>");
+
+            using (var attendeeRepository = new AttendeeRepository())
+            {
+                var attendeeService = new AttendeeService(attendeeRepository);
+
+                List<Attendee> attendees = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
+
+                foreach (Attendee attendee in attendees)
+                {
+                    sb.Append("<tr>");
+                    sb.Append($"<td>{attendee.TeamMember.User.Username}</td>");
+                    if (attendee.Attended == true)
+                    {
+                        sb.Append($"<td>Prisustovao</td>");
+                    }
+                    else
+                    {
+                        sb.Append($"<td>Nije prisustovao</td>");
+                    }
+                    sb.Append("</tr>");
                 }
-                sb.Append("</tr>");
             }
+
             sb.Append("</tbody></table>");
 
             return sb.ToString();
         }
 
-        private string GenerateBasicInfoContent() {
+        private string GenerateBasicInfoContent()
+        {
             StringBuilder sb = new StringBuilder();
 
             sb.Append("<span>");
@@ -106,7 +123,8 @@ namespace BusinessLogicLayer.PDF_generation
             sb.Append("</span>");
             sb.Append("<br> <br>");
 
-            if (SelectedMeeting.FinishTime != null) {
+            if (SelectedMeeting.FinishTime != null)
+            {
                 sb.Append("<span>");
                 sb.Append("<b>Vrijeme završetka sastanka: </b>");
                 sb.Append(SelectedMeeting.FinishTime.Value.ToString());
@@ -118,39 +136,51 @@ namespace BusinessLogicLayer.PDF_generation
             return sb.ToString();
         }
 
-        private void AddDescription(StringBuilder sb) {
+        private void AddDescription(StringBuilder sb)
+        {
             string description = SelectedMeeting.Description;
-            
+
             var descriptionWords = description.Split(' ');
 
-            foreach(string word in descriptionWords) {
-                if (word.Length > 50) {
+            foreach (string word in descriptionWords)
+            {
+                if (word.Length > 50)
+                {
                     SliceWord(sb, word);
-                } else {
+                }
+                else
+                {
                     sb.Append(word);
                 }
                 sb.Append(" ");
             }
         }
 
-        private void AddRecord(StringBuilder sb) {
+        private void AddRecord(StringBuilder sb)
+        {
             string record = SelectedMeeting.Record;
 
             var recordWords = record.Split(' ');
 
-            foreach (string word in recordWords) {
-                if (word.Length > 50) {
+            foreach (string word in recordWords)
+            {
+                if (word.Length > 50)
+                {
                     SliceWord(sb, word);
-                } else {
+                }
+                else
+                {
                     sb.Append(word);
                 }
                 sb.Append(" ");
             }
         }
 
-        private void SliceWord(StringBuilder sb, string wordToSlice) {
+        private void SliceWord(StringBuilder sb, string wordToSlice)
+        {
             const int maximumWordLenght = 50;
-            while (wordToSlice.Length > maximumWordLenght) {
+            while (wordToSlice.Length > maximumWordLenght)
+            {
                 sb.Append(wordToSlice.Substring(0, maximumWordLenght));
                 sb.Append("<br>");
                 wordToSlice = wordToSlice.Substring(maximumWordLenght);
