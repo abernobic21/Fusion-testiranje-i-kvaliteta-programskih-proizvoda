@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Controls;
@@ -18,8 +19,11 @@ namespace PresentationLayer.ScreenUserControls
         }
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            MeetingService meetingService = new MeetingService();
-            dgIncomingMeetings.ItemsSource = meetingService.GetAllIncomingMeetingsByUserId(Authenticator.LoggedInUser.Id);
+            using (var meetingRepository = new MeetingRepository())
+            {
+                MeetingService meetingService = new MeetingService(meetingRepository);
+                dgIncomingMeetings.ItemsSource = meetingService.GetAllIncomingMeetingsByUserId(Authenticator.LoggedInUser.Id);
+            }
             ChangeScheaduledMeetingsHeader();
         }
         private void ChangeScheaduledMeetingsHeader()

@@ -1,54 +1,48 @@
-﻿using DataAccessLayer.EntitiyRepositories;
+﻿using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace BusinessLogicLayer.Services {
-    public class MeetingService {
-        public int AddMeeting(Meeting meeting) {
-            using (var meetingRepository = new MeetingRepository()) 
-            {
-                return meetingRepository.Add(meeting);
-            }
+namespace BusinessLogicLayer.Services
+{
+    public class MeetingService
+    {
+        private IMeetingRepository _meetingRepository;
+
+        public MeetingService(IMeetingRepository meetingRepository)
+        {
+            _meetingRepository = meetingRepository;
         }
 
-        public List<Meeting> GetScheaduledMeetingsByProjectId(int projectId) {
-            using (var meetingRepository = new MeetingRepository()) 
-            {
-                return meetingRepository.GetScheaduledMeetingsByProjectId(projectId).ToList();
-            }
+        public int AddMeeting(Meeting meeting)
+        {
+            return _meetingRepository.Add(meeting);
+
         }
 
-        public List<Meeting> GetFinishedMeetingsByProjectId(int projectId) {
-            using (var meetingRepository = new MeetingRepository()) 
-            {
-                return meetingRepository.GetFinishedMeetingsByProjectId(projectId).ToList();
-            }
+        public List<Meeting> GetScheaduledMeetingsByProjectId(int projectId)
+        {
+            return _meetingRepository.GetScheaduledMeetingsByProjectId(projectId).ToList();
         }
 
-        public int RemoveMeeting(Meeting selectedMeeting) {
-            using (var meetingRepository = new MeetingRepository()) 
-            {
-                return meetingRepository.Remove(selectedMeeting);
-            }
+        public List<Meeting> GetFinishedMeetingsByProjectId(int projectId)
+        {
+            return _meetingRepository.GetFinishedMeetingsByProjectId(projectId).ToList();
         }
 
-        public int UpdateMeeting(Meeting updateMeeting) {
-            using (var meetingRepository = new MeetingRepository()) 
-            {
-                return meetingRepository.Update(updateMeeting);
-            }
+        public int RemoveMeeting(Meeting selectedMeeting)
+        {
+            return _meetingRepository.Remove(selectedMeeting);
         }
 
-        public List<Meeting> GetAllIncomingMeetingsByUserId(int userId) {
-            using (var meetingRepository = new MeetingRepository())
-            {
-               return meetingRepository.GetAllIncomingMeetingsByUserId(userId).ToList();
-            }
+        public int UpdateMeeting(Meeting updateMeeting)
+        {
+            return _meetingRepository.Update(updateMeeting);
+        }
+
+        public List<Meeting> GetAllIncomingMeetingsByUserId(int userId)
+        {
+            return _meetingRepository.GetAllIncomingMeetingsByUserId(userId).ToList();
         }
     }
 }

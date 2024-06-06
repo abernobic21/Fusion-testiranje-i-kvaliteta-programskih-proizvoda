@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
@@ -75,8 +76,11 @@ namespace PresentationLayer.ScreenUserControls
 
         private void SaveMeeting(Meeting newMeeting)
         {
-            MeetingService meetingService = new MeetingService();
-            meetingService.AddMeeting(newMeeting);
+            using (var meetingRepository = new MeetingRepository())
+            {
+                var meetingService = new MeetingService(meetingRepository);
+                meetingService.AddMeeting(newMeeting);
+            }
         }
 
         private void ChangeContent()

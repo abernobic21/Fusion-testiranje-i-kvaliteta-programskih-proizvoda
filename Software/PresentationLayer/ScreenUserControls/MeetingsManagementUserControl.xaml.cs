@@ -2,6 +2,7 @@
 using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.PDF_generation;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
@@ -29,9 +30,13 @@ namespace PresentationLayer.ScreenUserControls
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
-            MeetingService meetingService = new MeetingService();
-            dgScheaduledMeetings.ItemsSource = meetingService.GetScheaduledMeetingsByProjectId(SelectedProject.Id);
-            dgFinishedMeetings.ItemsSource = meetingService.GetFinishedMeetingsByProjectId(SelectedProject.Id);
+            using (var meetingRepository = new MeetingRepository())
+            {
+                MeetingService meetingService = new MeetingService(meetingRepository);
+                dgScheaduledMeetings.ItemsSource = meetingService.GetScheaduledMeetingsByProjectId(SelectedProject.Id);
+                dgFinishedMeetings.ItemsSource = meetingService.GetFinishedMeetingsByProjectId(SelectedProject.Id);
+            }
+
             btnBack.Content = new BackButton();
             SetButtonsByUsersProjectRole();
             ChangeScheaduledMeetingsHeader();
@@ -81,9 +86,12 @@ namespace PresentationLayer.ScreenUserControls
             var selectedMeeting = dgScheaduledMeetings.SelectedItem as Meeting;
             if (selectedMeeting != null)
             {
-                MeetingService meetingService = new MeetingService();
-                meetingService.RemoveMeeting(selectedMeeting);
-                dgScheaduledMeetings.ItemsSource = meetingService.GetScheaduledMeetingsByProjectId(SelectedProject.Id);
+                using (var meetingRepository = new MeetingRepository())
+                {
+                    MeetingService meetingService = new MeetingService(meetingRepository);
+                    meetingService.RemoveMeeting(selectedMeeting);
+                    dgScheaduledMeetings.ItemsSource = meetingService.GetScheaduledMeetingsByProjectId(SelectedProject.Id);
+                }
                 ChangeScheaduledMeetingsHeader();
             }
         }
