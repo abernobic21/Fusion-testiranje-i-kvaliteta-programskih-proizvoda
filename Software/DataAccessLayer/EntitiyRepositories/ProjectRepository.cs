@@ -1,23 +1,15 @@
 ﻿using EntitiesLayer;
 using EntitiesLayer.Views;
 using System;
-using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace DataAccessLayer.EntitiyRepositories
-{
-    public class ProjectRepository : Repository<Project>
-    {
-        public ProjectRepository() : base(new DatabaseModel())
-        {
+namespace DataAccessLayer.EntitiyRepositories {
+    public class ProjectRepository : Repository<Project>, IProjectRepository {
+        public ProjectRepository() : base(new DatabaseModel()) {
         }
 
-        public override int Update(Project entity)
-        {
+        public override int Update(Project entity) {
             Project existingProject = Entities.SingleOrDefault(p => p.Id == entity.Id);
             if (existingProject != null) {
                 existingProject.Name = entity.Name;
@@ -30,12 +22,12 @@ namespace DataAccessLayer.EntitiyRepositories
 
         public override int Remove(Project entity) {
             Project projectToDelete = Entities.Include(p => p.TeamMembers).SingleOrDefault(p => p.Id == entity.Id);
-            
+
             if (projectToDelete != null) {
                 var commentsToRemove = Context.ProgressComments.Where(comment => comment.AssigneeTeamMemberProjectId == projectToDelete.Id);
 
                 var tasksToRemove = Context.Tasks.Where(task => task.ProjectId == projectToDelete.Id);
-                var assigneesToRemove = Context.Assignees.Where (a=>a.TeamMemberProjectId==projectToDelete.Id);
+                var assigneesToRemove = Context.Assignees.Where(a => a.TeamMemberProjectId == projectToDelete.Id);
                 var attendeesToRemove = Context.Attendees.Where(a => a.TeamMemberProjectId == projectToDelete.Id);
                 var meetingsToRemove = Context.Meetings.Where(m => m.ProjectId == projectToDelete.Id);
 
@@ -54,7 +46,7 @@ namespace DataAccessLayer.EntitiyRepositories
         }
 
         public int FinishProject(int projectId) {
-            var project = Context.Projects.FirstOrDefault(e =>e.Id == projectId);
+            var project = Context.Projects.FirstOrDefault(e => e.Id == projectId);
             if (project != null) {
                 project.FinishDate = DateTime.Now;
                 project.Finished = true;
@@ -81,23 +73,20 @@ namespace DataAccessLayer.EntitiyRepositories
         /// </summary>
         /// <param name="entity"> Given project must have one Team member to be added to the database because project shouldn't exist without a project leader.</param>
         /// <returns></returns>
-        public override int Add(Project entity)
-        {
+        public override int Add(Project entity) {
             var projectRoleId = entity.TeamMembers.First().ProjectRole.Id;
             var userId = entity.TeamMembers.First().User.Id;
 
             var projectRole = Context.ProjectRoles.SingleOrDefault(c => c.Id == projectRoleId);
             var user = Context.Users.SingleOrDefault(u => u.Id == userId);
 
-            var teamMember = new TeamMember
-            {
+            var teamMember = new TeamMember {
                 User = user,
                 ProjectRole = projectRole,
                 InviteAccepted = true
             };
 
-            var project = new Project
-            {
+            var project = new Project {
                 Name = entity.Name,
                 Deadline = entity.Deadline,
                 Budget = entity.Budget,
@@ -117,12 +106,10 @@ namespace DataAccessLayer.EntitiyRepositories
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public IQueryable<UnfinishedProjectView> GetUnfinishedProjectsAsViewsByUserId(int userId)
-        {
+        public IQueryable<UnfinishedProjectView> GetUnfinishedProjectsAsViewsByUserId(int userId) {
             var quuery = from p in Entities
                          where p.TeamMembers.Any(t => t.UserId == userId && t.InviteAccepted) && !p.Finished
-                         select new UnfinishedProjectView
-                         {
+                         select new UnfinishedProjectView {
                              Name = p.Name,
                              Description = p.Description,
                              StartDate = p.StartDate
@@ -135,17 +122,14 @@ namespace DataAccessLayer.EntitiyRepositories
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public IQueryable<FinishedProjectView> GetFinishedProjectsAsViewsByUserId(int userId)
-        {
+        public IQueryable<FinishedProjectView> GetFinishedProjectsAsViewsByUserId(int userId) {
             var quuery = from p in Entities
                          where p.TeamMembers.Any(t => t.UserId == userId && t.InviteAccepted) && p.Finished
-                         select new FinishedProjectView
-                         {
+                         select new FinishedProjectView {
                              Name = p.Name,
                              Description = p.Description,
                              StartDate = p.StartDate,
                              FinishDate = p.FinishDate
-
                          };
             return quuery;
         }
@@ -153,17 +137,15 @@ namespace DataAccessLayer.EntitiyRepositories
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public IQueryable<Project> GetProjectById(int projectId)
-        {
-            var quuery = from p in Entities where p.Id ==projectId select p;
+        public IQueryable<Project> GetProjectById(int projectId) {
+            var quuery = from p in Entities where p.Id == projectId select p;
             return quuery;
         }
 
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public IQueryable<Project> GetAllInvitations(int userId)
-        {
+        public IQueryable<Project> GetAllInvitations(int userId) {
             var query = from p in Entities
                         from tm in Context.TeamMembers
                         where tm.UserId == userId && !tm.InviteAccepted && tm.ProjectId == p.Id
@@ -171,8 +153,7 @@ namespace DataAccessLayer.EntitiyRepositories
             return query;
         }
 
-        public IQueryable<Project> GetFinishedProjectsByUserIdAndProjectRoleId(int userId, int projectRoleId) 
-        {
+        public IQueryable<Project> GetFinishedProjectsByUserIdAndProjectRoleId(int userId, int projectRoleId) {
             var quuery = from p in Entities
                          where p.TeamMembers.Any(t => t.UserId == userId && t.InviteAccepted && t.ProjectRoleId == projectRoleId) && p.Finished
                          select p;

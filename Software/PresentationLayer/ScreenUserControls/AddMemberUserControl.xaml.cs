@@ -12,8 +12,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for AddMemberUserControl.xaml
     /// <Author> Gabriel Vesel </Author>
@@ -33,32 +32,21 @@ namespace PresentationLayer.ScreenUserControls
             btnBack.Content = new BackButton();
         }
 
-        private void btnAddMember_Click(object sender, RoutedEventArgs e)
-        {
-            using (var userRepository = new UserRepository())
-            {
-                var userService = new UserService(userRepository);
-                User user = userService.GetUserByUsername(txtUsername.Text);
-                if (user == null || user.Username != txtUsername.Text)
-                {
-                    ShowErrorMessage("Korisnik ne postoji!");
-                    return;
-                }
-                if (!user.OpenProfile)
-                {
-                    ShowErrorMessage("Korisnik ne prima zahtjeve!");
-                    return;
-                }
-                if (isInvitationSent(user.Id, SelectedProject.Id))
-                {
-                    ShowErrorMessage("Korisnik je već pozvan!");
-                    return;
-                }
-                var teamMemberService = new TeamMemberService();
-                teamMemberService.AddTeamMember(user, SelectedProject);
-                ShowSuccessMessage("Zahtjev poslan!");
-                SendEmail(user.Email, SelectedProject.Name);
+        private void btnAddMember_Click(object sender, RoutedEventArgs e) {
+            var userService = new UserService();
+            User user = userService.GetUserByUsername(txtUsername.Text);
+            
+            if (!ValidateUser(user)) {
+                return;
             }
+
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMemberService.AddTeamMember(user, SelectedProject);
+            }
+
+            ShowSuccessMessage("Zahtjev poslan!");
+            SendEmail(user.Email, SelectedProject.Name);
         }
 
         private void ShowErrorMessage(string message)
@@ -73,10 +61,12 @@ namespace PresentationLayer.ScreenUserControls
             lblMessage.Content = message;
         }
 
-        private bool isInvitationSent(int userId, int projectId)
-        {
-            var teamMemberService = new TeamMemberService();
-            TeamMember teamMember = teamMemberService.GetTeamMember(userId, projectId);
+        private bool isInvitationSent(int userId, int projectId) {
+            TeamMember teamMember;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMember = teamMemberService.GetTeamMember(userId, projectId);
+            }
             if (teamMember != null)
             {
                 return true;
@@ -98,10 +88,12 @@ namespace PresentationLayer.ScreenUserControls
             }
         }
 
-        private void LoadAllTeamMembers()
-        {
-            var teamMemberService = new TeamMemberService();
-            dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+        private void LoadAllTeamMembers() {
+            using (var teamMemberRepository = new TeamMemberRepository()) 
+            {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            }
             ChangeTeamMembersDataGridColumnHeaders();
         }
 
@@ -139,8 +131,23 @@ namespace PresentationLayer.ScreenUserControls
             dgTeamMembers.RenameHeaders(headerNames);
         }
 
-        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
+        private bool ValidateUser(User user) {
+            if (user == null || user.Username != txtUsername.Text) {
+                ShowErrorMessage("Korisnik ne postoji!");
+                return false;
+            }
+            if (!user.OpenProfile) {
+                ShowErrorMessage("Korisnik ne prima zahtjeve!");
+                return false;
+            }
+            if (isInvitationSent(user.Id, SelectedProject.Id)) {
+                ShowErrorMessage("Korisnik je već pozvan!");
+                return false;
+            }
+            return true;
+        }
+
+        private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {
             try
             {
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;

@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
@@ -42,9 +43,14 @@ namespace PresentationLayer.ScreenUserControls {
                 lblExceptionMessage.Content = ex.Info;
                 return;
             }
-            ProjectService projectService = new ProjectService();
             Project updatedProject = BuildUpdatedProject();
-            projectService.UpdateProject(updatedProject);
+
+            using (var projectRepository = new ProjectRepository()) 
+            {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projectService.UpdateProject(updatedProject);
+            }
+
             ChangeSelectedProjectData(updatedProject);
             Return();
         }

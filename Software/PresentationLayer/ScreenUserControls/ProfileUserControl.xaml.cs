@@ -15,23 +15,27 @@ namespace PresentationLayer.ScreenUserControls
     public partial class ProfileUserControl : System.Windows.Controls.UserControl
     {
 
-        private readonly ProjectService projectService = new ProjectService();
         private readonly Sha256PasswordEncrypter encrypter = new Sha256PasswordEncrypter();
         private readonly UserDataValidator userDataValidator = new UserDataValidator();
         public ProfileUserControl()
         {
             InitializeComponent();
         }
-
-        private void UserControl_Loaded(object sender, RoutedEventArgs e)
-        {
-            ShowUserInformation();
-            LoadCurrentProjects();
-            LoadFinishedProjects();
-        }
-        private void LoadCurrentProjects()
-        {
-            dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+		}
+		private void UserControl_Loaded(object sender, RoutedEventArgs e)
+		{
+			ShowUserInformation();
+			LoadCurrentProjects();
+			LoadFinishedProjects();
+		}
+		private void LoadCurrentProjects()
+		{
+            using (var projectRepository = new ProjectRepository()) 
+			{
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+            }
+			dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
 
             dgCurrentProjects.SetStandardDateFormat("StartDate");
 
@@ -44,11 +48,17 @@ namespace PresentationLayer.ScreenUserControls
             };
 
             dgCurrentProjects.RenameHeaders(headerNames);
+		}
+		private void LoadFinishedProjects()
+		{
+            using (var projectRepository = new ProjectRepository()) 
+			{
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+            }
 
-        }
-        private void LoadFinishedProjects()
-        {
-            dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+
+			dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
 
             dgFinishedProjects.SetStandardDateFormat("StartDate");
             dgFinishedProjects.SetStandardDateFormat("FinishDate");

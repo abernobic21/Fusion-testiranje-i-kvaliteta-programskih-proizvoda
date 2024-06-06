@@ -61,6 +61,9 @@
     <Compile Include="EntityRepositoryInterfaces\IUserRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\IAttendeeRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\IMeetingRepository.cs" />
+    <Compile Include="EntityRepositoryInterfaces\IProjectRepository.cs" />
+    <Compile Include="EntityRepositoryInterfaces\IProjectRoleRepository.cs" />
+    <Compile Include="EntityRepositoryInterfaces\ITeamMemberRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\IProgressCommentRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\ITaskRepository.cs" />
     <Compile Include="EntitiyRepositories\ProgressCommentRepository.cs" />

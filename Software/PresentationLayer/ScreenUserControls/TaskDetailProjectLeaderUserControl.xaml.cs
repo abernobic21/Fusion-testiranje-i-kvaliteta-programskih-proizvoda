@@ -2,7 +2,6 @@
 using BusinessLogicLayer;
 using EntitiesLayer;
 using System;
-using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -299,8 +298,13 @@ namespace PresentationLayer.ScreenUserControls {
         {
             try
             {
-                ProjectService projectService = new ProjectService();
-                Project project = projectService.GetProjectById(SelectedTask.ProjectId);
+                Project project;
+
+                using (var projectRepository = new ProjectRepository()) 
+                {
+                    ProjectService projectService = new ProjectService(projectRepository);
+                    project = projectService.GetProjectById(SelectedTask.ProjectId);
+                }
 
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;

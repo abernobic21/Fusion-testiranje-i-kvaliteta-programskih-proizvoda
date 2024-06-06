@@ -1,10 +1,6 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLogicLayer.Authorization {
     /// <summary>
@@ -14,14 +10,18 @@ namespace BusinessLogicLayer.Authorization {
         public static ProjectRole UsersProjectRole { get; set; }
 
         public static void SetProjectRole(int projectId) {
-            var teamMemberService = new TeamMemberService();
+            TeamMember teamMember;
             int userId = Authenticator.LoggedInUser.Id;
-            var teamMember = teamMemberService.GetTeamMember(userId, projectId);
+
+            using (var teamMemberRepository = new TeamMemberRepository()) 
+            {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMember = teamMemberService.GetTeamMember(userId, projectId);
+            }
 
             if (teamMember != null) {
                 UsersProjectRole = teamMember.ProjectRole;
             }
-
         }
 
         public static void ResetProjectRole() {

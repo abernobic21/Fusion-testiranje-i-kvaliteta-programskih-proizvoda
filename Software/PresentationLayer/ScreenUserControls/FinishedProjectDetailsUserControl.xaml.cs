@@ -5,19 +5,9 @@ using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Forms;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PresentationLayer.ScreenUserControls {
     /// <summary>
@@ -66,8 +56,11 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void LoadAllTeamMembers() {
-            var teamMemberService = new TeamMemberService();
-            dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            using (var teamMemberRepository = new TeamMemberRepository()) 
+            {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            }
             ChangeTeamMembersDataGridColumnHeaders();
         }
         private void ChangeTaskDataGridColumnHeaders() {

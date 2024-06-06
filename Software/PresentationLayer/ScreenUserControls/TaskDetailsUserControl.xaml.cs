@@ -20,13 +20,12 @@ namespace PresentationLayer.ScreenUserControls
 	public partial class TaskDetailsUserControl : UserControl
     {
         private readonly Task SelectedTask;
-		private readonly ProjectService projectService;
+
 		public TaskDetailsUserControl(Task selectedTask)
         {
             InitializeComponent();
             SelectedTask = selectedTask;
 
-			projectService = new ProjectService();
 		}
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -254,7 +253,13 @@ namespace PresentationLayer.ScreenUserControls
         {
             try
             {
-                Project project = projectService.GetProjectById(SelectedTask.ProjectId);
+				Project project;
+
+                using (var projectRepository = new ProjectRepository()) 
+				{
+                    ProjectService projectService = new ProjectService(projectRepository);
+                    project = projectService.GetProjectById(SelectedTask.ProjectId);
+                }
 
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;

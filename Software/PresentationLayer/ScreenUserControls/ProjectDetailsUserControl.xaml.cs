@@ -1,24 +1,18 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
 using EntitiesLayer;
-using Microsoft.Win32;
 using System;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Forms;
-using MouseEventArgs = System.Windows.Input.MouseEventArgs;
 using SaveFileDialog = System.Windows.Forms.SaveFileDialog;
 using BusinessLogicLayer.PDF_generation;
-using System.Linq;
 using PresentationLayer.UserControls;
 using BusinessLogicLayer.Exceptions;
-using System.Threading.Tasks;
-using Task = EntitiesLayer.Task;
-using TaskStatus = EntitiesLayer.TaskStatus;
 using BusinessLogicLayer.Authorization;
 using System.Collections.Generic;
 using PresentationLayer.SupportUserControls;
+using DataAccessLayer.EntitiyRepositories;
 
 namespace PresentationLayer.ScreenUserControls {
 
@@ -60,8 +54,10 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void LoadAllTeamMembers()
         {
-            var teamMemberService = new TeamMemberService();
-            dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            }
             ChangeTeamMembersDataGridColumnHeaders();
         }
 
@@ -113,13 +109,21 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnDeleteMember_Click(object sender, RoutedEventArgs e)
         {
             TeamMember selectedMember = dgTeamMembers.SelectedItem as TeamMember;
-            ProjectRoleService projectRole = new ProjectRoleService();
-            var projectLeaderRole = projectRole.GetProjectLeaderRole(); 
+            ProjectRole projectLeaderRole;
+            
+            using (var projectRoleRepository = new ProjectRoleRepository()) 
+            {
+                ProjectRoleService projectRoleService = new ProjectRoleService(projectRoleRepository);
+                projectLeaderRole = projectRoleService.GetProjectLeaderRole();
+            }
+
             if(selectedMember != null && selectedMember.ProjectRole.Id != projectLeaderRole.Id)
             {
                 lblMemberDeletionWarning.Visibility = Visibility.Collapsed;
-                var teamMemberService = new TeamMemberService();
-                teamMemberService.RemoveTeamMember(selectedMember);
+                using (var teamMemberRepository = new TeamMemberRepository()) {
+                    TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                    teamMemberService.RemoveTeamMember(selectedMember);
+                }
                 LoadAllTeamMembers();
             }
             else
@@ -138,7 +142,6 @@ namespace PresentationLayer.ScreenUserControls {
                 PdfGenerator pdfGenerator = new PdfGenerator(new ProjectReportPdfContentGenerator(SelectedProject));
                 try
                 {
-
                     System.Threading.Tasks.Task.Run(() =>
                     {
                         pdfGenerator.GeneratePdf(selectedPath);
@@ -173,6 +176,7 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void btnProjectStatistics_Click(object sender, RoutedEventArgs e) {
+            
             try {
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -184,6 +188,7 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void btnMeetings_Click(object sender, RoutedEventArgs e) {
             MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            
             try {
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
                 mainUserControl.contentControl.Content = new MeetingsManagementUserControl(SelectedProject);
@@ -196,8 +201,13 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnFinishProject_Click(object sender, RoutedEventArgs e) {
             MessageBoxResult result = System.Windows.MessageBox.Show("Jeste li sigurni da želite završiti projekt?", "Završavanje projekta", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes) {
-                var projectService = new ProjectService();
-                projectService.FinishProject(SelectedProject.Id);
+
+                using (var projectRepository = new ProjectRepository()) 
+                {
+                    ProjectService projectService = new ProjectService(projectRepository);
+                    projectService.FinishProject(SelectedProject.Id);
+                }
+
                 try {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                     var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -211,6 +221,7 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnEditProject_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            
             try
             {
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -229,8 +240,12 @@ namespace PresentationLayer.ScreenUserControls {
             MessageBoxResult result = System.Windows.MessageBox.Show("Jeste li sigurni da želite izbrisati projekt?", "Brisanje projekta", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes)
             {
-                var projectService = new ProjectService();
-                projectService.DeleteProject(SelectedProject);
+                using (var projectRepository = new ProjectRepository()) 
+                {
+                    ProjectService projectService = new ProjectService(projectRepository);
+                    projectService.DeleteProject(SelectedProject);
+                }
+
                 try
                 {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
@@ -253,13 +268,18 @@ namespace PresentationLayer.ScreenUserControls {
             MessageBoxResult result = System.Windows.MessageBox.Show("Jeste li sigurni da želite napustiti projekt?", "Napuštanje projekta", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes)
             {
-                var teamMemberService = new TeamMemberService();
                 var teamMember = new TeamMember
                 {
                     UserId = Authenticator.LoggedInUser.Id,
                     ProjectId = SelectedProject.Id
                 };
-                teamMemberService.RemoveTeamMember(teamMember);
+                
+                using (var teamMemberRepository = new TeamMemberRepository()) 
+                {
+                    TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                    teamMemberService.RemoveTeamMember(teamMember);
+                }
+                
                 try
                 {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;

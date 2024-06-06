@@ -13,8 +13,6 @@ namespace BusinessLogicLayer.PDF_generation
 	public class ProjectReportPdfContentGenerator : PdfContentGenerator
 	{
 		private Project SelectedProject { get; set; }
-
-		private readonly TeamMemberService teamMemberService = new TeamMemberService();
 		public ProjectReportPdfContentGenerator(Project selectedProject)
 		{
 			SelectedProject = selectedProject;
@@ -131,8 +129,13 @@ namespace BusinessLogicLayer.PDF_generation
 		}
 		private string GenerateTeamMembersTable()
 		{
-			List<TeamMember> teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
+			List<TeamMember> teamMembers;
 
+            using (var teamMemberRepository = new TeamMemberRepository()) 
+			{
+				var teamMemberService = new TeamMemberService(teamMemberRepository);
+				teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
+			}
 			StringBuilder sb = new StringBuilder();
 
 			sb.Append("<div class=\"text-center\"><b>Projektni tim</b> </div>");

@@ -1,20 +1,11 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PresentationLayer.ScreenUserControls {
     /// <summary>
@@ -27,15 +18,25 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e) {
-            ProjectRoleService projectRoleService = new ProjectRoleService();
-            ProjectRole leaderProjectRole = projectRoleService.GetProjectLeaderRole();
-            ProjectService projectService = new ProjectService();
-            dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(Authenticator.LoggedInUser.Id, leaderProjectRole.Id);
+            ProjectRole leaderProjectRole;
+            
+            using (var projectRoleRepository = new ProjectRoleRepository()) 
+            {
+                ProjectRoleService projectRoleService = new ProjectRoleService(projectRoleRepository);
+                leaderProjectRole = projectRoleService.GetProjectLeaderRole();
+            }
+
+            using (var projectRepository = new ProjectRepository()) 
+            {
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(Authenticator.LoggedInUser.Id, leaderProjectRole.Id);
+            }
             ChangeFinishedMeetingsHeader();
         }
 
         private void btnOpenFinishedProject_Click(object sender, RoutedEventArgs e) {
             Project selectedProject = dgFinishedProjects.SelectedItem as Project;
+            
             if (selectedProject != null) {
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                 try {

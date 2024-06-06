@@ -22,8 +22,11 @@ namespace PresentationLayer.ScreenUserControls
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             dtpDateTime.Minimum = DateTime.Now;
-            TeamMemberService teamMemberService = new TeamMemberService();
-            List<TeamMember> teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
+            List<TeamMember> teamMembers;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
+            }
             ltvAttendees.ItemsSource = teamMembers;
             btnBack.Content = new BackButton();
         }

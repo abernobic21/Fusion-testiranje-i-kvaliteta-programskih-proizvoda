@@ -1,22 +1,13 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 using Xceed.Wpf.Toolkit;
 
 namespace PresentationLayer.ScreenUserControls {
@@ -53,11 +44,15 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void CreateProject() {
-            ProjectService projectService = new ProjectService();
             TeamMember projectLeader = BuildProjectLeader();
             Project project = BuildProject();
             project.TeamMembers.Add(projectLeader);
-            projectService.AddProject(project);
+
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projectService.AddProject(project);
+            }
+
             ChangeScreen();
         }
 
@@ -71,11 +66,18 @@ namespace PresentationLayer.ScreenUserControls {
             };
         }
         private TeamMember BuildProjectLeader() {
-            ProjectRoleService projectRoleService = new ProjectRoleService();
+            ProjectRole projectLeaderRole;
+            
+            using (var projectRoleRepository = new ProjectRoleRepository()) 
+            {
+                ProjectRoleService projectRoleService = new ProjectRoleService(projectRoleRepository);
+                projectLeaderRole = projectRoleService.GetProjectLeaderRole();
+            }
+
             return new TeamMember {
                 InviteAccepted = true,
                 User = Authenticator.LoggedInUser,
-                ProjectRole = projectRoleService.GetProjectLeaderRole(),
+                ProjectRole = projectLeaderRole,
             };
         }
 
