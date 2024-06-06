@@ -33,6 +33,7 @@ namespace BusinessLogic.UnitTests.Validation
 			// Arrange
 			string username = "ime";
 			var userWithUsername = new User {Username=username};
+
 			var userService = A.Fake<IUserService>();
 			A.CallTo(() => userService.GetUserByUsername(username)).Returns(userWithUsername);
 
@@ -44,5 +45,44 @@ namespace BusinessLogic.UnitTests.Validation
 			// Assert
 			Assert.False(result);
 		}
+
+		[Fact]
+		public void CheckEmailAvailability_EmailIsAvailable_ReturnsTrue()
+		{
+			// Arrange
+			string email = "email@domena.com";
+
+			var userService = A.Fake<IUserService>();
+			A.CallTo(() => userService.GetUserByEmail(email)).Returns(null);
+
+			var userDataValidator = new UserDataValidator(userService);
+
+			// Act
+			bool result = userDataValidator.CheckEmailAvailability(email);
+
+			// Assert
+			Assert.True(result);
+		}
+
+		[Fact]
+		public void CheckEmailAvailability_EmailIsNotAvailable_ReturnsFalse()
+		{
+			// Arrange
+			string email = "email@domena.com";
+			var userWithEmail = new User { Email = email };
+
+			var userService = A.Fake<IUserService>();
+			A.CallTo(() => userService.GetUserByEmail(email)).Returns(userWithEmail);
+
+			var userDataValidator = new UserDataValidator(userService);
+
+			// Act
+			bool result = userDataValidator.CheckEmailAvailability(email);
+
+			// Assert
+			Assert.False(result);
+		}
+
+
 	}
 }
