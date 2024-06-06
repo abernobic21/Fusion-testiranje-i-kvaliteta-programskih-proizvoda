@@ -519,5 +519,77 @@ namespace BusinessLogic.UnitTests.Services {
             //Arrange
             Assert.Equal(0, result);
         }
+
+        [Fact]
+        public void UpdateProject_ProjectWasUpdated_ReturnsOne() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project();
+            var rowsAffected = 1;
+
+            A.CallTo(() => projectRepository.Update(project)).Returns(rowsAffected);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.UpdateProject(project);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void UpdateProject_ProjectWasNotDeleted_ReturnsZero() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project();
+            var rowsAffected = 0;
+
+            A.CallTo(() => projectRepository.Update(project)).Returns(rowsAffected);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.UpdateProject(project);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void FinishProject_ProjectWasFinished_ReturnsOne() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project { Id = 1};
+            var rowsAffected = 1;
+
+            A.CallTo(() => projectRepository.FinishProject(project.Id)).Returns(rowsAffected);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.FinishProject(project.Id);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void FinishProject_ProjectWasNotFinished_ReturnsZero() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project { Id = 1};
+            var rowsAffected = 0;
+
+            A.CallTo(() => projectRepository.FinishProject(project.Id)).Returns(rowsAffected);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.FinishProject(project.Id);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
     }
 }
