@@ -19,7 +19,8 @@ namespace BusinessLogic.UnitTests.Services {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             Project newProject = new Project();
-            A.CallTo(() => projectRepository.Add(newProject)).Returns(1);
+            int rowsAffected = 1;
+            A.CallTo(() => projectRepository.Add(newProject)).Returns(rowsAffected);
 
             var projectService = new ProjectService(projectRepository);
 
@@ -35,7 +36,8 @@ namespace BusinessLogic.UnitTests.Services {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             Project newProject = new Project();
-            A.CallTo(() => projectRepository.Add(newProject)).Returns(0);
+            int rowsAffected = 0;
+            A.CallTo(() => projectRepository.Add(newProject)).Returns(rowsAffected);
 
             var projectService = new ProjectService(projectRepository);
 
@@ -421,5 +423,101 @@ namespace BusinessLogic.UnitTests.Services {
             Assert.Empty(result);
         }
 
+        [Fact]
+        public void GetAllInvitations_GivenUserWithInvitations_ReturnsListOfProjects() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project1 = new Project();
+            var project2 = new Project();
+            var projects = new List<Project> { project1, project2 };
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetAllInvitations(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetAllInvitations(userId);
+
+
+            //Assert
+            Action[] actions = {
+                () => Assert.Contains(project1, result),
+                () => Assert.Contains(project2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetAllInvitations_GivenUserWithoutInvitations_ReturnsEmptyList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetAllInvitations(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetAllInvitations(userId);
+
+
+            //Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetAllInvitations_GivenInvalidId_ReturnsEmptyList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            int userId = 0;
+            A.CallTo(() => projectRepository.GetAllInvitations(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetAllInvitations(userId);
+
+
+            //Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void DeleteProject_ProjectWasDeleted_ReturnsOne() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project();
+            var rowsAffected = 1;
+
+            A.CallTo(() => projectRepository.Remove(project)).Returns(rowsAffected);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.DeleteProject(project);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void DeleteProject_ProjectWasNotDeleted_ReturnsZero() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project();
+            var rowsAffected = 0;
+
+            A.CallTo(() => projectRepository.Remove(project)).Returns(rowsAffected);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.DeleteProject(project);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
     }
 }
