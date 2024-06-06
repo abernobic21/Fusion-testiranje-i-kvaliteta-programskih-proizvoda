@@ -390,5 +390,64 @@ namespace BusinessLogic.UnitTests.Services
 			Assert.False(result);
 		}
 
+		[Fact]
+		public void GetTaskByProjectIdAndName_GivenValidParameters_ReturnsTaskWithGivenName()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			string expectedName = "Naziv";
+			int projectId = 1;
+			var task = new Task { Id = 1,ProjectId = projectId, Name = expectedName };
+
+
+			A.CallTo(() => taskRepository.GetTaskByProjectIdAndName(projectId,expectedName)).Returns(task);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTaskByProjectIdAndName(projectId, expectedName);
+
+			// Assert
+			Assert.Equal(expectedName, result.Name);
+		}
+
+		[Fact]
+		public void GetTaskByProjectIdAndName_GivenInvalidTaskName_ReturnsNull()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			string expectedName = "Nepostojeci naziv";
+			int projectId = 1;
+
+			A.CallTo(() => taskRepository.GetTaskByProjectIdAndName(projectId, expectedName)).Returns(null);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTaskByProjectIdAndName(projectId, expectedName);
+
+			// Assert
+			Assert.Null(result);
+		}
+
+		[Fact]
+		public void GetTaskByProjectIdAndName_GivenInvalidProjectId_ReturnsNull()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			string expectedName = "Naziv";
+			int projectId = 99;
+
+			A.CallTo(() => taskRepository.GetTaskByProjectIdAndName(projectId, expectedName)).Returns(null);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTaskByProjectIdAndName(projectId, expectedName);
+
+			// Assert
+			Assert.Null(result);
+		}
+
 	}
 }
