@@ -52,12 +52,13 @@ namespace BusinessLogic.UnitTests.Services {
             var project1 = new Project { Id = 1 };
             var project2 = new Project { Id = 2 };
             var projects = new List<Project> { project1, project2 };
-            A.CallTo(() => projectRepository.GetProjectsByUserId(1)).Returns(projects.AsQueryable());
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetProjectsByUserId(userId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //Act
-            var result = projectService.GetProjectsByUserId(1);
+            var result = projectService.GetProjectsByUserId(userId);
 
 
             //Assert
@@ -74,12 +75,13 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<Project>();
-            A.CallTo(() => projectRepository.GetProjectsByUserId(1)).Returns(projects.AsQueryable());
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetProjectsByUserId(userId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //	Act
-            var result = projectService.GetProjectsByUserId(1);
+            var result = projectService.GetProjectsByUserId(userId);
 
             // Assert
             Assert.Empty(result);
@@ -90,12 +92,13 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<Project>();
-            A.CallTo(() => projectRepository.GetProjectsByUserId(0)).Returns(projects.AsQueryable());
+            int userId = 0;
+            A.CallTo(() => projectRepository.GetProjectsByUserId(userId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //	Act
-            var result = projectService.GetProjectsByUserId(0);
+            var result = projectService.GetProjectsByUserId(userId);
 
             // Assert
             Assert.Empty(result);
@@ -105,15 +108,17 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectsByUserAndProjectRole_GivenValidIds_ReturnsProjectsList() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project1 = new Project { Id = 1 };
-            var project2 = new Project { Id = 2 };
+            var project1 = new Project();
+            var project2 = new Project();
             var projects = new List<Project> { project1, project2 };
-            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(1, 1)).Returns(projects.AsQueryable());
+            int userId = 1;
+            int projectRoleId = 1;
+            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(userId, projectRoleId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //	Act
-            var result = projectService.GetProjectsByUserAndProjectRole(1, 1);
+            var result = projectService.GetProjectsByUserAndProjectRole(userId, projectRoleId);
 
             // Assert
             Action[] actions = {
@@ -129,12 +134,14 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<Project>();
-            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(1,1)).Returns(projects.AsQueryable());
+            int userId = 1;
+            int projectRoleId = 1;
+            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(userId, projectRoleId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //	Act
-            var result = projectService.GetProjectsByUserAndProjectRole(1,1);
+            var result = projectService.GetProjectsByUserAndProjectRole(userId, projectRoleId);
 
             // Assert
             Assert.Empty(result);
@@ -145,12 +152,14 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<Project>();
-            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(0, 1)).Returns(projects.AsQueryable());
+            int userId = 0;
+            int projectRoleId = 1;
+            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(userId, projectRoleId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //	Act
-            var result = projectService.GetProjectsByUserAndProjectRole(0, 1);
+            var result = projectService.GetProjectsByUserAndProjectRole(userId, projectRoleId);
 
             // Assert
             Assert.Empty(result);
@@ -161,15 +170,52 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<Project>();
-            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(1, 0)).Returns(projects.AsQueryable());
+            int userId = 1;
+            int projectRoleId = 0;
+            A.CallTo(() => projectRepository.GetUserProjectsByUserProjectRole(userId, projectRoleId)).Returns(projects.AsQueryable());
 
             var projectService = new ProjectService(projectRepository);
 
             //	Act
-            var result = projectService.GetProjectsByUserAndProjectRole(1, 0);
+            var result = projectService.GetProjectsByUserAndProjectRole(userId, projectRoleId);
 
             // Assert
             Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetProjectById_GivenValidProjectId_ReturnsProject() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project = new Project();
+            var projects = new List<Project> { project }.AsQueryable();
+            int projectId = 1;
+            A.CallTo(() => projectRepository.GetProjectById(projectId)).Returns(projects);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.GetProjectById(projectId);
+
+            // Assert
+            Assert.Equal(project, result);
+        }
+
+        [Fact]
+        public void GetProjectById_GivenInvalidProjectId_ReturnsNull() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>().AsQueryable();
+            int projectId = 0;
+            A.CallTo(() => projectRepository.GetProjectById(projectId)).Returns(projects);
+
+            var projectService = new ProjectService(projectRepository);
+
+            // Act
+            var result = projectService.GetProjectById(projectId);
+
+            // Assert
+            Assert.Null(result);
         }
     }
 }

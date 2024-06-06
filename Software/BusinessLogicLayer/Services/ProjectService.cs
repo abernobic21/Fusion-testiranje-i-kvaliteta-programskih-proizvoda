@@ -33,56 +33,50 @@ namespace BusinessLogicLayer.Services
                 return _projectRepository.GetUserProjectsByUserProjectRole(userId, projectRoleId).ToList();
         }
 
-        public int DeleteProject(Project selectedProject)
-        {
-                return _projectRepository.Remove(selectedProject);
+        /// <summary>
+        /// <Author>Nino Lončar</Author>
+        /// </summary>
+        public Project GetProjectById(int projectId) {
+            return _projectRepository.GetProjectById(projectId).AsEnumerable().FirstOrDefault();
         }
-
 
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public List<UnfinishedProjectView> GetUnfinishedProjectsAsViewsByUserId(int userId)
-        {
-                return _projectRepository.GetUnfinishedProjectsAsViewsByUserId(userId).ToList();
+        public List<UnfinishedProjectView> GetUnfinishedProjectsAsViewsByUserId(int userId) {
+            return _projectRepository.GetUnfinishedProjectsAsViewsByUserId(userId).ToList();
         }
-
 
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public List<FinishedProjectView> GetFinishedProjectsAsViewsByUserId(int userId)
-        {
-                return _projectRepository.GetFinishedProjectsAsViewsByUserId(userId).ToList();
+        public List<FinishedProjectView> GetFinishedProjectsAsViewsByUserId(int userId) {
+            return _projectRepository.GetFinishedProjectsAsViewsByUserId(userId).ToList();
         }
 
 
-        /// <summary>
-        /// <Author>Nino Lončar</Author>
-        /// </summary>
-        public Project GetProjectById(int projectId)
-        {
-                return _projectRepository.GetProjectById(projectId).AsEnumerable().FirstOrDefault();
+        public List<Project> GetFinishedProjectsByUserIdAndProjectRoleId(int userId, int projectRoleId) {
+            return _projectRepository.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId).ToList();
         }
 
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public List<Project> GetAllInvitations(int userId)
+        public List<Project> GetAllInvitations(int userId) {
+            return _projectRepository.GetAllInvitations(userId).ToList();
+        }
+
+        public int DeleteProject(Project selectedProject)
         {
-                return _projectRepository.GetAllInvitations(userId).ToList();
+                return _projectRepository.Remove(selectedProject);
         }
 
         public int UpdateProject(Project project) {
                 return _projectRepository.Update(project);
         }
 
-        public void FinishProject(int projectId) {
-                _projectRepository.FinishProject(projectId);
-        }
-
-        public List<Project> GetFinishedProjectsByUserIdAndProjectRoleId(int userId, int projectRoleId) {
-                return _projectRepository.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId).ToList();
+        public int FinishProject(int projectId) {
+                return _projectRepository.FinishProject(projectId);
         }
     }
 }
