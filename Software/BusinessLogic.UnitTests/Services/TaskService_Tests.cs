@@ -1,0 +1,39 @@
+﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntityRepositoryInterfaces;
+using EntitiesLayer;
+using FakeItEasy;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using Xunit;
+
+namespace BusinessLogic.UnitTests.Services
+{
+	public class TaskService_Tests
+	{
+		[Fact]
+		public void GetTasksByProjectId_GivenIdOfProjectWithTasks_ReturnsProjectTasks()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			var task1 = new Task { Id = 1 };
+			var task2 = new Task { Id = 2 };
+			var tasks = new List<Task> { task1, task2 };
+			A.CallTo(() => taskRepository.GetTasksByProjectId(1)).Returns(tasks.AsQueryable());
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTasksByProjectId(1);
+
+			// Assert
+			Action[] actions = { 
+				() => Assert.Contains(task1, result), 
+				() => Assert.Contains(task2, result) 
+			};
+
+			Assert.Multiple(actions);
+		}
+	}
+}
