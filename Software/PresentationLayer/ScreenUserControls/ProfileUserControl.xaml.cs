@@ -21,7 +21,7 @@ namespace PresentationLayer.ScreenUserControls
         {
             InitializeComponent();
         }
-		}
+		
 		private void UserControl_Loaded(object sender, RoutedEventArgs e)
 		{
 			ShowUserInformation();
@@ -35,7 +35,6 @@ namespace PresentationLayer.ScreenUserControls
                 ProjectService projectService = new ProjectService(projectRepository);
                 dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
             }
-			dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
 
             dgCurrentProjects.SetStandardDateFormat("StartDate");
 
@@ -56,9 +55,6 @@ namespace PresentationLayer.ScreenUserControls
                 ProjectService projectService = new ProjectService(projectRepository);
                 dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
             }
-
-
-			dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
 
             dgFinishedProjects.SetStandardDateFormat("StartDate");
             dgFinishedProjects.SetStandardDateFormat("FinishDate");

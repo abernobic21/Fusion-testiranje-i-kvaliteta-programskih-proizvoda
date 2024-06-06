@@ -33,9 +33,12 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void btnAddMember_Click(object sender, RoutedEventArgs e) {
-            var userService = new UserService();
-            User user = userService.GetUserByUsername(txtUsername.Text);
-            
+            User user;
+            using (var userRepository = new UserRepository()) {
+                var userService = new UserService(userRepository);
+                user = userService.GetUserByUsername(txtUsername.Text);
+            }
+
             if (!ValidateUser(user)) {
                 return;
             }
