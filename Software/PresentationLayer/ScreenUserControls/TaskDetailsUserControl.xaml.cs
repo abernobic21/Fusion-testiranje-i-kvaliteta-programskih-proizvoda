@@ -20,7 +20,6 @@ namespace PresentationLayer.ScreenUserControls
 	public partial class TaskDetailsUserControl : UserControl
     {
         private readonly Task SelectedTask;
-		private readonly ProgressCommentService progressCommentService;
 		private readonly TaskStatusService taskStatusService;
 		private readonly ProjectService projectService;
 		private readonly AssigneeService assigneeService;
@@ -30,7 +29,6 @@ namespace PresentationLayer.ScreenUserControls
             SelectedTask = selectedTask;
 
 		    assigneeService = new AssigneeService();
-			progressCommentService = new ProgressCommentService();
 			taskStatusService = new TaskStatusService();
 			projectService = new ProjectService();
 
@@ -96,7 +94,11 @@ namespace PresentationLayer.ScreenUserControls
 		}
 		private void LoadComments()
         {
-            dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
+			using (var progressCommentRepository = new ProgressCommentRepository())
+			{
+				var progressCommentService = new ProgressCommentService(progressCommentRepository);
+				dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
+			}
 
 			dgComments.SetStandardDateTimeFormat("Date");
 
@@ -175,7 +177,11 @@ namespace PresentationLayer.ScreenUserControls
 				Date = DateTime.Now,
 				Comment = txtComment.Text
 			};
-			progressCommentService.AddProgressComment(progressComment);
+			using (var progressCommentRepository = new ProgressCommentRepository())
+			{
+				var progressCommentService = new ProgressCommentService(progressCommentRepository);
+				progressCommentService.AddProgressComment(progressComment);
+			}
 		}
 
 

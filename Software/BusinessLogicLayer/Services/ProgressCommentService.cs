@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using EntitiesLayer.Views;
 using System;
@@ -14,20 +15,21 @@ namespace BusinessLogicLayer.Services
     /// </summary>
     public class ProgressCommentService
     {
-        public List<ProgressCommentView> GetAllCommentsByTaskId(int taskId)
+        private readonly IProgressCommentRepository _progressCommentRepository; 
+		public ProgressCommentService(IProgressCommentRepository progressCommentRepository)
+		{
+            _progressCommentRepository = progressCommentRepository;
+		}
+
+		public List<ProgressCommentView> GetAllCommentsByTaskId(int taskId)
         {
-            using(var progressCommentRepository = new ProgressCommentRepository())
-            {
-                return progressCommentRepository.GetAllCommentsByTaskId(taskId).ToList();
-            }
+                return _progressCommentRepository.GetAllCommentsByTaskId(taskId).ToList();
         }
 
         public int AddProgressComment(ProgressComment progressComment)
         {
-            using (var progressCommentRepository = new ProgressCommentRepository())
-            {
-                return progressCommentRepository.Add(progressComment);
-            }
+                return _progressCommentRepository.Add(progressComment);
+            
         }
     }
 }

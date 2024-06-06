@@ -57,8 +57,12 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void LoadComments()
         {
-            var progressCommentService = new ProgressCommentService();
-            dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
+            using(var progressCommentRepository = new ProgressCommentRepository())
+            {
+				var progressCommentService = new ProgressCommentService(progressCommentRepository);
+				dgComments.ItemsSource = progressCommentService.GetAllCommentsByTaskId(SelectedTask.Id);
+			}
+
 
             var headerIndexes = new Dictionary<string, int> {
                 { "Username", 0 },
@@ -170,8 +174,11 @@ namespace PresentationLayer.ScreenUserControls {
                 };
 
                 txtComment.Text = "";
-                var progressCommentService = new ProgressCommentService();
-                progressCommentService.AddProgressComment(progressComment);
+                using (var progressCommentRepository = new ProgressCommentRepository())
+                {
+                    var progressCommentService = new ProgressCommentService(progressCommentRepository);
+                    progressCommentService.AddProgressComment(progressComment);
+                }
                 LoadComments();
             }
         }
