@@ -16,12 +16,12 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectId_GivenIdOfProjectWithTasks_ReturnsProjectTasks()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			var task1 = new Task { Id = 1, ProjectId=projectId };
 			var task2 = new Task { Id = 2, ProjectId=projectId	 };
 			var tasks = new List<Task> { task1, task2 };
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -42,9 +42,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectId_GivenIdOfProjectWithoutTasks_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
 			int projectId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -60,9 +61,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectId_GivenInvalidId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
 			int projectId = 99;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -78,13 +80,13 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndTaskStatusId_GivenValidIds_ReturnsTaskList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int statusId = 1;
 			var task1 = new Task { Id = 1, TaskStatus = new TaskStatus {Id= statusId }, ProjectId = projectId };
 			var task2 = new Task { Id = 2, TaskStatus = new TaskStatus { Id = statusId }, ProjectId = projectId };
 			var tasks = new List<Task> { task1, task2 };
-
+			
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -105,10 +107,11 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndTaskStatusId_GivenIdOfProjectWithoutTasks_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
 			int projectId = 1;
 			int statusId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -124,10 +127,11 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndTaskStatusId_GivenInvalidProjectId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
 			int projectId = 99;
 			int statusId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId,	 statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -143,10 +147,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndTaskStatusId_GivenInvalidTaskStatusId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
 			int projectId = 1;
 			int statusId = 99;
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -161,9 +165,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksCountByProjectIdAndStatus_GivenValidIds_ReturnsTaskCount()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int statusId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId, statusId)).Returns(2);
 
 			var taskService = new TaskService(taskRepository);
@@ -179,9 +184,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksCountByProjectIdAndStatus_GivenIdOfProjectWithoutTasksWithGivenStatus_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int statusId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId, statusId)).Returns(0);
 
 			var taskService = new TaskService(taskRepository);
@@ -197,9 +203,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksCountByProjectIdAndStatus_GivenInvalidProjectId_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 99;
 			int statusId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId, statusId)).Returns(0);
 
 			var taskService = new TaskService(taskRepository);
@@ -215,9 +222,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksCountByProjectIdAndStatus_GivenInvalidStatusId_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int statusId = 99;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId,statusId)).Returns(0);
 
 			var taskService = new TaskService(taskRepository);
@@ -233,12 +241,12 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksWithExpensesByProjectId_GivenValidProjectId_ReturnsTaskList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			var task1 = new Task { Id = 1, Expenses=200, ProjectId = projectId };
 			var task2 = new Task { Id = 2, Expenses = 100, ProjectId = projectId };
 			var tasks = new List<Task> { task1, task2 };
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksWithExpensesByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -259,10 +267,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksWithExpensesByProjectId_GivenIdOfProjectWithNoSuchTasks_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task> { };
 			int projectId = 1;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksWithExpensesByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -279,10 +287,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksWithExpensesByProjectId_GivenInvalidProjectId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task> { };
 			int projectId = 99;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksWithExpensesByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -299,10 +307,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskExpensesSumByProjectId_GivenValidProjectId_ReturnsExpensesSum()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			decimal expensesSum = 100;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTaskExpensesSumByProjectId(projectId)).Returns(expensesSum);
 
 			var taskService = new TaskService(taskRepository);
@@ -318,10 +326,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskExpensesSumByProjectId_GivenIdOfProjectWithNoTasks_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			decimal expensesSum = 0;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTaskExpensesSumByProjectId(projectId)).Returns(expensesSum);
 
 			var taskService = new TaskService(taskRepository);
@@ -337,10 +345,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskExpensesSumByProjectId_GivenInvalidId_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 99;
 			decimal expensesSum = 0;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTaskExpensesSumByProjectId(projectId)).Returns(expensesSum);
 
 			var taskService = new TaskService(taskRepository);
@@ -356,10 +364,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void Update_TaskWasUpdated_ReturnsTrue()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var taskForUpdating = new Task { Id = 1, Name = "Novi naziv" };
 			var rowsAffected = 1;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.Update(taskForUpdating)).Returns(rowsAffected);
 
 			var taskService = new TaskService(taskRepository);
@@ -376,10 +384,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void Update_NothingWasUpdated_ReturnsFalse()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var taskForUpdating = new Task { Id = 1, Name = "Novi naziv" };
 			var rowsAffected = 0;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.Update(taskForUpdating)).Returns(rowsAffected);
 
 			var taskService = new TaskService(taskRepository);
@@ -396,9 +404,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskByProjectIdAndName_GivenValidParameters_ReturnsTaskWithGivenName()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			string expectedName = "Naziv";
 			int projectId = 1;
+
+			var taskRepository = A.Fake<ITaskRepository>();
 			var task = new Task { Id = 1,ProjectId = projectId, Name = expectedName };
 
 
@@ -417,10 +426,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskByProjectIdAndName_GivenInvalidTaskName_ReturnsNull()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			string expectedName = "Nepostojeci naziv";
 			int projectId = 1;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTaskByProjectIdAndName(projectId, expectedName)).Returns(null);
 
 			var taskService = new TaskService(taskRepository);
@@ -436,10 +445,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskByProjectIdAndName_GivenInvalidProjectId_ReturnsNull()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			string expectedName = "Naziv";
 			int projectId = 99;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTaskByProjectIdAndName(projectId, expectedName)).Returns(null);
 
 			var taskService = new TaskService(taskRepository);
@@ -456,10 +465,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void AddTask_TaskWasAdded_ReturnsOne()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var taskForAdding = new Task { Id = 1 };
 			var rowsAffected = 1;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.Add(taskForAdding)).Returns(rowsAffected);
 
 			var taskService = new TaskService(taskRepository);
@@ -476,10 +485,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void AddTask_TaskWasNotAdded_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var taskForAdding = new Task { Id = 1 };
 			var rowsAffected = 0;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.Add(taskForAdding)).Returns(rowsAffected);
 
 			var taskService = new TaskService(taskRepository);
@@ -496,10 +505,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void RemoveTask_TaskWasRemoved_ReturnsOne()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var taskForAdding = new Task { Id = 1 };
 			var rowsAffected = 1;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.Remove(taskForAdding)).Returns(rowsAffected);
 
 			var taskService = new TaskService(taskRepository);
@@ -515,10 +524,10 @@ namespace BusinessLogic.UnitTests.Services
 		public void RemoveTask_TaskWasNotRemoved_ReturnsZero()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			var taskForAdding = new Task { Id = 1 };
 			var rowsAffected = 0;
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.Remove(taskForAdding)).Returns(rowsAffected);
 
 			var taskService = new TaskService(taskRepository);
@@ -534,7 +543,6 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetAllUserTasks_GivenValidIds_ReturnsTaskList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId = 1;
 			var user = new Assignee { TeamMemberUserId = userId, TeamMemberProjectId=projectId };
@@ -542,6 +550,7 @@ namespace BusinessLogic.UnitTests.Services
 			var task2 = new Task { Id = 2, ProjectId = projectId, Assignees = { user } };
 			var tasks = new List<Task> { task1, task2 };
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -562,11 +571,11 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetAllUserTasks_GivenProjectIdWithNoUsersTasks_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId = 1;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -582,11 +591,11 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetAllUserTasks_GivenInvalidProjectId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 99;
 			int userId = 1;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -602,11 +611,11 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetAllUserTasks_GivenInvalidUserId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId =99;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetAllUserTasks(projectId, userId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -622,7 +631,6 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenValidIds_ReturnsTaskList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId = 1;
 			int statusId = 1;
@@ -630,7 +638,8 @@ namespace BusinessLogic.UnitTests.Services
 			var task1 = new Task { Id = 1, ProjectId = projectId, Assignees = { user }, TaskStatusId=statusId };
 			var task2 = new Task { Id = 2, ProjectId = projectId, Assignees = { user }, TaskStatusId = statusId };
 			var tasks = new List<Task> { task1, task2 };
-
+			
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -651,12 +660,12 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenIdOfProjectWithNoSuchTasks_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId = 1;
 			int statusId = 1;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -672,12 +681,12 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidProjectId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 99;
 			int userId = 1;
 			int statusId = 1;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -693,12 +702,12 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidTaskStatusId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId = 1;
 			int statusId = 99;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -714,12 +723,12 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidUserId_ReturnsEmptyList()
 		{
 			// Arrange
-			var taskRepository = A.Fake<ITaskRepository>();
 			int projectId = 1;
 			int userId = 99;
 			int statusId = 1;
 			var tasks = new List<Task>();
 
+			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
