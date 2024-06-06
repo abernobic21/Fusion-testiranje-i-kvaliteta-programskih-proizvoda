@@ -53,7 +53,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 
 			//Act
 			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
-			var exception = Record.Exception(act);
+
 			//Assert
 			Assert.Throws<PdfGenerationException>(act);
 		}
