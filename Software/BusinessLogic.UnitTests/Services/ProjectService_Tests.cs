@@ -338,10 +338,6 @@ namespace BusinessLogic.UnitTests.Services {
         }
 
         [Fact]
-        public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenInvalidId_ReturnsFinishedProjectsViewsEmptyList() {
-        }
-
-        [Fact]
         public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenValidIds_ReturnsProjectsList() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
