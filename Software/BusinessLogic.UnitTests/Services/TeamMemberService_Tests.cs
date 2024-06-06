@@ -205,5 +205,44 @@ namespace BusinessLogic.UnitTests.Services {
             // Assert
             Assert.Empty(result);
         }
+
+        [Fact]
+        public void AddTeamMember_TeamMemberWasAdded_ReturnsOne() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var userToAdd = new User { Id = 1};
+            var project = new Project { Id = 1 };
+            var rowsAffected = 1;
+
+            A.CallTo(() => teamMemberRepository.AddTeamMember(userToAdd.Id, project.Id)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AddTeamMember(userToAdd, project);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void AddTeamMember_TeamMemberWasNotAdded_ReturnsZero() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var userToAdd = new User { Id = 0 };
+            var project = new Project { Id = 0 };
+            var rowsAffected = 0;
+
+            A.CallTo(() => teamMemberRepository.AddTeamMember(userToAdd.Id, project.Id)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AddTeamMember(userToAdd, project);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+
     }
 }
