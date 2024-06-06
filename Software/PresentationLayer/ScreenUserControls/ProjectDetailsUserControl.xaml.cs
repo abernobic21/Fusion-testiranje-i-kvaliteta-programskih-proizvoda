@@ -109,8 +109,14 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnDeleteMember_Click(object sender, RoutedEventArgs e)
         {
             TeamMember selectedMember = dgTeamMembers.SelectedItem as TeamMember;
-            ProjectRoleService projectRole = new ProjectRoleService();
-            var projectLeaderRole = projectRole.GetProjectLeaderRole(); 
+            ProjectRole projectLeaderRole;
+            
+            using (var projectRoleRepository = new ProjectRoleRepository()) 
+            {
+                ProjectRoleService projectRoleService = new ProjectRoleService(projectRoleRepository);
+                projectLeaderRole = projectRoleService.GetProjectLeaderRole();
+            }
+
             if(selectedMember != null && selectedMember.ProjectRole.Id != projectLeaderRole.Id)
             {
                 lblMemberDeletionWarning.Visibility = Visibility.Collapsed;
@@ -136,7 +142,6 @@ namespace PresentationLayer.ScreenUserControls {
                 PdfGenerator pdfGenerator = new PdfGenerator(new ProjectReportPdfContentGenerator(SelectedProject));
                 try
                 {
-
                     System.Threading.Tasks.Task.Run(() =>
                     {
                         pdfGenerator.GeneratePdf(selectedPath);
@@ -171,6 +176,7 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void btnProjectStatistics_Click(object sender, RoutedEventArgs e) {
+            
             try {
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -182,6 +188,7 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void btnMeetings_Click(object sender, RoutedEventArgs e) {
             MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            
             try {
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
                 mainUserControl.contentControl.Content = new MeetingsManagementUserControl(SelectedProject);
@@ -196,6 +203,7 @@ namespace PresentationLayer.ScreenUserControls {
             if (result == MessageBoxResult.Yes) {
                 var projectService = new ProjectService();
                 projectService.FinishProject(SelectedProject.Id);
+                
                 try {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                     var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -209,6 +217,7 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnEditProject_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
             MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
+            
             try
             {
                 var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -229,6 +238,7 @@ namespace PresentationLayer.ScreenUserControls {
             {
                 var projectService = new ProjectService();
                 projectService.DeleteProject(SelectedProject);
+                
                 try
                 {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
@@ -256,11 +266,13 @@ namespace PresentationLayer.ScreenUserControls {
                     UserId = Authenticator.LoggedInUser.Id,
                     ProjectId = SelectedProject.Id
                 };
+                
                 using (var teamMemberRepository = new TeamMemberRepository()) 
                 {
                     TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
                     teamMemberService.RemoveTeamMember(teamMember);
                 }
+                
                 try
                 {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;

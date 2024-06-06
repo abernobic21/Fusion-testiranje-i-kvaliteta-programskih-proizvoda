@@ -1,21 +1,12 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace PresentationLayer.ScreenUserControls {
     /// <summary>
@@ -59,10 +50,15 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void ShowFilteredProjects() {
-            var projectRoleService = new ProjectRoleService();
-            var leaderRole = projectRoleService.GetProjectLeaderRole();
+            ProjectRole projectLeaderRole;
+            
+            using (var projectRoleRepository = new ProjectRoleRepository()) {
+                ProjectRoleService projectRoleService = new ProjectRoleService(projectRoleRepository);
+                projectLeaderRole = projectRoleService.GetProjectLeaderRole();
+            }
+
             var projectService = new ProjectService();
-            dgProjects.ItemsSource = projectService.GetProjectsByUserAndProjectRole(Authenticator.LoggedInUser.Id, leaderRole.Id);
+            dgProjects.ItemsSource = projectService.GetProjectsByUserAndProjectRole(Authenticator.LoggedInUser.Id, projectLeaderRole.Id);
             ChangeTaskDataGridColumnHeaders();
         }
 
@@ -73,7 +69,6 @@ namespace PresentationLayer.ScreenUserControls {
             RenameHeaders();
 
         }
-
 
         private void HideHeaders() {
             var headersToHide = new List<string> { "Id", "Description", "Finished", "FinishDate", "Meetings", "Tasks", "TeamMembers" };
