@@ -20,16 +20,13 @@ namespace PresentationLayer.ScreenUserControls
 	public partial class TaskDetailsUserControl : UserControl
     {
         private readonly Task SelectedTask;
-		private readonly TaskStatusService taskStatusService;
 		private readonly ProjectService projectService;
 		public TaskDetailsUserControl(Task selectedTask)
         {
             InitializeComponent();
             SelectedTask = selectedTask;
 
-			taskStatusService = new TaskStatusService();
 			projectService = new ProjectService();
-
 		}
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
@@ -212,9 +209,15 @@ namespace PresentationLayer.ScreenUserControls
 		}
         private void SetTaskStatusToInProgress()
         {
-			TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+			TaskStatus inProgressStatus;
 
-			SelectedTask.TaskStatusId = inProgressStatus.Id;
+            using ( var taskStatusRepository = new TaskStatusRepository() ) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
+
+                inProgressStatus = taskStatusService.GetInProgressStatus();
+            }
+
+            SelectedTask.TaskStatusId = inProgressStatus.Id;
 			SelectedTask.StartTime = DateTime.Now;
 			txtTaskStatus.Text = inProgressStatus.Name;
 			using (var taskRepository = new TaskRepository())
@@ -230,7 +233,13 @@ namespace PresentationLayer.ScreenUserControls
 		}
 		private void SetTaskStatusToWaitingForReview()
 		{
-			TaskStatus waitingForReviewStatus = taskStatusService.GetWaitingForReviewStatus();
+			TaskStatus waitingForReviewStatus;
+
+			using( var taskStatusRepository = new TaskStatusRepository() ) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
+
+                waitingForReviewStatus = taskStatusService.GetWaitingForReviewStatus();
+            }
 
 			SelectedTask.TaskStatusId = waitingForReviewStatus.Id;
 			txtTaskStatus.Text = waitingForReviewStatus.Name;

@@ -1,9 +1,9 @@
 ﻿using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 
 namespace BusinessLogicLayer.Services
@@ -15,52 +15,35 @@ namespace BusinessLogicLayer.Services
     /// </summary>
     public class TaskStatusService
     {
+        private ITaskStatusRepository _taskStatusRepository;
 
-        public List<TaskStatus> GetAll()
+        public TaskStatusService(ITaskStatusRepository taskStatusRepository)
         {
-            using (var taskStatusRepository = new TaskStatusRepository())
-            {
-                return taskStatusRepository.GetAll().ToList();
-            }
-
+            _taskStatusRepository = taskStatusRepository;
+        }
+        public List<TaskStatus> GetAll() 
+        {
+            return _taskStatusRepository.GetAll().ToList();
         }
 
         public TaskStatus GetNotStartedStatus()
         {
-            using(var taskStatusRepository = new TaskStatusRepository())
-            {
-                return taskStatusRepository.GetNotStartedStatus().AsEnumerable().FirstOrDefault();
-            }
+            return _taskStatusRepository.GetNotStartedStatus().AsEnumerable().FirstOrDefault();
         }
 
-
-        public TaskStatus GetInProgressStatus()
+        public TaskStatus GetInProgressStatus() 
         {
-            using (var taskStatusRepository = new TaskStatusRepository())
-            {
-                return taskStatusRepository.GetInProgressStatus().AsEnumerable().FirstOrDefault();
-            }
+            return _taskStatusRepository.GetInProgressStatus().AsEnumerable().FirstOrDefault();
         }
 
-
-        public TaskStatus GetWaitingForReviewStatus()
+        public TaskStatus GetWaitingForReviewStatus() 
         {
-            using (var taskStatusRepository = new TaskStatusRepository())
-            {
-                return taskStatusRepository.GetWaitingForReviewStatus().AsEnumerable().FirstOrDefault();
-            }
+            return _taskStatusRepository.GetWaitingForReviewStatus().AsEnumerable().FirstOrDefault();
         }
-
 
         public TaskStatus GetFinishedStatus()
         {
-            using (var taskStatusRepository = new TaskStatusRepository())
-            {
-                return taskStatusRepository.GetFinishedStatus().AsEnumerable().FirstOrDefault();
-            }
+            return _taskStatusRepository.GetFinishedStatus().AsEnumerable().FirstOrDefault();
         }
-
-        
-
     }
 }

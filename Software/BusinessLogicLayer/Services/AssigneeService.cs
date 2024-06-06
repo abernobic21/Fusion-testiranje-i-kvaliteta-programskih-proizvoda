@@ -1,4 +1,4 @@
-﻿using DataAccessLayer.EntitiyRepositories;
+﻿using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using EntitiesLayer.Views;
 using System;
@@ -7,8 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace BusinessLogicLayer.Services
-{
+namespace BusinessLogicLayer.Services {
     public class AssigneeService
     {
         private IAssigneeRepository _assigneeRepository;

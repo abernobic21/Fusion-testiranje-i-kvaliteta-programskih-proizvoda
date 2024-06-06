@@ -27,26 +27,28 @@ namespace PresentationLayer.ScreenUserControls {
             if (ValidateData()) {
 
                 TaskPriority selectedTaskPriority = cmbPriority.SelectedItem as TaskPriority;
+                int taskStatusId;
 
-                var taskStatusService = new TaskStatusService();
+                using (var taskStatusRepository = new TaskStatusRepository()) {
+                    var taskStatusService = new TaskStatusService(taskStatusRepository);
+                    taskStatusId = taskStatusService.GetNotStartedStatus().Id;
+                }
+
                 Task task = new Task() {
                     ProjectId = SelectedProject.Id,
                     Name = txtTaskName.Text,
                     Description = txtDescription.Text,
                     Deadline = dtpDateTime.Value,
-                    TaskStatusId = taskStatusService.GetNotStartedStatus().Id,
+                    TaskStatusId = taskStatusId,
                     TaskPriorityId = selectedTaskPriority.Id
                 };
 
                 AddResponsibleMembersToTask(task);
 
-                using(var taskRepository = new TaskRepository())
-                {
-					TaskService taskService = new TaskService(taskRepository);
-					taskService.AddTask(task);
-				}
-
-
+                using (var taskRepository = new TaskRepository()) {
+                    TaskService taskService = new TaskService(taskRepository);
+                    taskService.AddTask(task);
+                }
 
                 OpenProjectDetailsUserControl();
             }

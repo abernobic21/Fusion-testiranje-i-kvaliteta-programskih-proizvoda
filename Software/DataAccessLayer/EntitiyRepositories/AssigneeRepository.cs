@@ -1,4 +1,5 @@
-﻿using EntitiesLayer;
+﻿using DataAccessLayer.EntityRepositoryInterfaces;
+using EntitiesLayer;
 using EntitiesLayer.Views;
 using System;
 using System.Collections.Generic;
@@ -6,8 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace DataAccessLayer.EntitiyRepositories
-{
+namespace DataAccessLayer.EntitiyRepositories {
     public class AssigneeRepository : Repository<Assignee>, IAssigneeRepository {
         public AssigneeRepository() : base(new DatabaseModel()) {
         }

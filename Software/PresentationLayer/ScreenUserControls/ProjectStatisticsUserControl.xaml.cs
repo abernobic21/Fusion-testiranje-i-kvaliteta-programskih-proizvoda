@@ -66,12 +66,11 @@ namespace PresentationLayer.ScreenUserControls
 
         private void FillPieChart()
         {
-            TaskStatusService taskStatusService = new TaskStatusService();
             using (var taskRepository = new TaskRepository())
             {
                 TaskService taskService = new TaskService(taskRepository);
 
-                var taskStatuses = GetTaskStatuses(taskStatusService);
+                var taskStatuses = GetTaskStatuses();
                 var taskCounts = GetTaskCounts(taskService, taskStatuses);
 
                 seriesCollection = new SeriesCollection();
@@ -80,15 +79,19 @@ namespace PresentationLayer.ScreenUserControls
             DataContext = this;
         }
 
-        private Dictionary<string, EntitiesLayer.TaskStatus> GetTaskStatuses(TaskStatusService taskStatusService)
+        private Dictionary<string, EntitiesLayer.TaskStatus> GetTaskStatuses()
         {
-            return new Dictionary<string, EntitiesLayer.TaskStatus>
-            {
-                { "NotStarted", taskStatusService.GetNotStartedStatus() },
-                { "InProgress", taskStatusService.GetInProgressStatus() },
-                { "WaitingForReview", taskStatusService.GetWaitingForReviewStatus() },
-                { "Finished", taskStatusService.GetFinishedStatus() }
-            };
+            using (var taskStatusRepository = new TaskStatusRepository()) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
+
+                return new Dictionary<string, EntitiesLayer.TaskStatus>
+                {
+                    { "NotStarted", taskStatusService.GetNotStartedStatus() },
+                    { "InProgress", taskStatusService.GetInProgressStatus() },
+                    { "WaitingForReview", taskStatusService.GetWaitingForReviewStatus() },
+                    { "Finished", taskStatusService.GetFinishedStatus() }
+                };
+            }
         }
 
         private Dictionary<string, int> GetTaskCounts(TaskService taskService, Dictionary<string, EntitiesLayer.TaskStatus> taskStatuses)

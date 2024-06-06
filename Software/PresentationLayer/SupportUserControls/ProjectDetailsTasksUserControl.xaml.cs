@@ -43,8 +43,12 @@ namespace PresentationLayer.SupportUserControls {
             LoadTaskData();
         }
         private void LoadTaskData() {
-            var taskStatusService = new TaskStatusService();
-            cboTaskStatus.ItemsSource = taskStatusService.GetAll();
+            using (var taskStatusRepository = new TaskStatusRepository()) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
+
+                cboTaskStatus.ItemsSource = taskStatusService.GetAll();
+
+            }
 
             using (var taskRepository = new TaskRepository())
             {

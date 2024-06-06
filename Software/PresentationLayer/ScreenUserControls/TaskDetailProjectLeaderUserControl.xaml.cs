@@ -192,11 +192,14 @@ namespace PresentationLayer.ScreenUserControls {
         /// <Author> Gabriel Vesel </Author>
         /// </summary>
         private void btnFinishTask_Click(object sender, RoutedEventArgs e) {
-            var taskStatusService = new TaskStatusService();
             decimal cost = (decimal)decCost.Value;
-            TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
+            TaskStatus finishedStatus;
 
-
+            using ( var taskStatusRepository = new TaskStatusRepository()) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
+               
+                finishedStatus = taskStatusService.GetFinishedStatus();
+            }
 
             SelectedTask.TaskStatusId = finishedStatus.Id;
             SelectedTask.Expenses = cost;
@@ -228,8 +231,13 @@ namespace PresentationLayer.ScreenUserControls {
         /// </summary>
         private void btnReturnForRework_Click(object sender, RoutedEventArgs e)
         {
-            var taskStatusService = new TaskStatusService();
-            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+            TaskStatus inProgressStatus;
+
+            using (var taskStatusRepository = new TaskStatusRepository()) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
+
+                inProgressStatus = taskStatusService.GetInProgressStatus();
+            }
 
             SelectedTask.TaskStatusId = inProgressStatus.Id;
             txtTaskStatus.Text = inProgressStatus.Name;
@@ -250,10 +258,13 @@ namespace PresentationLayer.ScreenUserControls {
             HideStartButton();
             ShowFinishButton();
 
-            var taskStatusService = new TaskStatusService();
-            TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
+            TaskStatus inProgressStatus;
 
+            using( var taskStatusRepository = new TaskStatusRepository() ) {
+                var taskStatusService = new TaskStatusService(taskStatusRepository);
 
+                inProgressStatus = taskStatusService.GetInProgressStatus();
+            }
 
             SelectedTask.TaskStatusId = inProgressStatus.Id;
             SelectedTask.StartTime = DateTime.Now;
