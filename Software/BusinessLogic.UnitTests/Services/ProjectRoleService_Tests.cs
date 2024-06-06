@@ -74,5 +74,40 @@ namespace BusinessLogic.UnitTests.Services {
             // Assert
             Assert.Null(result);
         }
+
+        [Fact]
+        public void GetProjectRole_GivenValidId_ReturnsProjectRole() {
+            // Arrange
+            var projectRoleRepository = A.Fake<IProjectRoleRepository>();
+            var projectRoleId = 1;
+            var projectRole = new ProjectRole { Id = 1 };
+            var projectRoles = new List<ProjectRole> { projectRole }.AsQueryable();
+            A.CallTo(() => projectRoleRepository.GetProjectRole(projectRoleId)).Returns(projectRoles);
+
+            var projectRoleService = new ProjectRoleService(projectRoleRepository);
+
+            // Act
+            var result = projectRoleService.GetProjectRole(projectRoleId);
+
+            // Assert
+            Assert.Equal(projectRole, result);
+        }
+
+        [Fact]
+        public void GetProjectRole_GivenInvalidId_ReturnsNull() {
+            // Arrange
+            var projectRoleRepository = A.Fake<IProjectRoleRepository>();
+            var projectRoleId = 1;
+            var projectRoles = new List<ProjectRole>().AsQueryable();
+            A.CallTo(() => projectRoleRepository.GetProjectRole(projectRoleId)).Returns(projectRoles);
+
+            var projectRoleService = new ProjectRoleService(projectRoleRepository);
+
+            // Act
+            var result = projectRoleService.GetProjectRole(projectRoleId);
+
+            // Assert
+            Assert.Null(result);
+        }
     }
 }
