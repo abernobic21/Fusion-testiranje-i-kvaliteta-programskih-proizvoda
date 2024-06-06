@@ -8,16 +8,19 @@ namespace BusinessLogicLayer.Authorization
 	/// </summary>
 	public class TaskAuthorizer
 	{
+		private IAssigneeService _assigneeService;
+		public TaskAuthorizer(IAssigneeService assigneeService)
+		{
+			_assigneeService = assigneeService;
+		}
+
 		public bool CheckIfUserIsAssignee(int taskId)
 		{
 			int userId = Authenticator.LoggedInUser.Id;
+			var assignee = _assigneeService.GetAssignee(taskId, userId);
 
-			using (var assigneeRepository = new AssigneeRepository()) {
-				var assigneeService = new AssigneeService(assigneeRepository);
-				var assignee = assigneeService.GetAssignee(taskId, userId);
-
-                return assignee != null;
-            }
+            return assignee != null;
+            
         }
 	}
 }

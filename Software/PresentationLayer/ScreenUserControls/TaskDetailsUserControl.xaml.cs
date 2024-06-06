@@ -51,8 +51,15 @@ namespace PresentationLayer.ScreenUserControls
 
         private void DisplayControls()
         {
-            var taskAuthorizer = new TaskAuthorizer();
-            bool userIsAssignee = taskAuthorizer.CheckIfUserIsAssignee(SelectedTask.Id);
+			bool userIsAssignee;
+
+			using(var assigneeRepository = new AssigneeRepository())
+			{
+				var assigneeService = new AssigneeService(assigneeRepository);
+				var taskAuthorizer = new TaskAuthorizer(assigneeService);
+				userIsAssignee = taskAuthorizer.CheckIfUserIsAssignee(SelectedTask.Id);
+			}
+
 
             if (!userIsAssignee)
             {
