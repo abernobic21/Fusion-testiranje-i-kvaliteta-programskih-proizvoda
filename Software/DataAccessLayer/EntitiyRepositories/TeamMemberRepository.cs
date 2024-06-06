@@ -1,4 +1,5 @@
-﻿using EntitiesLayer;
+﻿using DataAccessLayer.EntityRepositoryInterfaces;
+using EntitiesLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace DataAccessLayer.EntitiyRepositories {
-    public class TeamMemberRepository : Repository<TeamMember> {
+    public class TeamMemberRepository : Repository<TeamMember>, ITeamMemberRepository {
         public TeamMemberRepository() : base(new DatabaseModel()) {
         }
 
@@ -17,10 +18,9 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public IQueryable<TeamMember> GetTeamMember(int userId, int projectId)
-        {
+        public IQueryable<TeamMember> GetTeamMember(int userId, int projectId) {
             var query = from t in Entities.Include("ProjectRole")
-                        where t.ProjectId==projectId && t.UserId == userId
+                        where t.ProjectId == projectId && t.UserId == userId
                         select t;
             return query;
         }
@@ -28,8 +28,7 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
-        public IQueryable<TeamMember> GetTeamMembersByProjectId(int projectId)
-        {
+        public IQueryable<TeamMember> GetTeamMembersByProjectId(int projectId) {
             var query = from t in Entities.Include("ProjectRole").Include("User")
                         where t.ProjectId == projectId && t.InviteAccepted
                         orderby t.ProjectRole.Name descending
@@ -40,10 +39,8 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public int AddTeamMember(int userId, int projectId)
-        {
-            TeamMember teamMember = new TeamMember()
-            {
+        public int AddTeamMember(int userId, int projectId) {
+            TeamMember teamMember = new TeamMember() {
                 UserId = userId,
                 ProjectId = projectId,
                 InviteAccepted = false,
@@ -56,8 +53,7 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public int AcceptInvitation(int userId, int projectId)
-        {
+        public int AcceptInvitation(int userId, int projectId) {
             var teamMember = Entities.FirstOrDefault(t => t.UserId == userId && t.ProjectId == projectId);
             if (teamMember != null) {
                 teamMember.InviteAccepted = true;
@@ -68,8 +64,7 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public int RejectInvitation(int userId, int projectId)
-        {
+        public int RejectInvitation(int userId, int projectId) {
             var teamMember = Entities.FirstOrDefault(t => t.UserId == userId && t.ProjectId == projectId);
             Entities.Remove(teamMember);
             return SaveChanges();
@@ -78,17 +73,13 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public override int Remove(TeamMember entity)
-        {
+        public override int Remove(TeamMember entity) {
             TeamMember teamMemberToDelete = Entities.FirstOrDefault(t => t.UserId == entity.UserId && t.ProjectId == entity.ProjectId);
             List<ProgressComment> commentsToRemove = new List<ProgressComment>();
 
-            if (teamMemberToDelete != null)
-            {
-                foreach (var assignee in teamMemberToDelete.Assignees)
-                {
-                    foreach (var comment in assignee.ProgressComments)
-                    {
+            if (teamMemberToDelete != null) {
+                foreach (var assignee in teamMemberToDelete.Assignees) {
+                    foreach (var comment in assignee.ProgressComments) {
                         commentsToRemove.Add(comment);
                     }
                 }
@@ -104,8 +95,7 @@ namespace DataAccessLayer.EntitiyRepositories {
         }
 
 
-        public IQueryable<TeamMember> GetProjectTeamMembers(int projectId) 
-        {
+        public IQueryable<TeamMember> GetProjectTeamMembers(int projectId) {
             var query = from t in Entities.Include("ProjectRole").Include("User")
                         where t.ProjectId == projectId
                         where t.ProjectId == projectId && t.InviteAccepted
