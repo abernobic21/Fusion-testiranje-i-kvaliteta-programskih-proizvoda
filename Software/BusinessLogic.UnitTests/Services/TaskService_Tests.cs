@@ -53,5 +53,23 @@ namespace BusinessLogic.UnitTests.Services
 			Assert.Empty(result);
 		}
 
+		[Fact]
+		public void GetTasksByProjectId_GivenInvalidId_ReturnsEmptyList()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			var tasks = new List<Task>();
+			A.CallTo(() => taskRepository.GetTasksByProjectId(99)).Returns(tasks.AsQueryable());
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTasksByProjectId(99);
+
+			// Assert
+			Assert.Empty(result);
+		}
+
+
 	}
 }
