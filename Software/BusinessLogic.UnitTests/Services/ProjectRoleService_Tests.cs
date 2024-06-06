@@ -1,0 +1,45 @@
+﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntityRepositoryInterfaces;
+using EntitiesLayer;
+using FakeItEasy;
+using System.Collections.Generic;
+using System.Linq;
+using Xunit;
+
+namespace BusinessLogic.UnitTests.Services {
+    public class ProjectRoleService_Tests {
+
+        [Fact]
+        public void GetProjectLeaderRole_ProjectLeaderRoleExists_ReturnsProjectLeaderRole() {
+            // Arrange
+            var projectRoleRepository = A.Fake<IProjectRoleRepository>();
+            var projectLeaderRole = new ProjectRole { Id = 1};
+            var projectRoles = new List<ProjectRole> { projectLeaderRole }.AsQueryable();
+            A.CallTo(() => projectRoleRepository.GetProjectLeaderRole()).Returns(projectRoles);
+
+            var projectRoleService = new ProjectRoleService(projectRoleRepository);
+
+            // Act
+            var result = projectRoleService.GetProjectLeaderRole();
+
+            // Assert
+            Assert.Equal(projectLeaderRole, result);
+        }
+
+        [Fact]
+        public void GetProjectLeaderRole_ProjectLeaderRoleDoesNotExist_ReturnsNull() {
+            // Arrange
+            var projectRoleRepository = A.Fake<IProjectRoleRepository>();
+            var projectRoles = new List<ProjectRole>().AsQueryable();
+            A.CallTo(() => projectRoleRepository.GetProjectLeaderRole()).Returns(projectRoles);
+
+            var projectRoleService = new ProjectRoleService(projectRoleRepository);
+
+            // Act
+            var result = projectRoleService.GetProjectLeaderRole();
+
+            // Assert
+            Assert.Null(result);
+        }
+    }
+}

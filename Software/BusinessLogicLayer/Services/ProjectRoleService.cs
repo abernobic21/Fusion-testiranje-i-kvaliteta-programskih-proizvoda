@@ -21,6 +21,7 @@ namespace BusinessLogicLayer.Services {
         public ProjectRole GetProjectLeaderRole() {
                 return _projectRoleRepository.GetProjectLeaderRole().AsEnumerable().FirstOrDefault();
         }
+
         public ProjectRole GetProjectMemberRole() {
                 return _projectRoleRepository.GetProjectMemberRole().AsEnumerable().FirstOrDefault();
         }
