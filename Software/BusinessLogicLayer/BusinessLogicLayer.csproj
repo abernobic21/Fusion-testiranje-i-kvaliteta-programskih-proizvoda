@@ -155,6 +155,7 @@
     <Compile Include="ServiceInterfaces\IAssigneeService.cs" />
     <Compile Include="ServiceInterfaces\IUserService.cs" />
     <Compile Include="ServiceInterfaces\ITeamMemberService.cs" />
+    <Compile Include="ServiceInterfaces\ITaskService.cs" />
     <Compile Include="Services\MeetingService.cs" />
     <Compile Include="Services\ProgressCommentService.cs" />
     <Compile Include="Services\ProjectRoleService.cs" />

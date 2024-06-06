@@ -1,4 +1,5 @@
-﻿using DataAccessLayer.EntitiyRepositories;
+﻿using BusinessLogicLayer.ServiceInterfaces;
+using DataAccessLayer.EntitiyRepositories;
 using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using EntitiesLayer.Views;
@@ -12,7 +13,7 @@ using System.Text;
 
 namespace BusinessLogicLayer.Services
 {
-	public class TaskService
+	public class TaskService : ITaskService
 	{
 		private ITaskRepository _taskRepository;
 		public TaskService(ITaskRepository taskRepository)
