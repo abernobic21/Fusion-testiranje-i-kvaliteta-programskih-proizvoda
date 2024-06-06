@@ -47,7 +47,7 @@ namespace BusinessLogic.UnitTests.Services {
         }
 
         [Fact]
-        public void GetProjectsByUserId_GivenUserIdWithProjects_ReturnsProjectsList() { 
+        public void GetProjectsByUserId_GivenIdOfUserWithProjects_ReturnsProjectsList() { 
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project1 = new Project();
@@ -220,7 +220,7 @@ namespace BusinessLogic.UnitTests.Services {
         }
         
         [Fact]
-        public void GetUnfinishedProjectsAsViewsByUserId_GivenUserIdWithProjects_ReturnsProjectsViewsList() {
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenIdOfUserWithProjects_ReturnsUnfinishedProjectsViewsList() {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project1 = new UnfinishedProjectView();
@@ -245,7 +245,7 @@ namespace BusinessLogic.UnitTests.Services {
         }
 
         [Fact]
-        public void GetUnfinishedProjectsAsViewsByUserId_GivenUserIdWithoutProjects_ReturnsEmptyProjectsViewsList() {
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenIdOfUserWithoutProjects_ReturnsUnfinishedProjectsViewsEmptyList() {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<UnfinishedProjectView>();
@@ -263,7 +263,7 @@ namespace BusinessLogic.UnitTests.Services {
         }
 
         [Fact]
-        public void GetUnfinishedProjectsAsViewsByUserId_GivenInvalidId_ReturnsEmptyProjectsViewsList() {
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenInvalidId_ReturnsUnfinishedProjectsViewsEmptyList() {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var projects = new List<UnfinishedProjectView>();
@@ -275,6 +275,64 @@ namespace BusinessLogic.UnitTests.Services {
             //Act
             var result = projectService.GetUnfinishedProjectsAsViewsByUserId(userId);
 
+
+            //Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsAsViewsByUserId_GivenIdOfUserWithFinishedProjects_ReturnsFinishedProjectsViewsList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project1 = new FinishedProjectView();
+            var project2 = new FinishedProjectView();
+            var projects = new List<FinishedProjectView> { project1, project2 }; 
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetFinishedProjectsAsViewsByUserId(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetFinishedProjectsAsViewsByUserId(userId);
+
+            //Assert
+            Action[] actions = {
+                () => Assert.Contains(project1, result),
+                () => Assert.Contains(project2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsAsViewsByUserId_GivenIdOfUserWithoutFinishedProjects_ReturnsFinishedProjectsViewsEmptyList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<FinishedProjectView>();
+            int userId = 1;
+            A.CallTo(() => projectRepository.GetFinishedProjectsAsViewsByUserId(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetFinishedProjectsAsViewsByUserId(userId);
+
+            //Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsAsViewsByUserId_GivenInvalidId_ReturnsFinishedProjectsViewsEmptyList() {
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<FinishedProjectView>();
+            int userId = 0;
+            A.CallTo(() => projectRepository.GetFinishedProjectsAsViewsByUserId(userId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetFinishedProjectsAsViewsByUserId(userId);
 
             //Assert
             Assert.Empty(result);
