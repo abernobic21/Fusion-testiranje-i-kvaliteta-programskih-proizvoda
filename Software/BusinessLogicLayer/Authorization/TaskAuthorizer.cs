@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 
 namespace BusinessLogicLayer.Authorization
 {
@@ -7,14 +8,16 @@ namespace BusinessLogicLayer.Authorization
 	/// </summary>
 	public class TaskAuthorizer
 	{
-		private readonly AssigneeService assigneeService = new AssigneeService();
-
 		public bool CheckIfUserIsAssignee(int taskId)
 		{
 			int userId = Authenticator.LoggedInUser.Id;
-			var assignee = assigneeService.GetAssignee(taskId, userId);
 
-			return assignee != null;
-		}
+			using (var assigneeRepository = new AssigneeRepository()) {
+				var assigneeService = new AssigneeService(assigneeRepository);
+				var assignee = assigneeService.GetAssignee(taskId, userId);
+
+                return assignee != null;
+            }
+        }
 	}
 }

@@ -22,13 +22,11 @@ namespace PresentationLayer.ScreenUserControls
         private readonly Task SelectedTask;
 		private readonly TaskStatusService taskStatusService;
 		private readonly ProjectService projectService;
-		private readonly AssigneeService assigneeService;
 		public TaskDetailsUserControl(Task selectedTask)
         {
             InitializeComponent();
             SelectedTask = selectedTask;
 
-		    assigneeService = new AssigneeService();
 			taskStatusService = new TaskStatusService();
 			projectService = new ProjectService();
 
@@ -80,8 +78,11 @@ namespace PresentationLayer.ScreenUserControls
         private void LoadAssignees()
         {
 
-            dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
+			using (var assigneeRepository = new AssigneeRepository()) {
+				var assigneeService = new AssigneeService(assigneeRepository);
 
+				dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
+			}
 			var headerNames = new Dictionary<string, string>
 			{
 				{"Username","Korisničko ime" },

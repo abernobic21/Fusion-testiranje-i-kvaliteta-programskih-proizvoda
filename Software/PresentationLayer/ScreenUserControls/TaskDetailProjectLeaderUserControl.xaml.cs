@@ -43,8 +43,12 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void LoadAssignees()
         {
-            var assigneeService = new AssigneeService();
-            dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
+            using( var assigneeRepository = new AssigneeRepository()) {
+                var assigneeService = new AssigneeService(assigneeRepository);
+
+                dgAssignees.ItemsSource = assigneeService.GetAssigneesAsViewsByTaskId(SelectedTask.Id);
+            }
+            
 
             var headerNames = new System.Collections.Generic.Dictionary<string, string> {
                 { "Username", "Korisničko ime" },
