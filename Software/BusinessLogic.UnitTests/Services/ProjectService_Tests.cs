@@ -337,5 +337,89 @@ namespace BusinessLogic.UnitTests.Services {
             //Assert
             Assert.Empty(result);
         }
+
+        [Fact]
+        public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenInvalidId_ReturnsFinishedProjectsViewsEmptyList() {
+        }
+
+        [Fact]
+        public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenValidIds_ReturnsProjectsList() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project1 = new Project();
+            var project2 = new Project();
+            var projects = new List<Project> { project1, project2 };
+            int userId = 1;
+            int projectRoleId = 1;
+            A.CallTo(() => projectRepository.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //	Act
+            var result = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(project1, result),
+                () => Assert.Contains(project2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenIdOfUserWithoutProjects_ReturnsEmptyList() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            int userId = 1;
+            int projectRoleId = 1;
+            A.CallTo(() => projectRepository.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //	Act
+            var result = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenInvalidUserId_ReturnsEmptyList() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            int userId = 0;
+            int projectRoleId = 1;
+            A.CallTo(() => projectRepository.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //	Act
+            var result = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenInvalidProjectRoleId_ReturnsEmptyList() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            int userId = 1;
+            int projectRoleId = 0;
+            A.CallTo(() => projectRepository.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //	Act
+            var result = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(userId, projectRoleId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
     }
 }
