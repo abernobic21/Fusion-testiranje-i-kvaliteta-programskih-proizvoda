@@ -17,7 +17,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			var task1 = new Task { Id = 1 };
+			var task1 = new Task { Id = 1};
 			var task2 = new Task { Id = 2 };
 			var tasks = new List<Task> { task1, task2 };
 			int projectId = 1;
@@ -290,6 +290,64 @@ namespace BusinessLogic.UnitTests.Services
 
 			// Assert
 			Assert.Empty(result);
+		}
+
+
+		[Fact]
+		public void GetTaskExpensesSumByProjectId_GivenValidProjectId_ReturnsExpensesSum()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 1;
+			decimal expensesSum = 100;
+
+			A.CallTo(() => taskRepository.GetTaskExpensesSumByProjectId(projectId)).Returns(expensesSum);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTaskExpensesSumByProjectId(projectId);
+
+			// Assert
+			Assert.Equal(expensesSum, result);
+		}
+
+		[Fact]
+		public void GetTaskExpensesSumByProjectId_GivenIdOfProjectWithNoTasks_ReturnsZero()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 1;
+			decimal expensesSum = 0;
+
+			A.CallTo(() => taskRepository.GetTaskExpensesSumByProjectId(projectId)).Returns(expensesSum);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTaskExpensesSumByProjectId(projectId);
+
+			// Assert
+			Assert.Equal(expensesSum, result);
+		}
+
+		[Fact]
+		public void GetTaskExpensesSumByProjectId_GivenInvalidId_ReturnsZero()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			int projectId = 99;
+			decimal expensesSum = 0;
+
+			A.CallTo(() => taskRepository.GetTaskExpensesSumByProjectId(projectId)).Returns(expensesSum);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var result = taskService.GetTaskExpensesSumByProjectId(projectId);
+
+			// Assert
+			Assert.Equal(expensesSum, result);
 		}
 
 
