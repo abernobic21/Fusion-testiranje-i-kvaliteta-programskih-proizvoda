@@ -94,8 +94,11 @@ namespace PresentationLayer.ScreenUserControls {
         
         private List<TaskPriority> GetTaskPriorities()
         {
-            TaskPriorityService taskPriorityService = new TaskPriorityService();
-            return taskPriorityService.GetTaskPriorities();
+            using (var taskPriorityRepository = new TaskPriorityRepository()) {
+                TaskPriorityService taskPriorityService = new TaskPriorityService(taskPriorityRepository);
+
+                return taskPriorityService.GetTaskPriorities();
+            }
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e)

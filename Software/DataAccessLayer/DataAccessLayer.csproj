@@ -55,6 +55,7 @@
   <ItemGroup>
     <Compile Include="DatabaseModel.cs" />
     <Compile Include="EntitiyRepositories\AssigneeRepository.cs" />
+    <Compile Include="EntityRepositoryInterfaces\ITaskPriorityRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\ITaskStatusRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\IAssigneeRepository.cs" />
     <Compile Include="EntityRepositoryInterfaces\IUserRepository.cs" />

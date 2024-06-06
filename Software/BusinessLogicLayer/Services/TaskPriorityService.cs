@@ -1,5 +1,7 @@
 ﻿using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
+using iText.Bouncycastle.Crypto;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,15 +12,19 @@ namespace BusinessLogicLayer.Services
 {
     public class TaskPriorityService
     {
+        private ITaskPriorityRepository _taskPriorityRepository;
+
+        public TaskPriorityService(ITaskPriorityRepository taskPriorityRepository)
+        {
+            _taskPriorityRepository = taskPriorityRepository;
+        }
+
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public List<TaskPriority> GetTaskPriorities()
+        public List<TaskPriority> GetTaskPriorities() 
         {
-            using (var taskPriorityRepository = new TaskPriorityRepository())
-            {
-                return taskPriorityRepository.GetTaskPriorities().ToList();
-            }
+            return _taskPriorityRepository.GetTaskPriorities().ToList();
         }
     }
 }
