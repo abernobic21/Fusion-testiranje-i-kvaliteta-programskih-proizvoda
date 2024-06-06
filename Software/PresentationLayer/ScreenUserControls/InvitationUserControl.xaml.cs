@@ -1,23 +1,12 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for InvitationUserControl.xaml
     /// </summary>
@@ -30,24 +19,30 @@ namespace PresentationLayer.ScreenUserControls
 
         private void btnAcceptInvitation_Click(object sender, RoutedEventArgs e)
         {
-            var teamMemberService = new TeamMemberService();
             Project project = dgInvitations.SelectedItem as Project;
             if(project != null)
             {
                 var user = Authenticator.LoggedInUser;
-                teamMemberService.AcceptInvitation(user.Id, project.Id);
+                using (var teamMemberRepository = new TeamMemberRepository())     
+                {
+                    TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                    teamMemberService.AcceptInvitation(user.Id, project.Id);
+                }
                 RefreshUI();
             }
         }
 
         private void btnRejectInvitation_Click(object sender, RoutedEventArgs e)
         {
-            var teamMemberService = new TeamMemberService();
             Project project = dgInvitations.SelectedItem as Project;
             if (project != null)
             {
                 var user = Authenticator.LoggedInUser;
-                teamMemberService.RejectInvitation(user.Id, project.Id);
+                using (var teamMemberRepository = new TeamMemberRepository()) 
+                {
+                    TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                    teamMemberService.RejectInvitation(user.Id, project.Id);
+                }
                 RefreshUI();
             }
         }

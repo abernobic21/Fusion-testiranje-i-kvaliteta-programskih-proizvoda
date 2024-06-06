@@ -83,8 +83,11 @@ namespace PresentationLayer.ScreenUserControls {
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
         {
             cmbPriority.ItemsSource = GetTaskPriorities();
-            TeamMemberService teamMemberService = new TeamMemberService();
-            ltvResponsibleMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            using (var teamMemberRepository = new TeamMemberRepository()) 
+            {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                ltvResponsibleMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            }
             dtpDateTime.Minimum = DateTime.Now;
             btnBack.Content = new BackButton();
         }

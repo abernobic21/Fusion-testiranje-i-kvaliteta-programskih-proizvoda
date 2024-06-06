@@ -1,26 +1,18 @@
 ﻿using BusinessLogicLayer.Email_classes;
 using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EmailTest;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
-namespace PresentationLayer.ScreenUserControls
-{
+namespace PresentationLayer.ScreenUserControls {
     /// <summary>
     /// Interaction logic for AddMemberUserControl.xaml
     /// <Author> Gabriel Vesel </Author>
@@ -41,21 +33,16 @@ namespace PresentationLayer.ScreenUserControls
         private void btnAddMember_Click(object sender, RoutedEventArgs e) {
             var userService = new UserService();
             User user = userService.GetUserByUsername(txtUsername.Text);
+            
+            if (!ValidateUser(user)) {
+                return;
+            }
 
-            if (user == null || user.Username != txtUsername.Text) {
-                ShowErrorMessage("Korisnik ne postoji!");
-                return;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMemberService.AddTeamMember(user, SelectedProject);
             }
-            if (!user.OpenProfile) {
-                ShowErrorMessage("Korisnik ne prima zahtjeve!");
-                return;
-            }
-            if (isInvitationSent(user.Id, SelectedProject.Id)) {
-                ShowErrorMessage("Korisnik je već pozvan!");
-                return;
-            }
-            var teamMemberService = new TeamMemberService();
-            teamMemberService.AddTeamMember(user, SelectedProject);
+
             ShowSuccessMessage("Zahtjev poslan!");
             SendEmail(user.Email, SelectedProject.Name);
         }
@@ -71,9 +58,12 @@ namespace PresentationLayer.ScreenUserControls
         }
 
         private bool isInvitationSent(int userId, int projectId) {
-            var teamMemberService = new TeamMemberService();
-            TeamMember teamMember = teamMemberService.GetTeamMember(userId, projectId);
-            if(teamMember != null)
+            TeamMember teamMember;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMember = teamMemberService.GetTeamMember(userId, projectId);
+            }
+            if (teamMember != null)
             {
                 return true;
             }
@@ -94,8 +84,11 @@ namespace PresentationLayer.ScreenUserControls
         }
 
         private void LoadAllTeamMembers() {
-            var teamMemberService = new TeamMemberService();
-            dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            using (var teamMemberRepository = new TeamMemberRepository()) 
+            {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            }
             ChangeTeamMembersDataGridColumnHeaders();
         }
 
@@ -127,6 +120,22 @@ namespace PresentationLayer.ScreenUserControls
                 { "ProjectRole", "Uloga" }
             };
             dgTeamMembers.RenameHeaders(headerNames);
+        }
+
+        private bool ValidateUser(User user) {
+            if (user == null || user.Username != txtUsername.Text) {
+                ShowErrorMessage("Korisnik ne postoji!");
+                return false;
+            }
+            if (!user.OpenProfile) {
+                ShowErrorMessage("Korisnik ne prima zahtjeve!");
+                return false;
+            }
+            if (isInvitationSent(user.Id, SelectedProject.Id)) {
+                ShowErrorMessage("Korisnik je već pozvan!");
+                return false;
+            }
+            return true;
         }
 
         private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e) {

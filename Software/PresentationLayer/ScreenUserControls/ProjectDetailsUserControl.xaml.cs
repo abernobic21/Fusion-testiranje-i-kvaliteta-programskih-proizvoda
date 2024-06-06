@@ -1,24 +1,18 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Services;
 using EntitiesLayer;
-using Microsoft.Win32;
 using System;
 using System.Windows;
-using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Forms;
-using MouseEventArgs = System.Windows.Input.MouseEventArgs;
 using SaveFileDialog = System.Windows.Forms.SaveFileDialog;
 using BusinessLogicLayer.PDF_generation;
-using System.Linq;
 using PresentationLayer.UserControls;
 using BusinessLogicLayer.Exceptions;
-using System.Threading.Tasks;
-using Task = EntitiesLayer.Task;
-using TaskStatus = EntitiesLayer.TaskStatus;
 using BusinessLogicLayer.Authorization;
 using System.Collections.Generic;
 using PresentationLayer.SupportUserControls;
+using DataAccessLayer.EntitiyRepositories;
 
 namespace PresentationLayer.ScreenUserControls {
 
@@ -60,8 +54,10 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void LoadAllTeamMembers()
         {
-            var teamMemberService = new TeamMemberService();
-            dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                dgTeamMembers.ItemsSource = teamMemberService.GetProjectTeamMembers(SelectedProject.Id);
+            }
             ChangeTeamMembersDataGridColumnHeaders();
         }
 
@@ -118,8 +114,10 @@ namespace PresentationLayer.ScreenUserControls {
             if(selectedMember != null && selectedMember.ProjectRole.Id != projectLeaderRole.Id)
             {
                 lblMemberDeletionWarning.Visibility = Visibility.Collapsed;
-                var teamMemberService = new TeamMemberService();
-                teamMemberService.RemoveTeamMember(selectedMember);
+                using (var teamMemberRepository = new TeamMemberRepository()) {
+                    TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                    teamMemberService.RemoveTeamMember(selectedMember);
+                }
                 LoadAllTeamMembers();
             }
             else
@@ -253,13 +251,16 @@ namespace PresentationLayer.ScreenUserControls {
             MessageBoxResult result = System.Windows.MessageBox.Show("Jeste li sigurni da želite napustiti projekt?", "Napuštanje projekta", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes)
             {
-                var teamMemberService = new TeamMemberService();
                 var teamMember = new TeamMember
                 {
                     UserId = Authenticator.LoggedInUser.Id,
                     ProjectId = SelectedProject.Id
                 };
-                teamMemberService.RemoveTeamMember(teamMember);
+                using (var teamMemberRepository = new TeamMemberRepository()) 
+                {
+                    TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                    teamMemberService.RemoveTeamMember(teamMember);
+                }
                 try
                 {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;

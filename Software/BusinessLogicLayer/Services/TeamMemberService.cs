@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer.Email_classes;
 using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EmailTest;
 using EntitiesLayer;
 using System;
@@ -12,39 +13,34 @@ namespace BusinessLogicLayer.Services
 {
     public class TeamMemberService
     {
+        ITeamMemberRepository _teamMemberRepository;
+        public TeamMemberService(ITeamMemberRepository teamMemberRepository) 
+        {
+            _teamMemberRepository = teamMemberRepository;
+        }
 
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
         public TeamMember GetTeamMember(int userId, int projectId)
         {
-            using (var teamMemberRepository = new TeamMemberRepository())
-            {
-                return teamMemberRepository.GetTeamMember(userId, projectId).AsEnumerable().FirstOrDefault();
-            }      
+                return _teamMemberRepository.GetTeamMember(userId, projectId).AsEnumerable().FirstOrDefault();    
         }
-
 
         /// <summary>
         /// <Author>Nino Lončar</Author>
         /// </summary>
         public List<TeamMember> GetTeamMembersByProjectId(int projectId) 
         {
-            using (var teamMemberRepository = new TeamMemberRepository()) 
-            {
-
-                return teamMemberRepository.GetTeamMembersByProjectId(projectId).ToList();
-            }
+                return _teamMemberRepository.GetTeamMembersByProjectId(projectId).ToList();
         }
-
 
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public List<TeamMember> GetProjectTeamMembers(int projectId) {
-            using (var teamMemberRepository = new TeamMemberRepository()) {
-                return teamMemberRepository.GetProjectTeamMembers(projectId).ToList();
-            }
+        public List<TeamMember> GetProjectTeamMembers(int projectId) 
+        {
+                return _teamMemberRepository.GetProjectTeamMembers(projectId).ToList();
         }
         
         /// <summary>
@@ -52,10 +48,7 @@ namespace BusinessLogicLayer.Services
         /// </summary>
         public int AddTeamMember(User user, Project project)
         {
-            using (var teamMemberRepository = new TeamMemberRepository())
-            {
-                return teamMemberRepository.AddTeamMember(user.Id, project.Id);
-            }
+                return _teamMemberRepository.AddTeamMember(user.Id, project.Id);  
         }
 
         /// <summary>
@@ -63,10 +56,7 @@ namespace BusinessLogicLayer.Services
         /// </summary>
         public int AcceptInvitation(int userId, int projectId)
         {
-            using (var teamMemberRepository = new TeamMemberRepository())
-            {
-                return teamMemberRepository.AcceptInvitation(userId, projectId);
-            }
+                return _teamMemberRepository.AcceptInvitation(userId, projectId);
         }
 
         /// <summary>
@@ -74,10 +64,7 @@ namespace BusinessLogicLayer.Services
         /// </summary>
         public int RejectInvitation(int userId, int projectId)
         {
-            using (var teamMemberRepository = new TeamMemberRepository())
-            {
-                return teamMemberRepository.RejectInvitation(userId, projectId);
-            }
+                return _teamMemberRepository.RejectInvitation(userId, projectId);
         }
 
         /// <summary>
@@ -85,13 +72,7 @@ namespace BusinessLogicLayer.Services
         /// </summary>
         public int RemoveTeamMember(TeamMember teamMember)
         {
-            using (var teamMemberRepository = new TeamMemberRepository())
-            {
-                return teamMemberRepository.Remove(teamMember);
-            }
+                return _teamMemberRepository.Remove(teamMember);
         }
-
-        
-
     }
 }
