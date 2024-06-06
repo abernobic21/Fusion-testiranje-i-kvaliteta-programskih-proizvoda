@@ -36,6 +36,11 @@ namespace BusinessLogicLayer
             }
         }
 
+        public static void LogOut()
+        {
+            LoggedInUser = null;
+
+		}
         private static bool IsPasswordValid(User user, string password)
         {
             string encryptedPassword = EncryptPassword(password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));

@@ -1,4 +1,5 @@
-﻿using BusinessLogicLayer.Services;
+﻿using BusinessLogicLayer.Exceptions;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
 
 namespace BusinessLogicLayer.Authorization
@@ -16,6 +17,11 @@ namespace BusinessLogicLayer.Authorization
 
 		public bool CheckIfUserIsAssignee(int taskId)
 		{
+			if (Authenticator.LoggedInUser == null)
+			{
+				throw new UserNotLoggedInException("Korisnik nije prijavljen");
+			}
+
 			int userId = Authenticator.LoggedInUser.Id;
 			var assignee = _assigneeService.GetAssignee(taskId, userId);
 
