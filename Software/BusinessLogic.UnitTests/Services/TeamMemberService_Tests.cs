@@ -244,5 +244,80 @@ namespace BusinessLogic.UnitTests.Services {
             Assert.Equal(0, result);
         }
 
+        [Fact]
+        public void AcceptInvitation_GivenValidIds_ReturnsOne() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var userId = 1;
+            var projectId = 1;
+            var rowsAffected = 1;
+
+            A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AcceptInvitation(userId, projectId);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void AcceptInvitation_GivenInvalidIdOfProject_ReturnsZero() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var userId = 1;
+            var projectId = 0;
+            var rowsAffected = 0;
+
+            A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AcceptInvitation(userId, projectId);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+       
+        [Fact]
+        public void AcceptInvitation_GivenInvalidIdOfUser_ReturnsZero() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var userId = 0;
+            var projectId = 1;
+            var rowsAffected = 0;
+
+            A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AcceptInvitation(userId, projectId);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void AcceptInvitation_GivenInvalidIds_ReturnsZero() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var userId = 0;
+            var projectId = 0;
+            var rowsAffected = 0;
+
+            A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AcceptInvitation(userId, projectId);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
     }
 }
