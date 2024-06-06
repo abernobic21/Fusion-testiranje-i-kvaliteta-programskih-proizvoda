@@ -1,7 +1,9 @@
-﻿using BusinessLogicLayer.ServiceInterfaces;
+﻿using BusinessLogicLayer.Encrypting;
+using BusinessLogicLayer.ServiceInterfaces;
 using BusinessLogicLayer.Validation;
 using EntitiesLayer;
 using FakeItEasy;
+using System;
 using System.Linq;
 using Xunit;
 
@@ -83,6 +85,52 @@ namespace BusinessLogic.UnitTests.Validation
 			Assert.False(result);
 		}
 
+		[Fact]
+		public void CheckIsPasswordEqualToCurrent_PasswordAreEqual_ReturnsTrue()
+		{
+			// Arrange
+			string password = "lozinka123";
+			string hashedPassword = "hashiranaLozinka";
+
+			var registrationDate = DateTime.Now;
+			var userWithPassword = new User {RegistrationDate= registrationDate,Password= hashedPassword};
+
+			var passwordEncrypter = A.Fake<IPasswordEncrypter>();
+			A.CallTo(() => passwordEncrypter.Encrypt(password, registrationDate.ToString("yyyy-MM-dd HH:mm:ss"))).Returns(hashedPassword);
+			var userService = A.Fake<IUserService>();
+
+			var userDataValidator = new UserDataValidator(userService);
+
+			// Act
+			bool result = userDataValidator.CheckIsPasswordEqualToCurrent(passwordEncrypter,password,userWithPassword);
+
+			// Assert
+			Assert.True(result);
+		}
+
+		[Fact]
+		public void CheckIsPasswordEqualToCurrent_PasswordAreNotEqual_ReturnsFalse()
+		{
+			// Arrange
+			string newPassword = "lozinka123";
+			string newHashedPassword = "hashiranaLozinka";
+			string originalHashedPassword = "hashiranaLozinka2";
+
+			var registrationDate = DateTime.Now;
+			var userWithPassword = new User { RegistrationDate = registrationDate, Password = originalHashedPassword };
+
+			var passwordEncrypter = A.Fake<IPasswordEncrypter>();
+			A.CallTo(() => passwordEncrypter.Encrypt(newPassword, registrationDate.ToString("yyyy-MM-dd HH:mm:ss"))).Returns(newHashedPassword);
+			var userService = A.Fake<IUserService>();
+
+			var userDataValidator = new UserDataValidator(userService);
+
+			// Act
+			bool result = userDataValidator.CheckIsPasswordEqualToCurrent(passwordEncrypter, newPassword, userWithPassword);
+
+			// Assert
+			Assert.False(result);
+		}
 
 	}
 }
