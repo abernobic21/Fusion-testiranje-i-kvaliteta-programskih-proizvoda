@@ -86,9 +86,9 @@ namespace BusinessLogicLayer.Services
 		/// <summary>
 		/// <Author>Gabriel Vesel</Author>
 		/// </summary>
-		public void RemoveTask(Task task)
+		public int RemoveTask(Task task)
 		{
-			_taskRepository.Remove(task);
+			return _taskRepository.Remove(task);
 		}
 
 		/// <summary>
