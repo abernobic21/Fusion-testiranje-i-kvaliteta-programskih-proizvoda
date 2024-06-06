@@ -17,7 +17,7 @@ namespace PresentationLayer.ScreenUserControls
 
         private readonly ProjectService projectService = new ProjectService();
         private readonly Sha256PasswordEncrypter encrypter = new Sha256PasswordEncrypter();
-        private readonly UserDataValidator userDataValidator = new UserDataValidator();
+
         public ProfileUserControl()
         {
             InitializeComponent();
@@ -140,8 +140,16 @@ namespace PresentationLayer.ScreenUserControls
                 return false;
             }
 
+            bool inputedUsernameAvailable;
 
-            bool inputedUsernameAvailable = userDataValidator.CheckUsernameAvailability(inputUsername);
+			using (var userRepository = new UserRepository())
+            {
+                var userService = new UserService(userRepository);
+                var userDataValidator = new UserDataValidator(userService);
+
+				inputedUsernameAvailable = userDataValidator.CheckUsernameAvailability(inputUsername);
+			}
+
 
             if (!inputedUsernameAvailable)
             {
@@ -246,9 +254,14 @@ namespace PresentationLayer.ScreenUserControls
                 return false;
 
             }
-            bool isEqualToCurrentPassword = userDataValidator.IsPasswordEqualToCurrent(new Sha256PasswordEncrypter(), newPassword, Authenticator.LoggedInUser);
-
-            if (isEqualToCurrentPassword)
+            bool isEqualToCurrentPassword;
+            using (var userRepository = new UserRepository())
+            {
+                var userService = new UserService(userRepository);
+                var userDataValidator = new UserDataValidator(userService);
+                isEqualToCurrentPassword = userDataValidator.IsPasswordEqualToCurrent(new Sha256PasswordEncrypter(), newPassword, Authenticator.LoggedInUser);
+            }
+				if (isEqualToCurrentPassword)
             {
                 DisplayPasswordError("Nova lozinka ne može biti jednaka trenutnoj");
                 return false;
