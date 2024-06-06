@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
@@ -39,8 +40,13 @@ namespace PresentationLayer.ScreenUserControls {
 
                 AddResponsibleMembersToTask(task);
 
-                TaskService taskService = new TaskService();
-                taskService.AddTask(task);
+                using(var taskRepository = new TaskRepository())
+                {
+					TaskService taskService = new TaskService(taskRepository);
+					taskService.AddTask(task);
+				}
+
+
 
                 OpenProjectDetailsUserControl();
             }
@@ -65,13 +71,13 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private bool IsTaskNameTaken(string taskName) {
-            TaskService taskService = new TaskService();
-
-            if (taskService.GetTaskByProjectIdAndName(SelectedProject.Id, taskName) != null) {
-                return true;
-            } else {
-                return false;
-            }
+            bool isTaskNameTaken;
+            using (var taskRepository = new TaskRepository())
+            {
+                var taskService = new TaskService(taskRepository);
+                isTaskNameTaken = taskService.GetTaskByProjectIdAndName(SelectedProject.Id, taskName) != null;
+			}
+            return isTaskNameTaken;
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)

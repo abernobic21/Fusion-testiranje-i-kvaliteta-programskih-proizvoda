@@ -324,6 +324,10 @@
       <Project>{df506ee0-b038-457e-ba25-474a6727d920}</Project>
       <Name>BusinessLogicLayer</Name>
     </ProjectReference>
+    <ProjectReference Include="..\DataAccessLayer\DataAccessLayer.csproj">
+      <Project>{06A44193-760B-4420-B303-0235797B3369}</Project>
+      <Name>DataAccessLayer</Name>
+    </ProjectReference>
     <ProjectReference Include="..\EntitiesLayer\EntitiesLayer.csproj">
       <Project>{d0fd356a-d825-43db-b364-57065dbeb0d8}</Project>
       <Name>EntitiesLayer</Name>

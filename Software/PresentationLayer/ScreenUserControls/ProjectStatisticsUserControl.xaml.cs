@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using LiveCharts;
 using LiveCharts.Defaults;
@@ -66,14 +67,16 @@ namespace PresentationLayer.ScreenUserControls
         private void FillPieChart()
         {
             TaskStatusService taskStatusService = new TaskStatusService();
-            TaskService taskService = new TaskService();
+            using (var taskRepository = new TaskRepository())
+            {
+                TaskService taskService = new TaskService(taskRepository);
 
-            var taskStatuses = GetTaskStatuses(taskStatusService);
-            var taskCounts = GetTaskCounts(taskService, taskStatuses);
+                var taskStatuses = GetTaskStatuses(taskStatusService);
+                var taskCounts = GetTaskCounts(taskService, taskStatuses);
 
-            seriesCollection = new SeriesCollection();
-            AddTaskSeries(taskCounts, taskStatuses);
-
+                seriesCollection = new SeriesCollection();
+                AddTaskSeries(taskCounts, taskStatuses);
+            }
             DataContext = this;
         }
 
@@ -135,9 +138,13 @@ namespace PresentationLayer.ScreenUserControls
         {
             ConfigureAxis();
 
-            TaskService taskService = new TaskService();
-            var tasksWithExpenses = taskService.GetTasksWithExpensesByProjectId(SelectedProject.Id);
+            List<Task> tasksWithExpenses;
 
+			using (var taskRepository = new TaskRepository())
+            {
+                var taskService = new TaskService(taskRepository);
+                tasksWithExpenses = taskService.GetTasksWithExpensesByProjectId(SelectedProject.Id);
+            }
             double projectBudget = Convert.ToDouble(SelectedProject.Budget);
 
             var budgetSeries = CreateLineSeries("Budžet projekta", Colors.Green);

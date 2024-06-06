@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
@@ -13,7 +14,6 @@ namespace BusinessLogicLayer.PDF_generation
 	{
 		private Project SelectedProject { get; set; }
 
-		private readonly TaskService taskService = new TaskService();
 		private readonly TeamMemberService teamMemberService = new TeamMemberService();
 		public ProjectReportPdfContentGenerator(Project selectedProject)
 		{
@@ -62,8 +62,13 @@ namespace BusinessLogicLayer.PDF_generation
 			sb.Append(GenerateTimeSpanInDaysString("Projekt je kasnio: ", SelectedProject.GetProjectDelay()));
 
 			sb.Append(GenerateLabelValuePairString("Budžet: ", SelectedProject.Budget.ToString()));
-
-			decimal expenses = taskService.GetTaskExpensesSumByProjectId(SelectedProject.Id);
+			
+			decimal expenses;
+			using (var taskRepository = new TaskRepository())
+			{
+				var taskService = new TaskService(taskRepository);
+				expenses = taskService.GetTaskExpensesSumByProjectId(SelectedProject.Id);
+			}
 			sb.Append(GenerateLabelValuePairString("Troškovi: ", expenses.ToString()));
 
 			decimal difference = (decimal)(SelectedProject.Budget - expenses);
@@ -150,7 +155,13 @@ namespace BusinessLogicLayer.PDF_generation
 
 		private string GenerateTaskReport()
 		{
-			List<Task> tasks = taskService.GetTasksByProjectId(SelectedProject.Id);
+			List<Task> tasks;
+			using (var taskRepository = new TaskRepository())
+			{
+				var taskService = new TaskService(taskRepository);
+				tasks = taskService.GetTasksByProjectId(SelectedProject.Id);
+			}
+
 
 			StringBuilder sb = new StringBuilder();
 

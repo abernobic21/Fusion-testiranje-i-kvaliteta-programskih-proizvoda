@@ -1,6 +1,7 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.ScreenUserControls;
 using PresentationLayer.UserControls;
@@ -45,8 +46,11 @@ namespace PresentationLayer.SupportUserControls {
             var taskStatusService = new TaskStatusService();
             cboTaskStatus.ItemsSource = taskStatusService.GetAll();
 
-            var taskService = new TaskService();
-            dgTasks.ItemsSource = taskService.GetTasksByProjectId(SelectedProject.Id);
+            using (var taskRepository = new TaskRepository())
+            {
+                var taskService = new TaskService(taskRepository);
+                dgTasks.ItemsSource = taskService.GetTasksByProjectId(SelectedProject.Id);
+            }
             ChangeTaskDataGridColumnHeaders();
         }
 
@@ -138,8 +142,11 @@ namespace PresentationLayer.SupportUserControls {
         private void btnDeleteTask_Click(object sender, RoutedEventArgs e) {
             EntitiesLayer.Task task = dgTasks.SelectedItem as EntitiesLayer.Task;
             if (task != null) {
-                var taskService = new TaskService();
-                taskService.RemoveTask(task);
+                using (var taskRepository = new TaskRepository())
+                {
+                    var taskService = new TaskService(taskRepository);
+                    taskService.RemoveTask(task);
+                }
                 LoadTaskData();
             }
         }
@@ -152,23 +159,34 @@ namespace PresentationLayer.SupportUserControls {
         }
 
         private void FilterTasks() {
-            var taskService = new TaskService();
+ 
             EntitiesLayer.TaskStatus taskStatus = cboTaskStatus.SelectedItem as EntitiesLayer.TaskStatus;
             bool showUserTasks = chbShowMyTasks.IsChecked == true;
 
-            if (showUserTasks && taskStatus != null) {
-                dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndUserIdAndTaskStatusId(SelectedProject.Id, Authenticator.LoggedInUser.Id, taskStatus.Id);
-                ChangeTaskDataGridColumnHeaders();
-            } else if (showUserTasks) {
-                dgTasks.ItemsSource = taskService.GetAllUserTasks(SelectedProject.Id, Authenticator.LoggedInUser.Id);
-                ChangeTaskDataGridColumnHeaders();
-            } else if (taskStatus != null) {
-                dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndTaskStatusId(SelectedProject.Id, taskStatus.Id);
-                ChangeTaskDataGridColumnHeaders();
-            } else {
-                LoadTaskData();
-            }
+            using (var taskRepository = new TaskRepository())
+            {
+                var taskService = new TaskService(taskRepository);
 
+                if (showUserTasks && taskStatus != null)
+                {
+                    dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndUserIdAndTaskStatusId(SelectedProject.Id, Authenticator.LoggedInUser.Id, taskStatus.Id);
+                    ChangeTaskDataGridColumnHeaders();
+                }
+                else if (showUserTasks)
+                {
+                    dgTasks.ItemsSource = taskService.GetAllUserTasks(SelectedProject.Id, Authenticator.LoggedInUser.Id);
+                    ChangeTaskDataGridColumnHeaders();
+                }
+                else if (taskStatus != null)
+                {
+                    dgTasks.ItemsSource = taskService.GetTasksByProjectIdAndTaskStatusId(SelectedProject.Id, taskStatus.Id);
+                    ChangeTaskDataGridColumnHeaders();
+                }
+                else
+                {
+                    LoadTaskData();
+                }
+            }
             btnClearFilter.Visibility = taskStatus != null || showUserTasks ? Visibility.Visible : Visibility.Hidden;
 
         }

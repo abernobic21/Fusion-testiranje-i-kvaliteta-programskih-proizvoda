@@ -1,4 +1,5 @@
 ﻿using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using EntitiesLayer.Views;
 using System;
@@ -11,42 +12,39 @@ using System.Text;
 
 namespace BusinessLogicLayer.Services
 {
-    public class TaskService
-    {
+	public class TaskService
+	{
+		private ITaskRepository _taskRepository;
+		public TaskService(ITaskRepository taskRepository)
+		{
+			_taskRepository = taskRepository;
+		}
 
-        /// <summary>
-        /// <Author>Nino Lončar</Author>
-        /// </summary>
-        public List<Task> GetTasksByProjectId(int projectId)
-        {
-            using (var taskRepository = new TaskRepository())
-            {
-                return taskRepository.GetTasksByProjectId(projectId).ToList();
-            }
-        }
+		/// <summary>
+		/// <Author>Nino Lončar</Author>
+		/// </summary>
+		public List<Task> GetTasksByProjectId(int projectId)
+		{
+			return _taskRepository.GetTasksByProjectId(projectId).ToList();
+		}
 
 
-        /// <summary>
-        /// <Author>Nino Lončar</Author>
-        /// </summary>
-        public List<Task> GetTasksByProjectIdAndTaskStatusId(int projectId,int taskStatusId)
-        {
-            using (var taskRepository = new TaskRepository())
-            {
-                return taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId).ToList();
-            }
-        }
+		/// <summary>
+		/// <Author>Nino Lončar</Author>
+		/// </summary>
+		public List<Task> GetTasksByProjectIdAndTaskStatusId(int projectId, int taskStatusId)
+		{
+			return _taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId).ToList();
+		}
 
-        public int GetTasksCountByProjectIdAndStatus(int projectId, int taskStatusId) {
-            using (var taskRepository = new TaskRepository()) {
-                return taskRepository.GetTasksCountByProjectIdAndStatus(projectId,taskStatusId);
-            }
-        }
-        public List<Task> GetTasksWithExpensesByProjectId(int projectId) {
-            using (var taskRepository = new TaskRepository()) {
-                return taskRepository.GetTasksWithExpensesByProjectId(projectId).ToList();
-            }
-        }
+		public int GetTasksCountByProjectIdAndStatus(int projectId, int taskStatusId)
+		{
+			return _taskRepository.GetTasksCountByProjectIdAndStatus(projectId, taskStatusId);
+		}
+		public List<Task> GetTasksWithExpensesByProjectId(int projectId)
+		{
+			return _taskRepository.GetTasksWithExpensesByProjectId(projectId).ToList();
+		}
 
 
 
@@ -54,78 +52,57 @@ namespace BusinessLogicLayer.Services
 		/// <Author>Nino Lončar</Author>
 		/// </summary>
 		public decimal GetTaskExpensesSumByProjectId(int projectId)
-        {
-            using (var taskRepository = new TaskRepository())
-            {
-                return taskRepository.GetTaskExpensesSumByProjectId(projectId);
-            }
-        }
+		{
+			return _taskRepository.GetTaskExpensesSumByProjectId(projectId);
+		}
 
-        public bool Update(Task task)
-        { 
+		public bool Update(Task task)
+		{
+			bool isSuccessful;
 
-            bool isSuccessful;
+			int affectedRows = _taskRepository.Update(task);
+			isSuccessful = affectedRows > 0;
 
-            using (var taskRepository = new TaskRepository())
-            {
-                int affectedRows = taskRepository.Update(task);
-                isSuccessful = affectedRows > 0;
+			return isSuccessful;
+		}
 
-            }
+		/// <summary>
+		/// <Author>Antonio Bernobić</Author>
+		/// </summary>
+		public Task GetTaskByProjectIdAndName(int projectId, string name)
+		{
+			return _taskRepository.GetTaskByProjectIdAndName(projectId, name);
+		}
 
-            return isSuccessful;
-        }
-
-        /// <summary>
-        /// <Author>Antonio Bernobić</Author>
-        /// </summary>
-        public Task GetTaskByProjectIdAndName(int projectId, string name) {
-            using (var taskRepository = new TaskRepository()) {
-                return taskRepository.GetTaskByProjectIdAndName(projectId, name);
-            }
-        }
-
-        /// <summary>
-        /// <Author>Gabriel Vesel</Author>
-        /// </summary>
-        public int AddTask(Task task)
-        {
-            using (var taskRepository = new TaskRepository())
-            {
-                return taskRepository.Add(task);
-            }
-        }
+		/// <summary>
+		/// <Author>Gabriel Vesel</Author>
+		/// </summary>
+		public int AddTask(Task task)
+		{
+			return _taskRepository.Add(task);
+		}
 
 
-        /// <summary>
-        /// <Author>Gabriel Vesel</Author>
-        /// </summary>
-        public void RemoveTask(Task task)
-        {
-            using (var taskRepository = new TaskRepository())
-            {
-                taskRepository.Remove(task);
-            }
-        }
+		/// <summary>
+		/// <Author>Gabriel Vesel</Author>
+		/// </summary>
+		public void RemoveTask(Task task)
+		{
+			_taskRepository.Remove(task);
+		}
 
-        /// <summary>
-        /// <Author>Gabriel Vesel</Author>
-        /// </summary>
-        public List<Task> GetAllUserTasks(int projectId, int userId)
-        {
-            using (var taskRepository = new TaskRepository())
-            {
-                return taskRepository.GetAllUserTasks(projectId, userId).ToList();
-            }
-        }
+		/// <summary>
+		/// <Author>Gabriel Vesel</Author>
+		/// </summary>
+		public List<Task> GetAllUserTasks(int projectId, int userId)
+		{
+			return _taskRepository.GetAllUserTasks(projectId, userId).ToList();
+		}
 
 
-		public List<Task> GetTasksByProjectIdAndUserIdAndTaskStatusId (int projectId, int userId, int taskStatusId)
-        {
-			using (var taskRepository = new TaskRepository())
-			{
-				return taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId).ToList();
-			}
+		public List<Task> GetTasksByProjectIdAndUserIdAndTaskStatusId(int projectId, int userId, int taskStatusId)
+		{
+			return _taskRepository.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId).ToList();
 		}
 
 	}

@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer.PDF_generation;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
@@ -56,8 +57,11 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void LoadTaskData() {
-            var taskService = new TaskService();
-            dgTasks.ItemsSource = taskService.GetTasksByProjectId(SelectedProject.Id);
+            using (var taskRepository = new TaskRepository())
+            {
+                TaskService taskService = new TaskService(taskRepository);
+                dgTasks.ItemsSource = taskService.GetTasksByProjectId(SelectedProject.Id);
+            }
             ChangeTaskDataGridColumnHeaders();
         }
 

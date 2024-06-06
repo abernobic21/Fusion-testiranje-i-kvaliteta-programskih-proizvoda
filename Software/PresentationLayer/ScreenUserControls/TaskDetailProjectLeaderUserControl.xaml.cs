@@ -10,6 +10,7 @@ using PresentationLayer.UserControls;
 using Xceed.Wpf.Toolkit;
 using System.Collections.Generic;
 using BusinessLogicLayer.Authorization;
+using DataAccessLayer.EntitiyRepositories;
 
 namespace PresentationLayer.ScreenUserControls {
     /// <summary>
@@ -184,7 +185,7 @@ namespace PresentationLayer.ScreenUserControls {
             decimal cost = (decimal)decCost.Value;
             TaskStatus finishedStatus = taskStatusService.GetFinishedStatus();
 
-            var taskService = new TaskService();
+
 
             SelectedTask.TaskStatusId = finishedStatus.Id;
             SelectedTask.Expenses = cost;
@@ -195,9 +196,11 @@ namespace PresentationLayer.ScreenUserControls {
             }
 
             txtTaskStatus.Text = finishedStatus.Name;
-
-            taskService.Update(SelectedTask);
-
+            using (var taskRepository = new TaskRepository())
+            { 
+                var taskService = new TaskService(taskRepository);
+                taskService.Update(SelectedTask);
+            }
             HideComments();
             HideFinnishButton();
             HideCost();
@@ -217,14 +220,15 @@ namespace PresentationLayer.ScreenUserControls {
             var taskStatusService = new TaskStatusService();
             TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
-            var taskService = new TaskService();
-
             SelectedTask.TaskStatusId = inProgressStatus.Id;
             txtTaskStatus.Text = inProgressStatus.Name;
 
             ShowFinishButton();
-            taskService.Update(SelectedTask);
-
+            using (var taskRepository = new TaskRepository())
+            {
+                var taskService = new TaskService(taskRepository);
+                taskService.Update(SelectedTask);
+            }
             HideReturnForReworkButton();
         }
 
@@ -238,13 +242,16 @@ namespace PresentationLayer.ScreenUserControls {
             var taskStatusService = new TaskStatusService();
             TaskStatus inProgressStatus = taskStatusService.GetInProgressStatus();
 
-            var taskService = new TaskService();
+
 
             SelectedTask.TaskStatusId = inProgressStatus.Id;
             SelectedTask.StartTime = DateTime.Now;
             txtTaskStatus.Text = inProgressStatus.Name;
-
-            taskService.Update(SelectedTask);
+            using (var taskRepository = new TaskRepository())
+            {
+                var taskService = new TaskService(taskRepository);
+                taskService.Update(SelectedTask);
+            }
         }
 
         /// <summary>

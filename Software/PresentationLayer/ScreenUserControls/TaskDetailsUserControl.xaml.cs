@@ -1,6 +1,7 @@
 ﻿using BusinessLogicLayer;
 using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using PresentationLayer.UserControls;
 using System;
@@ -21,7 +22,6 @@ namespace PresentationLayer.ScreenUserControls
         private readonly Task SelectedTask;
 		private readonly ProgressCommentService progressCommentService;
 		private readonly TaskStatusService taskStatusService;
-		private readonly TaskService taskService;
 		private readonly ProjectService projectService;
 		private readonly AssigneeService assigneeService;
 		public TaskDetailsUserControl(Task selectedTask)
@@ -32,7 +32,6 @@ namespace PresentationLayer.ScreenUserControls
 		    assigneeService = new AssigneeService();
 			progressCommentService = new ProgressCommentService();
 			taskStatusService = new TaskStatusService();
-			taskService = new TaskService();
 			projectService = new ProjectService();
 
 		}
@@ -211,8 +210,11 @@ namespace PresentationLayer.ScreenUserControls
 			SelectedTask.TaskStatusId = inProgressStatus.Id;
 			SelectedTask.StartTime = DateTime.Now;
 			txtTaskStatus.Text = inProgressStatus.Name;
-
-			taskService.Update(SelectedTask);
+			using (var taskRepository = new TaskRepository())
+			{
+				var taskService = new TaskService(taskRepository);
+				taskService.Update(SelectedTask);
+			}
 		}
         private void btnGiveForReview_Click(object sender, RoutedEventArgs e)
         {
@@ -225,8 +227,11 @@ namespace PresentationLayer.ScreenUserControls
 
 			SelectedTask.TaskStatusId = waitingForReviewStatus.Id;
 			txtTaskStatus.Text = waitingForReviewStatus.Name;
-
-			taskService.Update(SelectedTask);
+			using (var taskRepository = new TaskRepository())
+			{
+				var taskService = new TaskService(taskRepository);
+				taskService.Update(SelectedTask);
+			}
 		}
 
 		private void btnBack_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
