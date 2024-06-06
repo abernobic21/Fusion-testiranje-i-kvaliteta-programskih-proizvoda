@@ -319,5 +319,62 @@ namespace BusinessLogic.UnitTests.Services {
             //Arrange
             Assert.Equal(0, result);
         }
+
+        [Theory]
+        [InlineData(1, 1)]
+        [InlineData(1, 0)]
+        [InlineData(0, 1)]
+        [InlineData(0, 0)]
+        public void RejectInvitation_GivenData_ReturnsZero(int userId, int projectId) {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var rowsAffected = 0;
+
+            A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.AcceptInvitation(userId, projectId);
+
+            // Assert
+            Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void RemoveTeamMember_TeamMemberWasRemoved_ReturnsOne() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var teamMemberToRemove = new TeamMember { UserId = 1, ProjectId = 1 };
+            var rowsAffected = 1;
+
+            A.CallTo(() => teamMemberRepository.Remove(teamMemberToRemove)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.RemoveTeamMember(teamMemberToRemove);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void RemoveTeamMember_TeamMemberWasNotRemoved_ReturnsZero() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var teamMemberToRemove = new TeamMember { UserId = 1, ProjectId = 1 };
+            var rowsAffected = 0;
+
+            A.CallTo(() => teamMemberRepository.Remove(teamMemberToRemove)).Returns(rowsAffected);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            var result = teamMemberService.RemoveTeamMember(teamMemberToRemove);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
     }
 }
