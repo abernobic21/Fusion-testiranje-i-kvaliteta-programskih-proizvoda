@@ -147,5 +147,63 @@ namespace BusinessLogic.UnitTests.Services {
             // Assert
             Assert.Empty(result);
         }
+
+        [Fact]
+        public void GetProjectTeamMembers_GivenProjectWithTeamMembers_ReturnsTeamMembersList() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var projectId = 1;
+            var teamMember1 = new TeamMember { ProjectId = projectId };
+            var teamMember2 = new TeamMember { ProjectId = projectId };
+            var teamMembers = new List<TeamMember> { teamMember1, teamMember2 }.AsQueryable();
+            A.CallTo(() => teamMemberRepository.GetProjectTeamMembers(projectId)).Returns(teamMembers);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            //	Act
+            var result = teamMemberService.GetProjectTeamMembers(projectId);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(teamMember1, result),
+                () => Assert.Contains(teamMember2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetProjectTeamMembers_GivenProjectWithNoTeamMembers_ReturnsEmptyList() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var projectId = 1;
+            var teamMembers = new List<TeamMember>().AsQueryable();
+            A.CallTo(() => teamMemberRepository.GetProjectTeamMembers(projectId)).Returns(teamMembers);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            //	Act
+            var result = teamMemberService.GetProjectTeamMembers(projectId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetProjectTeamMembers_GivenInvalidId_ReturnsEmptyList() {
+            // Arrange
+            var teamMemberRepository = A.Fake<ITeamMemberRepository>();
+            var projectId = 0;
+            var teamMembers = new List<TeamMember>().AsQueryable();
+            A.CallTo(() => teamMemberRepository.GetProjectTeamMembers(projectId)).Returns(teamMembers);
+
+            var teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            //	Act
+            var result = teamMemberService.GetProjectTeamMembers(projectId);
+
+            // Assert
+            Assert.Empty(result);
+        }
     }
 }
