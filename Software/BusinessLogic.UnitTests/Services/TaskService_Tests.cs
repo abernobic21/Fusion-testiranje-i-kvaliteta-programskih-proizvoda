@@ -451,5 +451,45 @@ namespace BusinessLogic.UnitTests.Services
 			Assert.Null(result);
 		}
 
+
+		[Fact]
+		public void AddTask_TaskWasAdded_ReturnsOne()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			var taskForAdding = new Task { Id = 1 };
+			var rowsAffected = 1;
+
+			A.CallTo(() => taskRepository.Add(taskForAdding)).Returns(rowsAffected);
+
+			var taskService = new TaskService(taskRepository);
+
+			// Act
+
+			var result = taskService.AddTask(taskForAdding);
+
+			//Arrange
+			Assert.Equal(1, result);
+		}
+
+		[Fact]
+		public void AddTask_TaskWasNotAdded_ReturnsZero()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			var taskForAdding = new Task { Id = 1 };
+			var rowsAffected = 0;
+
+			A.CallTo(() => taskRepository.Add(taskForAdding)).Returns(rowsAffected);
+
+			var taskService = new TaskService(taskRepository);
+
+			// Act
+
+			var result = taskService.AddTask(taskForAdding);
+
+			//Arrange
+			Assert.Equal(0, result);
+		}
 	}
 }
