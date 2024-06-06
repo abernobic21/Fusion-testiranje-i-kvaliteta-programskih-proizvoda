@@ -1,15 +1,13 @@
-﻿using EntitiesLayer;
-using System;
-using System.Collections.Generic;
+﻿using DataAccessLayer.EntityRepositoryInterfaces;
+using EntitiesLayer;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DataAccessLayer.EntitiyRepositories
 {
-    public class UserRepository : Repository<User>
+    public class UserRepository : Repository<User>, IUserRepository
     {
-        public UserRepository() : base(new DatabaseModel()) {
+        public UserRepository() : base(new DatabaseModel())
+        {
         }
 
 
@@ -19,7 +17,8 @@ namespace DataAccessLayer.EntitiyRepositories
         public override int Update(User entity)
         {
             var user = Entities.SingleOrDefault(u => u.Id == entity.Id);
-            if (user != null) {
+            if (user != null)
+            {
                 user.Username = entity.Username;
                 user.Password = entity.Password;
                 user.OpenProfile = entity.OpenProfile;
@@ -53,6 +52,5 @@ namespace DataAccessLayer.EntitiyRepositories
                         select user;
             return query;
         }
-
     }
 }

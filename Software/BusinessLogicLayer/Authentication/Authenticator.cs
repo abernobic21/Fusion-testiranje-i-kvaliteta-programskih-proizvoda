@@ -1,10 +1,12 @@
 ﻿using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace BusinessLogicLayer {
+namespace BusinessLogicLayer
+{
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>
@@ -14,22 +16,24 @@ namespace BusinessLogicLayer {
 
         public static bool AuthenticateUser(string usernameOrEmail, string password)
         {
-            var userService = new UserService();
-            List<User> users = userService.GetUsersByUsernameOrEmail(usernameOrEmail);
-
-            if (users.Count != 1)
+            using (var userRepository = new UserRepository())
             {
-                return false;
-            }
+                var userService = new UserService(userRepository);
+                List<User> users = userService.GetUsersByUsernameOrEmail(usernameOrEmail);
 
-            User user = users.First();
-            if (!IsPasswordValid(user, password))
-            {
-                return false;
-            }
+                if (users.Count != 1)
+                {
+                    return false;
+                }
 
-            SetLoggedInUser(user);
-            return true;
+                User user = users.First();
+                if (!IsPasswordValid(user, password))
+                {
+                    return false;
+                }
+                SetLoggedInUser(user);
+                return true;
+            }
         }
 
         private static bool IsPasswordValid(User user, string password)
