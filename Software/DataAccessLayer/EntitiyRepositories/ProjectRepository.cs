@@ -1,15 +1,10 @@
 ﻿using EntitiesLayer;
 using EntitiesLayer.Views;
 using System;
-using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Runtime.Remoting.Contexts;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace DataAccessLayer.EntitiyRepositories
-{
+namespace DataAccessLayer.EntitiyRepositories {
     public class ProjectRepository : Repository<Project>, IProjectRepository {
         public ProjectRepository() : base(new DatabaseModel()) {
         }
@@ -135,7 +130,6 @@ namespace DataAccessLayer.EntitiyRepositories
                              Description = p.Description,
                              StartDate = p.StartDate,
                              FinishDate = p.FinishDate
-
                          };
             return quuery;
         }

@@ -26,8 +26,11 @@ namespace PresentationLayer.ScreenUserControls {
                 leaderProjectRole = projectRoleService.GetProjectLeaderRole();
             }
 
-            ProjectService projectService = new ProjectService();
-            dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(Authenticator.LoggedInUser.Id, leaderProjectRole.Id);
+            using (var projectRepository = new ProjectRepository()) 
+            {
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(Authenticator.LoggedInUser.Id, leaderProjectRole.Id);
+            }
             ChangeFinishedMeetingsHeader();
         }
 

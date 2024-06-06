@@ -44,11 +44,15 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void CreateProject() {
-            ProjectService projectService = new ProjectService();
             TeamMember projectLeader = BuildProjectLeader();
             Project project = BuildProject();
             project.TeamMembers.Add(projectLeader);
-            projectService.AddProject(project);
+
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projectService.AddProject(project);
+            }
+
             ChangeScreen();
         }
 

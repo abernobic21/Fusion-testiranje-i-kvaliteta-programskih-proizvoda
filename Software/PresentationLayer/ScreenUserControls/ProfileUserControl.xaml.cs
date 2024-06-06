@@ -2,6 +2,7 @@
 using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Validation;
+using DataAccessLayer.EntitiyRepositories;
 using System.Collections.Generic;
 using System.Windows;
 using System.Windows.Media;
@@ -13,8 +14,6 @@ namespace PresentationLayer.ScreenUserControls
 	/// </summary>
 	public partial class ProfileUserControl : System.Windows.Controls.UserControl
 	{
-
-		private readonly ProjectService projectService = new ProjectService();
 		private readonly UserService userService = new UserService();
 		private readonly Sha256PasswordEncrypter encrypter = new Sha256PasswordEncrypter();
 		private readonly UserDataValidator userDataValidator = new UserDataValidator();
@@ -31,7 +30,11 @@ namespace PresentationLayer.ScreenUserControls
 		}
 		private void LoadCurrentProjects()
 		{
-			dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+            using (var projectRepository = new ProjectRepository()) 
+			{
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgCurrentProjects.ItemsSource = projectService.GetUnfinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+            }
 
 			dgCurrentProjects.SetStandardDateFormat("StartDate");
 
@@ -48,7 +51,13 @@ namespace PresentationLayer.ScreenUserControls
 		}
 		private void LoadFinishedProjects()
 		{
-			dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+            using (var projectRepository = new ProjectRepository()) 
+			{
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgFinishedProjects.ItemsSource = projectService.GetFinishedProjectsAsViewsByUserId(Authenticator.LoggedInUser.Id);
+            }
+
+
 
 			dgFinishedProjects.SetStandardDateFormat("StartDate");
 			dgFinishedProjects.SetStandardDateFormat("FinishDate");

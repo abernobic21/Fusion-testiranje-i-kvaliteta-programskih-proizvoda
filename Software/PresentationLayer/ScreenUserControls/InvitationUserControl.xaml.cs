@@ -55,9 +55,15 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void RefreshUI()
         {
-            var projectService = new ProjectService();
+            List<Project> invitations;
             var user = Authenticator.LoggedInUser;
-            List<Project> invitations = projectService.GetAllInvitations(user.Id);
+
+            using (var projectRepository = new ProjectRepository()) 
+            {
+                ProjectService projectService = new ProjectService(projectRepository);
+                invitations = projectService.GetAllInvitations(user.Id);
+
+            }
             dgInvitations.ItemsSource = invitations;
             ChangeInvitationGridColumnHeaders();
         }

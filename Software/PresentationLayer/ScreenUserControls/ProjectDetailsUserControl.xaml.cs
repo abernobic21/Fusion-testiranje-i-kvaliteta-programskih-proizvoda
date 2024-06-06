@@ -201,9 +201,13 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnFinishProject_Click(object sender, RoutedEventArgs e) {
             MessageBoxResult result = System.Windows.MessageBox.Show("Jeste li sigurni da želite završiti projekt?", "Završavanje projekta", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes) {
-                var projectService = new ProjectService();
-                projectService.FinishProject(SelectedProject.Id);
-                
+
+                using (var projectRepository = new ProjectRepository()) 
+                {
+                    ProjectService projectService = new ProjectService(projectRepository);
+                    projectService.FinishProject(SelectedProject.Id);
+                }
+
                 try {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;
                     var mainUserControl = mainWindow.contentControl.Content as MainUserControl;
@@ -236,9 +240,12 @@ namespace PresentationLayer.ScreenUserControls {
             MessageBoxResult result = System.Windows.MessageBox.Show("Jeste li sigurni da želite izbrisati projekt?", "Brisanje projekta", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (result == MessageBoxResult.Yes)
             {
-                var projectService = new ProjectService();
-                projectService.DeleteProject(SelectedProject);
-                
+                using (var projectRepository = new ProjectRepository()) 
+                {
+                    ProjectService projectService = new ProjectService(projectRepository);
+                    projectService.DeleteProject(SelectedProject);
+                }
+
                 try
                 {
                     MainWindow mainWindow = Window.GetWindow(this) as MainWindow;

@@ -44,8 +44,12 @@ namespace PresentationLayer.ScreenUserControls {
         }
 
         private void ShowAllProjects() {
-            var projectService = new ProjectService();
-            dgProjects.ItemsSource = projectService.GetProjectsByUserId(Authenticator.LoggedInUser.Id);
+            
+            using (var projectRepository = new ProjectRepository()) 
+            {
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgProjects.ItemsSource = projectService.GetProjectsByUserId(Authenticator.LoggedInUser.Id);
+            }
             ChangeTaskDataGridColumnHeaders();
         }
 
@@ -57,8 +61,12 @@ namespace PresentationLayer.ScreenUserControls {
                 projectLeaderRole = projectRoleService.GetProjectLeaderRole();
             }
 
-            var projectService = new ProjectService();
-            dgProjects.ItemsSource = projectService.GetProjectsByUserAndProjectRole(Authenticator.LoggedInUser.Id, projectLeaderRole.Id);
+            using (var projectRepository = new ProjectRepository()) 
+            {
+                ProjectService projectService = new ProjectService(projectRepository);
+                dgProjects.ItemsSource = projectService.GetProjectsByUserAndProjectRole(Authenticator.LoggedInUser.Id, projectLeaderRole.Id);
+            }
+
             ChangeTaskDataGridColumnHeaders();
         }
 
