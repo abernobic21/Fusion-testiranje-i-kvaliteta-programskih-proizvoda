@@ -56,7 +56,8 @@ namespace PresentationLayer.ScreenUserControls {
         private void ShowFilteredProjects() {
             ProjectRole projectLeaderRole;
             
-            using (var projectRoleRepository = new ProjectRoleRepository()) {
+            using (var projectRoleRepository = new ProjectRoleRepository()) 
+            {
                 ProjectRoleService projectRoleService = new ProjectRoleService(projectRoleRepository);
                 projectLeaderRole = projectRoleService.GetProjectLeaderRole();
             }
