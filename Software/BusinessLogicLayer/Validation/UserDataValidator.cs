@@ -34,7 +34,7 @@ namespace BusinessLogicLayer.Validation
 			return user == null;
 		}
 
-		public bool IsPasswordEqualToCurrent(IPasswordEncrypter passwordEncrypter, string newPassword, User user)
+		public bool CheckIsPasswordEqualToCurrent(IPasswordEncrypter passwordEncrypter, string newPassword, User user)
 		{
 			string newPasswordEncrypted = passwordEncrypter.Encrypt(newPassword, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 			return newPasswordEncrypted == user.Password;
