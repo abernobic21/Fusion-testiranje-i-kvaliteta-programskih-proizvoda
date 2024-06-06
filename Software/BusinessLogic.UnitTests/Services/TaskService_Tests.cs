@@ -144,5 +144,69 @@ namespace BusinessLogic.UnitTests.Services
 			// Assert
 			Assert.Empty(result);
 		}
+		[Fact]
+		public void GetTasksCountByProjectIdAndStatus_GivenValidIds_ReturnsTaskCount()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(1,1)).Returns(2);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(1, 1);
+
+			// Assert
+			Assert.Equal(2, numberOfTasks);
+		}
+
+		[Fact]
+		public void GetTasksCountByProjectIdAndStatus_GivenIdOfProjectWithoutTasksWithGivenStatus_ReturnsZero()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(1, 1)).Returns(0);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(1, 1);
+
+			// Assert
+			Assert.Equal(0, numberOfTasks);
+		}
+
+		[Fact]
+		public void GetTasksCountByProjectIdAndStatus_GivenInvalidProjectId_ReturnsZero()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(99, 1)).Returns(0);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(99, 1);
+
+			// Assert
+			Assert.Equal(0, numberOfTasks);
+		}
+
+		[Fact]
+		public void GetTasksCountByProjectIdAndStatus_GivenInvalidStatusId_ReturnsZero()
+		{
+			// Arrange
+			var taskRepository = A.Fake<ITaskRepository>();
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(1, 99)).Returns(0);
+
+			var taskService = new TaskService(taskRepository);
+
+			//	Act
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(1, 99);
+
+			// Assert
+			Assert.Equal(0, numberOfTasks);
+		}
+
 	}
 }
