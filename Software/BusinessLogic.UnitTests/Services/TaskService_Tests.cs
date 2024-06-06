@@ -17,10 +17,11 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			var task1 = new Task { Id = 1, ProjectId=1};
-			var task2 = new Task { Id = 2, ProjectId=1 };
-			var tasks = new List<Task> { task1, task2 };
 			int projectId = 1;
+			var task1 = new Task { Id = 1, ProjectId=projectId };
+			var task2 = new Task { Id = 2, ProjectId=projectId	 };
+			var tasks = new List<Task> { task1, task2 };
+
 			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -78,11 +79,12 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			var task1 = new Task { Id = 1, TaskStatus = new TaskStatus {Id=1}, ProjectId = 1 };
-			var task2 = new Task { Id = 2, TaskStatus = new TaskStatus { Id = 1 }, ProjectId = 1 };
-			var tasks = new List<Task> { task1, task2 };
 			int projectId = 1;
 			int statusId = 1;
+			var task1 = new Task { Id = 1, TaskStatus = new TaskStatus {Id= statusId }, ProjectId = projectId };
+			var task2 = new Task { Id = 2, TaskStatus = new TaskStatus { Id = statusId }, ProjectId = projectId };
+			var tasks = new List<Task> { task1, task2 };
+
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
@@ -232,10 +234,10 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			var task1 = new Task { Id = 1, Expenses=200, ProjectId = 1 };
-			var task2 = new Task { Id = 2, Expenses = 100, ProjectId = 1 };
-			var tasks = new List<Task> { task1, task2 };
 			int projectId = 1;
+			var task1 = new Task { Id = 1, Expenses=200, ProjectId = projectId };
+			var task2 = new Task { Id = 2, Expenses = 100, ProjectId = projectId };
+			var tasks = new List<Task> { task1, task2 };
 
 			A.CallTo(() => taskRepository.GetTasksWithExpensesByProjectId(projectId)).Returns(tasks.AsQueryable());
 
