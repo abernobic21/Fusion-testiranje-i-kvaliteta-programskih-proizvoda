@@ -18,7 +18,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void AddProject_GivenProjectWithValidData_ReturnsOneAffectedRows() {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            Project newProject = new Project();
+            Project newProject = new Project { Id = 1};
             int rowsAffected = 1;
             A.CallTo(() => projectRepository.Add(newProject)).Returns(rowsAffected);
 
@@ -35,7 +35,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void AddProject_GivenProjectWithInvalidData_ReturnsZeroAffectedRows() {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            Project newProject = new Project();
+            Project newProject = new Project { Id = 1};
             int rowsAffected = 0;
             A.CallTo(() => projectRepository.Add(newProject)).Returns(rowsAffected);
 
@@ -52,8 +52,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectsByUserId_GivenIdOfUserWithProjects_ReturnsProjectsList() { 
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project1 = new Project();
-            var project2 = new Project();
+            var project1 = new Project { Id = 1};
+            var project2 = new Project { Id = 2 };
             var projects = new List<Project> { project1, project2 };
             int userId = 1;
             A.CallTo(() => projectRepository.GetProjectsByUserId(userId)).Returns(projects.AsQueryable());
@@ -111,8 +111,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectsByUserAndProjectRole_GivenValidIds_ReturnsProjectsList() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project1 = new Project();
-            var project2 = new Project();
+            var project1 = new Project { Id = 1 };
+            var project2 = new Project { Id = 2 };
             var projects = new List<Project> { project1, project2 };
             int userId = 1;
             int projectRoleId = 1;
@@ -190,7 +190,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectById_GivenValidProjectId_ReturnsProject() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project = new Project();
+            var project = new Project { Id = 1 };
             var projects = new List<Project> { project }.AsQueryable();
             int projectId = 1;
             A.CallTo(() => projectRepository.GetProjectById(projectId)).Returns(projects);
@@ -348,8 +348,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenValidIds_ReturnsProjectsList() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project1 = new Project();
-            var project2 = new Project();
+            var project1 = new Project { Id = 1 };
+            var project2 = new Project { Id = 2 };
             var projects = new List<Project> { project1, project2 };
             int userId = 1;
             int projectRoleId = 1;
@@ -427,8 +427,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetAllInvitations_GivenUserWithInvitations_ReturnsListOfProjects() {
             //Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project1 = new Project();
-            var project2 = new Project();
+            var project1 = new Project { Id = 1 };
+            var project2 = new Project { Id = 2 };
             var projects = new List<Project> { project1, project2 };
             int userId = 1;
             A.CallTo(() => projectRepository.GetAllInvitations(userId)).Returns(projects.AsQueryable());
@@ -488,7 +488,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void DeleteProject_ProjectWasDeleted_ReturnsOne() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project = new Project();
+            var project = new Project { Id = 1 };
             var rowsAffected = 1;
 
             A.CallTo(() => projectRepository.Remove(project)).Returns(rowsAffected);
@@ -506,7 +506,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void DeleteProject_ProjectWasNotDeleted_ReturnsZero() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project = new Project();
+            var project = new Project { Id = 1 };
             var rowsAffected = 0;
 
             A.CallTo(() => projectRepository.Remove(project)).Returns(rowsAffected);
@@ -524,7 +524,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void UpdateProject_ProjectWasUpdated_ReturnsOne() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project = new Project();
+            var project = new Project { Id = 1 };
             var rowsAffected = 1;
 
             A.CallTo(() => projectRepository.Update(project)).Returns(rowsAffected);
@@ -542,7 +542,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void UpdateProject_ProjectWasNotDeleted_ReturnsZero() {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
-            var project = new Project();
+            var project = new Project { Id = 1 };
             var rowsAffected = 0;
 
             A.CallTo(() => projectRepository.Update(project)).Returns(rowsAffected);
