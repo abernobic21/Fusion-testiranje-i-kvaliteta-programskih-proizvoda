@@ -20,12 +20,13 @@ namespace BusinessLogic.UnitTests.Services
 			var task1 = new Task { Id = 1 };
 			var task2 = new Task { Id = 2 };
 			var tasks = new List<Task> { task1, task2 };
-			A.CallTo(() => taskRepository.GetTasksByProjectId(1)).Returns(tasks.AsQueryable());
+			int projectId = 1;
+			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectId(1);
+			var result = taskService.GetTasksByProjectId(projectId);
 
 			// Assert
 			Action[] actions = { 
@@ -42,12 +43,13 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
-			A.CallTo(() => taskRepository.GetTasksByProjectId(1)).Returns(tasks.AsQueryable());
+			int projectId = 1;
+			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectId(1);
+			var result = taskService.GetTasksByProjectId(projectId);
 
 			// Assert
 			Assert.Empty(result);
@@ -59,12 +61,13 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
-			A.CallTo(() => taskRepository.GetTasksByProjectId(99)).Returns(tasks.AsQueryable());
+			int projectId = 99;
+			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectId(99);
+			var result = taskService.GetTasksByProjectId(projectId);
 
 			// Assert
 			Assert.Empty(result);
@@ -78,12 +81,14 @@ namespace BusinessLogic.UnitTests.Services
 			var task1 = new Task { Id = 1, TaskStatus = new TaskStatus {Id=1} };
 			var task2 = new Task { Id = 2, TaskStatus = new TaskStatus { Id = 1 } };
 			var tasks = new List<Task> { task1, task2 };
-			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(1,1)).Returns(tasks.AsQueryable());
+			int projectId = 1;
+			int statusId = 1;
+			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectIdAndTaskStatusId(1, 1);
+			var result = taskService.GetTasksByProjectIdAndTaskStatusId(projectId, statusId);
 
 			// Assert
 			Action[] actions = {
@@ -100,12 +105,14 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
-			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(1, 1)).Returns(tasks.AsQueryable());
+			int projectId = 1;
+			int statusId = 1;
+			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectIdAndTaskStatusId(1, 1);
+			var result = taskService.GetTasksByProjectIdAndTaskStatusId(projectId, statusId);
 
 			// Assert
 			Assert.Empty(result);
@@ -117,12 +124,14 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
-			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(99, 1)).Returns(tasks.AsQueryable());
+			int projectId = 99;
+			int statusId = 1;
+			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId,	 statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectIdAndTaskStatusId(99, 1);
+			var result = taskService.GetTasksByProjectIdAndTaskStatusId(projectId, statusId);
 
 			// Assert
 			Assert.Empty(result);
@@ -134,12 +143,14 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
 			var tasks = new List<Task>();
-			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(1, 99)).Returns(tasks.AsQueryable());
+			int projectId = 1;
+			int statusId = 99;
+			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var result = taskService.GetTasksByProjectIdAndTaskStatusId(1, 99);
+			var result = taskService.GetTasksByProjectIdAndTaskStatusId(projectId, statusId);
 
 			// Assert
 			Assert.Empty(result);
@@ -149,12 +160,14 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(1,1)).Returns(2);
+			int projectId = 1;
+			int statusId = 1;
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId, statusId)).Returns(2);
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(1, 1);
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(projectId, statusId);
 
 			// Assert
 			Assert.Equal(2, numberOfTasks);
@@ -165,12 +178,14 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(1, 1)).Returns(0);
+			int projectId = 1;
+			int statusId = 1;
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId, statusId)).Returns(0);
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(1, 1);
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(projectId, statusId);
 
 			// Assert
 			Assert.Equal(0, numberOfTasks);
@@ -181,12 +196,14 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(99, 1)).Returns(0);
+			int projectId = 99;
+			int statusId = 1;
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId, statusId)).Returns(0);
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(99, 1);
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(projectId, statusId);
 
 			// Assert
 			Assert.Equal(0, numberOfTasks);
@@ -197,12 +214,14 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var taskRepository = A.Fake<ITaskRepository>();
-			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(1, 99)).Returns(0);
+			int projectId = 1;
+			int statusId = 99;
+			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId,statusId)).Returns(0);
 
 			var taskService = new TaskService(taskRepository);
 
 			//	Act
-			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(1, 99);
+			var numberOfTasks = taskService.GetTasksCountByProjectIdAndStatus(projectId,statusId);
 
 			// Assert
 			Assert.Equal(0, numberOfTasks);
