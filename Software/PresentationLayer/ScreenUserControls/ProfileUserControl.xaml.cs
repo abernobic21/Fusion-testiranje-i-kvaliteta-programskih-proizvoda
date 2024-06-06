@@ -259,7 +259,7 @@ namespace PresentationLayer.ScreenUserControls
             {
                 var userService = new UserService(userRepository);
                 var userDataValidator = new UserDataValidator(userService);
-                isEqualToCurrentPassword = userDataValidator.IsPasswordEqualToCurrent(new Sha256PasswordEncrypter(), newPassword, Authenticator.LoggedInUser);
+                isEqualToCurrentPassword = userDataValidator.CheckIsPasswordEqualToCurrent(new Sha256PasswordEncrypter(), newPassword, Authenticator.LoggedInUser);
             }
 				if (isEqualToCurrentPassword)
             {
