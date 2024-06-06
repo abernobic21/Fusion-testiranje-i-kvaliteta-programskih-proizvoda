@@ -1,5 +1,4 @@
-﻿using BusinessLogicLayer.Services;
-using DataAccessLayer.EntitiyRepositories;
+﻿using BusinessLogicLayer.ServiceInterfaces;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
@@ -13,9 +12,16 @@ namespace BusinessLogicLayer.PDF_generation
 	public class ProjectReportPdfContentGenerator : PdfContentGenerator
 	{
 		private Project SelectedProject { get; set; }
-		public ProjectReportPdfContentGenerator(Project selectedProject)
+
+		private ITaskService _taskService;
+
+		private ITeamMemberService _teamMemberService;
+
+		public ProjectReportPdfContentGenerator(Project selectedProject, ITaskService taskService, ITeamMemberService teamMemberService)
 		{
 			SelectedProject = selectedProject;
+			_taskService = taskService;
+			_teamMemberService = teamMemberService;
 		}
 		public override string GenerateContent()
 		{
@@ -60,13 +66,10 @@ namespace BusinessLogicLayer.PDF_generation
 			sb.Append(GenerateTimeSpanInDaysString("Projekt je kasnio: ", SelectedProject.GetProjectDelay()));
 
 			sb.Append(GenerateLabelValuePairString("Budžet: ", SelectedProject.Budget.ToString()));
-			
+
 			decimal expenses;
-			using (var taskRepository = new TaskRepository())
-			{
-				var taskService = new TaskService(taskRepository);
-				expenses = taskService.GetTaskExpensesSumByProjectId(SelectedProject.Id);
-			}
+			expenses = _taskService.GetTaskExpensesSumByProjectId(SelectedProject.Id);
+
 			sb.Append(GenerateLabelValuePairString("Troškovi: ", expenses.ToString()));
 
 			decimal difference = (decimal)(SelectedProject.Budget - expenses);
@@ -83,7 +86,7 @@ namespace BusinessLogicLayer.PDF_generation
 
 			if (!string.IsNullOrEmpty(value))
 			{
-				labelValuePair= $"<span><b>{label}</b>{value}</span><br>";
+				labelValuePair = $"<span><b>{label}</b>{value}</span><br>";
 			}
 			return labelValuePair;
 		}
@@ -129,13 +132,8 @@ namespace BusinessLogicLayer.PDF_generation
 		}
 		private string GenerateTeamMembersTable()
 		{
-			List<TeamMember> teamMembers;
+			List<TeamMember> teamMembers = _teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
 
-            using (var teamMemberRepository = new TeamMemberRepository()) 
-			{
-				var teamMemberService = new TeamMemberService(teamMemberRepository);
-				teamMembers = teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
-			}
 			StringBuilder sb = new StringBuilder();
 
 			sb.Append("<div class=\"text-center\"><b>Projektni tim</b> </div>");
@@ -158,13 +156,7 @@ namespace BusinessLogicLayer.PDF_generation
 
 		private string GenerateTaskReport()
 		{
-			List<Task> tasks;
-			using (var taskRepository = new TaskRepository())
-			{
-				var taskService = new TaskService(taskRepository);
-				tasks = taskService.GetTasksByProjectId(SelectedProject.Id);
-			}
-
+			List<Task> tasks = _taskService.GetTasksByProjectId(SelectedProject.Id);
 
 			StringBuilder sb = new StringBuilder();
 
@@ -194,13 +186,13 @@ namespace BusinessLogicLayer.PDF_generation
 
 			if (task.StartTime != null)
 				sb.Append(GenerateLabelValuePairString("Vrijeme početka: ", task.StartTime.ToString()));
-			
+
 			if (task.FinishTime != null)
 				sb.Append(GenerateLabelValuePairString("Vrijeme završetka: ", task.FinishTime.ToString()));
 
 			if (task.StartTime != null && task.FinishTime != null)
 				sb.Append(GenerateLabelValuePairString("Zadatak je trajao: ", $"{GetTimeSpanString(task.GetTaskDuration().Value)}"));
-			
+
 			var taskDelay = task.GetTaskDelay();
 			if (taskDelay != null && taskDelay.Value.TotalHours > 0)
 				sb.Append(GenerateLabelValuePairString("Zadatak je kasnio: ", $"{GetTimeSpanString(taskDelay.Value)}"));
@@ -210,8 +202,9 @@ namespace BusinessLogicLayer.PDF_generation
 			return sb.ToString();
 		}
 
-		private string GenerateAssigneeList(Task task) {
-			
+		private string GenerateAssigneeList(Task task)
+		{
+
 			StringBuilder sb = new StringBuilder();
 
 			sb.Append($"<br><b>Sudionici: </b><br>");

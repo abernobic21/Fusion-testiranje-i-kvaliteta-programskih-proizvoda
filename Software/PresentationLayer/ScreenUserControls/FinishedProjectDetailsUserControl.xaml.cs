@@ -41,8 +41,16 @@ namespace PresentationLayer.ScreenUserControls {
             string selectedPath = GetSavePath();
 
             if (selectedPath != null) {
-                PdfGenerator pdfGenerator = new PdfGenerator(new ProjectReportPdfContentGenerator(SelectedProject));
-                pdfGenerator.GeneratePdf(selectedPath);
+                using(var teamMemberRepository = new TeamMemberRepository())
+                using(var taskRepository = new TaskRepository())
+                {
+                    var teamMemberService = new TeamMemberService(teamMemberRepository);
+                    var taskService = new TaskService(taskRepository);
+                    var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(SelectedProject, taskService, teamMemberService);
+					PdfGenerator pdfGenerator = new PdfGenerator(projectReportPdfContentGenerator);
+					pdfGenerator.GeneratePdf(selectedPath);
+				}
+
             }
         }
 
