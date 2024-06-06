@@ -1,4 +1,6 @@
-﻿using DataAccessLayer.EntitiyRepositories;
+﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
 using System;
@@ -14,12 +16,14 @@ namespace BusinessLogic.UnitTests.Services {
         [Fact]
         public void AddProject_GivenProjectWithValidData_ReturnsOneAffectedRows() {
             //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
             Project newProject = new Project();
-            var repo = A.Fake<IProjectRepository>();
-            A.CallTo(() => repo.Add(newProject)).Returns(1);
+            A.CallTo(() => projectRepository.Add(newProject)).Returns(1);
+
+            var projectService = new ProjectService(projectRepository);
 
             //Act
-            var numberOfAffectedRows = repo.Add(newProject);
+            var numberOfAffectedRows = projectService.AddProject(newProject);
 
             //Assert
             Assert.Equal(1, numberOfAffectedRows);
@@ -28,15 +32,73 @@ namespace BusinessLogic.UnitTests.Services {
         [Fact]
         public void AddProject_GivenProjectWithInvalidData_ReturnsZeroAffectedRows() {
             //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
             Project newProject = new Project();
-            var repo = A.Fake<IProjectRepository>();
-            A.CallTo(() => repo.Add(newProject)).Returns(0);
+            A.CallTo(() => projectRepository.Add(newProject)).Returns(0);
+
+            var projectService = new ProjectService(projectRepository);
 
             //Act
-            var numberOfAffectedRows = repo.Add(newProject);
+            var numberOfAffectedRows = projectService.AddProject(newProject);
 
             //Assert
             Assert.Equal(0, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void GetProjectsByUserId_GivenUserIdWithProjects_ReturnsUserProjects() { 
+            //Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var project1 = new Project { Id = 1 };
+            var project2 = new Project { Id = 2 };
+            var projects = new List<Project> { project1, project2 };
+            A.CallTo(() => projectRepository.GetProjectsByUserId(1)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //Act
+            var result = projectService.GetProjectsByUserId(1);
+
+
+            //Assert
+            Action[] actions = {
+                () => Assert.Contains(project1, result),
+                () => Assert.Contains(project2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetProjectsByUserId_GivenIdOfUserWithoutProjects_ReturnsEmptyList() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            A.CallTo(() => projectRepository.GetProjectsByUserId(1)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //	Act
+            var result = projectService.GetProjectsByUserId(1);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetProjectsByUserId_GivenInvalidId_ReturnsEmptyList() {
+            // Arrange
+            var projectRepository = A.Fake<IProjectRepository>();
+            var projects = new List<Project>();
+            A.CallTo(() => projectRepository.GetProjectsByUserId(0)).Returns(projects.AsQueryable());
+
+            var projectService = new ProjectService(projectRepository);
+
+            //	Act
+            var result = projectService.GetProjectsByUserId(0);
+
+            // Assert
+            Assert.Empty(result);
         }
     }
 }
