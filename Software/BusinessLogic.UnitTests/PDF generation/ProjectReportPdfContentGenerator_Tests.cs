@@ -180,6 +180,43 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			// Assert
 			Assert.Equal("", result);
 		}
+
+		[Fact]
+		public void FormatDate_GivenValidDate_ReturnsToShortDateString()
+		{
+			// Arrange
+			var formatDate = GetPrivateMethod("FormatDate");
+
+			DateTime date = new DateTime(2000, 1, 1);
+			var parameters = new object[] { date };
+
+			string expectedResult = date.ToShortDateString();
+
+			// Act
+			string result = (string)formatDate.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Equal(expectedResult, result);
+		}
+
+
+		[Fact]
+		public void FormatDate_GivenNullDate_ReturnsEmptyString()
+		{
+			// Arrange
+			var formatDate = GetPrivateMethod("FormatDate");
+
+			DateTime? date = null;
+			var parameters = new object[] { date };
+
+			// Act
+			string result = (string)formatDate.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Equal("", result);
+		}
+
+
 		private 
 			ProjectReportPdfContentGenerator CreateBasicProjectReportPdfContentGenerator()
 		{
