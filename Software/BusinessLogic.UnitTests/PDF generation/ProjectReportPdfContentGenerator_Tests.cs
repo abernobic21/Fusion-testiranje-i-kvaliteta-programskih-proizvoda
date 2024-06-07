@@ -3,7 +3,9 @@ using BusinessLogicLayer.ServiceInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Security.Cryptography;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.PDF_generation
@@ -390,8 +392,60 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Contains("<b>Razlika: </b><span class=\"green-text\">", result);
 		}
 
+		[Fact]
+		public void GenerateTeamMembersTable_SelectedProjectHasTeamMember_ReturnsStringTableWithTeamMembers()
+		{
+			// Arrange
+			var projectId = 1; 
+			var teamMembers = new List<TeamMember>
+			{
+				new TeamMember { User = new User { Username = "Test1" }, ProjectRole = new ProjectRole { Name = "Voditelj" } },
+				new TeamMember { User = new User { Username = "Test2" }, ProjectRole = new ProjectRole { Name = "Član" } }
 
+			};
 
+			var teamMemberService = A.Fake<ITeamMemberService>();
+			A.CallTo(() => teamMemberService.GetTeamMembersByProjectId(projectId)).Returns(teamMembers);
+
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(new Project{Id=projectId}, A.Fake<ITaskService>(), teamMemberService);
+
+			var generateTeamMembersTable = GetPrivateMethod("GenerateTeamMembersTable");
+			var parameters = new object[] { };
+
+			string expectedResult = "<div class=\"text-center\"><b>Projektni tim</b> </div><br>" +
+									"<table class=\"horizontal-center\"> <tbody>" +
+									"<tr> <td> Test1 </td> <td> Voditelj </td> </tr>" +
+									"<tr> <td> Test2 </td> <td> Član </td> </tr>" +
+									"</tbody> </table>";
+
+			// Act
+			string result = (string)generateTeamMembersTable.Invoke(projectReportPdfContentGenerator, parameters);
+
+			// Assert
+			Assert.Equal(expectedResult, result);
+		}
+
+		[Fact]
+		public void GenerateTeamMembersTable_SelectedProjectHasNoTeamMember_ReturnsEmptyString()
+		{
+			// Arrange
+			var projectId = 1;
+			var teamMembers = new List<TeamMember>();
+
+			var teamMemberService = A.Fake<ITeamMemberService>();
+			A.CallTo(() => teamMemberService.GetTeamMembersByProjectId(projectId)).Returns(teamMembers);
+
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(new Project { Id = projectId }, A.Fake<ITaskService>(), teamMemberService);
+
+			var generateTeamMembersTable = GetPrivateMethod("GenerateTeamMembersTable");
+			var parameters = new object[] { };
+
+			// Act
+			string result = (string)generateTeamMembersTable.Invoke(projectReportPdfContentGenerator, parameters);
+
+			// Assert
+			Assert.Equal("", result);
+		}
 
 
 		private ProjectReportPdfContentGenerator CreateBasicProjectReportPdfContentGenerator()

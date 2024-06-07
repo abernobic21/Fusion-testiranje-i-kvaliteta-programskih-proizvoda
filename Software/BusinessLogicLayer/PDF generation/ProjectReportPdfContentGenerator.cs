@@ -134,6 +134,11 @@ namespace BusinessLogicLayer.PDF_generation
 		{
 			List<TeamMember> teamMembers = _teamMemberService.GetTeamMembersByProjectId(SelectedProject.Id);
 
+			if (teamMembers.Count == 0)
+			{
+				return "";
+			}
+
 			StringBuilder sb = new StringBuilder();
 
 			sb.Append("<div class=\"text-center\"><b>Projektni tim</b> </div>");
