@@ -252,8 +252,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			};
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(300);
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
 			var parameters = new object[] { };
@@ -291,8 +290,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			};
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(300);
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
 			var parameters = new object[] { };
@@ -325,8 +323,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			};
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(200);
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
 			var parameters = new object[] { };
@@ -352,8 +349,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			};
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(100);
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
 			var parameters = new object[] { };
@@ -379,8 +375,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			};
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(100);
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
 			var parameters = new object[] { };
@@ -406,7 +401,6 @@ namespace BusinessLogic.UnitTests.PDF_generation
 
 			var teamMemberService = A.Fake<ITeamMemberService>();
 			A.CallTo(() => teamMemberService.GetTeamMembersByProjectId(projectId)).Returns(teamMembers);
-
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(new Project{Id=projectId}, A.Fake<ITaskService>(), teamMemberService);
 
 			var generateTeamMembersTable = GetPrivateMethod("GenerateTeamMembersTable");
@@ -434,7 +428,6 @@ namespace BusinessLogic.UnitTests.PDF_generation
 
 			var teamMemberService = A.Fake<ITeamMemberService>();
 			A.CallTo(() => teamMemberService.GetTeamMembersByProjectId(projectId)).Returns(teamMembers);
-
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(new Project { Id = projectId }, A.Fake<ITaskService>(), teamMemberService);
 
 			var generateTeamMembersTable = GetPrivateMethod("GenerateTeamMembersTable");
