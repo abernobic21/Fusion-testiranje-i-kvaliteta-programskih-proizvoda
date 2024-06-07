@@ -71,5 +71,27 @@ namespace BusinessLogic.UnitTests.Email_classes {
             // Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GenerateFooter_ReturnsExpectedFooterHtml() {
+            // Arrange
+            string expectedResult = "<footer>" +
+                                    "<br>" +
+                                    "<b>S poštovanjem, projektni vođa</b>" +
+                                    "<br><br>" +
+                                    "</footer>";
+
+            var method = typeof(ProjectTeamEmailContentGenerator).GetMethod(
+                "GenerateFooter",
+                BindingFlags.NonPublic | BindingFlags.Instance
+            );
+            var emailContentGenerator = new ProjectTeamEmailContentGenerator("Test Project");
+
+            // Act
+            var result = (string)method.Invoke(emailContentGenerator, null);
+
+            // Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }
