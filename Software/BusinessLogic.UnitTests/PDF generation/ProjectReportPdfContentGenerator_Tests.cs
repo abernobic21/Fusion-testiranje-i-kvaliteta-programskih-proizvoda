@@ -440,6 +440,108 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Equal("", result);
 		}
 
+		[Fact]
+		public void GenerateTaskDetails_GivenTaskHasOnlyNeccesaryData_ReturnsStringDescribingTask()
+		{
+			// Arrange
+			var task = CreateTestTask();
+
+			var generateTaskDetails = GetPrivateMethod("GenerateTaskDetails");
+			var parameters = new object[] { task};
+
+			string expectedResult = "<span><b>Naziv: </b>Test</span><br>" +
+									"<span><b>Opis: </b>test</span><br>" +
+									"<span><b>Prioritet: </b>Visoki</span><br>" +
+									"<span><b>Status: </b>U tijeku</span><br>" +
+									"<span><b>Rok: </b>1.1.2024. 0:00:00</span><br>";
+
+			// Act
+			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Equal(expectedResult, result);
+		}
+		[Fact]
+		public void GenerateTaskDetails_GivenTaskHasStartTime_ReturnsStringContainingStartTime()
+		{
+			// Arrange
+			var task = CreateTestTask();
+			task.StartTime = new DateTime(2024, 1, 1);
+
+			var generateTaskDetails = GetPrivateMethod("GenerateTaskDetails");
+			var parameters = new object[] { task };
+
+			// Act
+			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Contains("<span><b>Vrijeme početka: </b>1.1.2024. 0:00:00</span><br>", result);
+		}
+
+		[Fact]
+		public void GenerateTaskDetails_GivenTaskHasFinishTime_ReturnsStringContainingFinishTime()
+		{
+			// Arrange
+			var task = CreateTestTask();
+			task.FinishTime = new DateTime(2024, 1, 1);
+
+			var generateTaskDetails = GetPrivateMethod("GenerateTaskDetails");
+			var parameters = new object[] { task };
+
+			// Act
+			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Contains("<span><b>Vrijeme završetka: </b>1.1.2024. 0:00:00</span><br>", result);
+		}
+
+		[Fact]
+		public void GenerateTaskDetails_GivenTaskHasFinishTimeAndStartTime_ReturnsStringContainingProjectDuration()
+		{
+			// Arrange
+			var task = CreateTestTask();
+			task.StartTime = new DateTime(2024, 1, 1);
+			task.FinishTime = new DateTime(2024, 1, 3);
+
+			var generateTaskDetails = GetPrivateMethod("GenerateTaskDetails");
+			var parameters = new object[] { task };
+
+			// Act
+			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Contains("<span><b>Zadatak je trajao: </b>2 dana, 0h, 0min, 0s</span><br>", result);
+		}
+
+		[Fact]
+		public void GenerateTaskDetails_GivenTaskWasFinishedAfterDeadline_ReturnsStringContainingDelayTime()
+		{
+			// Arrange
+			var task = CreateTestTask();
+			task.FinishTime = new DateTime(2024, 1, 3);
+
+			var generateTaskDetails = GetPrivateMethod("GenerateTaskDetails");
+			var parameters = new object[] { task };
+
+			// Act
+			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Contains("<span><b>Zadatak je kasnio: </b>2 dana, 0h, 0min, 0s</span><br>", result);
+		}
+
+		private Task CreateTestTask()
+		{
+			return new Task
+			{
+				Name = "Test",
+				Description = "test",
+				TaskPriority = new TaskPriority { Name = "Visoki" },
+				TaskStatus = new TaskStatus { Name = "U tijeku" },
+				Deadline = new DateTime(2024, 1, 1)
+			};
+
+		}
 
 		private ProjectReportPdfContentGenerator CreateBasicProjectReportPdfContentGenerator()
 		{
@@ -455,12 +557,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			return projectReportPdfContentGenerator.GetType().GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Instance);
 		}
 
-		private ProjectReportPdfContentGenerator CreateProjectReportPdfContentGenerator(Project project)
-		{
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			return new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-		}
+
 
 
 	}
