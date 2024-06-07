@@ -15,12 +15,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateLabelValuePairString_GivenValidInput_ReturnsExpectedString()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project,taskService,teamMemberService);
-
-			var generateLabelValuePairString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateLabelValuePairString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateLabelValuePairString = GetPrivateMethod("GenerateLabelValuePairString");
 
 			string label = "Oznaka: ";
 			string value = "Vrijednost";
@@ -29,7 +24,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string expectedResult = "<span><b>Oznaka: </b>Vrijednost</span><br>";
 
 			// Act
-			string result = (string)generateLabelValuePairString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateLabelValuePairString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal(expectedResult, result);
@@ -43,17 +38,12 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateLabelValuePairString_GivenInvalidInput_ReturnsEmptyString(string label, string value, string expectedResult)
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateLabelValuePairString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateLabelValuePairString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateLabelValuePairString = GetPrivateMethod("GenerateLabelValuePairString");
 
 			var parameters = new object[] { label, value };
 
 			// Act
-			string result = (string)generateLabelValuePairString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateLabelValuePairString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal(expectedResult, result);
@@ -63,12 +53,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateDiffernceString_GivenDifferenceGreaterThanZero_ReturnsStringWithGreenTextClass()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateDiffernceString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateDiffernceString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateDiffernceString = GetPrivateMethod("GenerateDiffernceString");
 
 			decimal difference = 10;
 
@@ -77,7 +62,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string expectedResult = $"<b>Razlika: </b><span class=\"green-text\">{difference}</span><br>";
 
 			// Act
-			string result = (string)generateDiffernceString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateDiffernceString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal(expectedResult, result);
@@ -87,12 +72,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateDiffernceString_GivenDifferenceSmallerThanZero_ReturnsStringWithRedTextClass()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateDiffernceString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateDiffernceString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateDiffernceString = GetPrivateMethod("GenerateDiffernceString");
 
 			decimal difference = -10;
 
@@ -101,7 +81,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string expectedResult = $"<b>Razlika: </b><span class=\"red-text\">{difference}</span><br>";
 
 			// Act
-			string result = (string)generateDiffernceString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateDiffernceString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal(expectedResult, result);
@@ -111,12 +91,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateDiffernceString_GivenDifferenceEqualToZero_ReturnsStringWithoutTextClass()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateDiffernceString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateDiffernceString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateDiffernceString = GetPrivateMethod("GenerateDiffernceString");
 
 			decimal difference = 0;
 
@@ -125,7 +100,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string expectedResult = $"<b>Razlika: </b><span class=\"\">{difference}</span><br>";
 
 			// Act
-			string result = (string)generateDiffernceString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateDiffernceString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal(expectedResult, result);
@@ -135,12 +110,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateTimeSpanInDaysString_GivenValidInput_ReturnsExpectedString()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateTimeSpanInDaysString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateTimeSpanInDaysString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateTimeSpanInDaysString = GetPrivateMethod("GenerateTimeSpanInDaysString");
 
 			string label = "Trajanje: ";
 			TimeSpan? duration = new TimeSpan(10,0,0,0);
@@ -149,7 +119,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string expectedResult = $"<span><b>{label}</b>10 dana</span><br>";
 
 			// Act
-			string result = (string)generateTimeSpanInDaysString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateTimeSpanInDaysString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal(expectedResult, result);
@@ -162,19 +132,14 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateTimeSpanInDaysString_GivenDurationNotGreaterThanZero_ReturnsEmptyString( string durationString)
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateTimeSpanInDaysString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateTimeSpanInDaysString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateTimeSpanInDaysString = GetPrivateMethod("GenerateTimeSpanInDaysString");
 
 			string label = "Trajanje: ";
 			TimeSpan? duration = TimeSpan.Parse(durationString);
 			var parameters = new object[] { label, duration };
 
 			// Act
-			string result = (string)generateTimeSpanInDaysString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateTimeSpanInDaysString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal("", result);
@@ -185,19 +150,14 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateTimeSpanInDaysString_GivenNullDuration_ReturnsEmptyString()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateTimeSpanInDaysString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateTimeSpanInDaysString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateTimeSpanInDaysString = GetPrivateMethod("GenerateTimeSpanInDaysString");
 
 			string label = "Trajanje: ";
 			TimeSpan? duration = null;
 			var parameters = new object[] { label, duration };
 
 			// Act
-			string result = (string)generateTimeSpanInDaysString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateTimeSpanInDaysString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal("", result);
@@ -208,24 +168,32 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateTimeSpanInDaysString_GivenNullLabel_ReturnsEmptyString()
 		{
 			// Arrange
-			var project = new Project();
-			var taskService = A.Fake<ITaskService>();
-			var teamMemberService = A.Fake<ITeamMemberService>();
-			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
-
-			var generateTimeSpanInDaysString = projectReportPdfContentGenerator.GetType().GetMethod("GenerateTimeSpanInDaysString", BindingFlags.NonPublic | BindingFlags.Instance);
+			var generateTimeSpanInDaysString = GetPrivateMethod("GenerateTimeSpanInDaysString");
 
 			string label = null;
 			TimeSpan? duration = new TimeSpan(10, 0, 0, 0);
 			var parameters = new object[] { label, duration };
 
 			// Act
-			string result = (string)generateTimeSpanInDaysString.Invoke(projectReportPdfContentGenerator, parameters);
+			string result = (string)generateTimeSpanInDaysString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
 			Assert.Equal("", result);
 		}
+		private 
+			ProjectReportPdfContentGenerator CreateBasicProjectReportPdfContentGenerator()
+		{
+			var project = new Project();
+			var taskService = A.Fake<ITaskService>();
+			var teamMemberService = A.Fake<ITeamMemberService>();
+			return new ProjectReportPdfContentGenerator(project, taskService, teamMemberService);
+		}
 
+		private MethodInfo GetPrivateMethod(string methodName)
+		{
+			var projectReportPdfContentGenerator = CreateBasicProjectReportPdfContentGenerator();
+			return projectReportPdfContentGenerator.GetType().GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Instance);
+		}
 
 	}
 }
