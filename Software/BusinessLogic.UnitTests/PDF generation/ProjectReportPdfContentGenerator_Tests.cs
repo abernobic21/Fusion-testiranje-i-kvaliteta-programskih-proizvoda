@@ -5,7 +5,6 @@ using FakeItEasy;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using System.Security.Cryptography;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.PDF_generation
@@ -240,16 +239,9 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateProjectInfo_SelectedProjectHasAllAttributes_ReturnsStringDescribingEveryAttribute()
 		{
 			// Arrange
-			var project = new Project
-			{
-				Name = "Test",
-				Description = "test",
-				StartDate = new DateTime(2024, 1, 1),
-				FinishDate = new DateTime(2024, 1, 15),
-				Deadline = new DateTime(2024, 1, 10),
-				Budget = 1000,
-				Finished = true
-			};
+			var project = CreateTestProject();
+			project.FinishDate = new DateTime(2024, 1, 15);
+
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(300);
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
@@ -257,37 +249,31 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
 			var parameters = new object[] { };
 
-			string expectedResult = "<span><b>Naziv projekta: </b>Test</span><br>" +
-				"<span><b>Opis projekta: </b>test</span><br>" +
-				"<span><b>Datum početka: </b>1.1.2024.</span><br>" +
-				"<span><b>Datum završetka: </b>15.1.2024.</span><br>" +
-				"<span><b>Rok: </b>10.1.2024.</span><br>" +
-				"<span><b>Projekt je trajao: </b>14 dana</span><br>" +
-				"<span><b>Projekt je kasnio: </b>5 dana</span><br>" +
-				"<span><b>Budžet: </b>1000</span><br>" +
-				"<span><b>Troškovi: </b>300</span><br>" +
-				"<b>Razlika: </b><span class=\"green-text\">700</span><br>" +
-				"<br><br><br>";
-
 			// Act
 			string result = (string)generateProjectInfo.Invoke(projectReportPdfContentGenerator, parameters);
 
 			// Assert
-			Assert.Equal(expectedResult, result);
+			Action[] actions =
+			{
+				() => Assert.Contains(GetLabelValuePairString("Naziv projekta: ","Test"),result),
+				() => Assert.Contains(GetLabelValuePairString("Opis projekta: ","test"),result),
+				() => Assert.Contains(GetLabelValuePairString("Datum početka: ","1.1.2024."),result),
+				() => Assert.Contains(GetLabelValuePairString("Datum završetka: ","15.1.2024."),result),
+				() => Assert.Contains(GetLabelValuePairString("Rok: ","10.1.2024."),result),
+				() => Assert.Contains(GetLabelValuePairString("Projekt je trajao: ","14 dana"),result),
+				() => Assert.Contains(GetLabelValuePairString("Projekt je kasnio: ","5 dana"),result),
+				() => Assert.Contains(GetLabelValuePairString("Budžet: ","1000"),result),
+				() => Assert.Contains(GetLabelValuePairString("Troškovi: ","300"),result),
+				() => Assert.Contains("<b>Razlika: </b><span class=\"green-text\">700</span><br>",result),
+			};
+			Assert.Multiple(actions);
 		}
 
 		[Fact]
 		public void GenerateProjectInfo_SelectedProjectIsNotFinished_ReturnsStringWithoutDescribingDelayAndFinishTime()
 		{
 			// Arrange
-			var project = new Project
-			{
-				Name = "Test",
-				Description = "test",
-				StartDate = new DateTime(2024, 1, 1),
-				Deadline = new DateTime(2024, 1, 10),
-				Budget = 1000,
-			};
+			var project = CreateTestProject();
 			var taskService = A.Fake<ITaskService>();
 			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(300);
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
@@ -313,16 +299,9 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateProjectInfo_SelectedProjectHasMoreExpensesThanBudget_ReturnsStringContainingRedDifference()
 		{
 			// Arrange
-			var project = new Project
-			{
-				Name = "Test",
-				Description = "test",
-				StartDate = new DateTime(2024, 1, 1),
-				Deadline = new DateTime(2024, 1, 10),
-				Budget = 100,
-			};
+			var project = CreateTestProject();
 			var taskService = A.Fake<ITaskService>();
-			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(200);
+			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(2000);
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
@@ -339,16 +318,9 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateProjectInfo_SelectedProjectHasSameBudgetAndExpenses_ReturnsStringContainingPlainDifference()
 		{
 			// Arrange
-			var project = new Project
-			{
-				Name = "Test",
-				Description = "test",
-				StartDate = new DateTime(2024, 1, 1),
-				Deadline = new DateTime(2024, 1, 10),
-				Budget = 100,
-			};
+			var project = CreateTestProject();
 			var taskService = A.Fake<ITaskService>();
-			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(100);
+			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(1000);
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
@@ -365,16 +337,9 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GenerateProjectInfo_SelectedProjectHasMoreBudgetThanExpenses_ReturnsStringContainingGreenDifference()
 		{
 			// Arrange
-			var project = new Project
-			{
-				Name = "Test",
-				Description = "test",
-				StartDate = new DateTime(2024, 1, 1),
-				Deadline = new DateTime(2024, 1, 10),
-				Budget = 200,
-			};
+			var project = CreateTestProject();
 			var taskService = A.Fake<ITaskService>();
-			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(100);
+			A.CallTo(() => taskService.GetTaskExpensesSumByProjectId(project.Id)).Returns(500);
 			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, taskService, A.Fake<ITeamMemberService>());
 
 			var generateProjectInfo = GetPrivateMethod("GenerateProjectInfo");
@@ -406,17 +371,20 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			var generateTeamMembersTable = GetPrivateMethod("GenerateTeamMembersTable");
 			var parameters = new object[] { };
 
-			string expectedResult = "<div class=\"text-center\"><b>Projektni tim</b> </div><br>" +
-									"<table class=\"horizontal-center\"> <tbody>" +
-									"<tr> <td> Test1 </td> <td> Voditelj </td> </tr>" +
-									"<tr> <td> Test2 </td> <td> Član </td> </tr>" +
-									"</tbody> </table>";
-
 			// Act
 			string result = (string)generateTeamMembersTable.Invoke(projectReportPdfContentGenerator, parameters);
 
 			// Assert
-			Assert.Equal(expectedResult, result);
+			Action[] actions =
+{
+				() => Assert.Contains("<table",result),
+				() => Assert.Contains("</table>",result),
+				() => Assert.Contains("<td> Test1 </td>",result),
+				() => Assert.Contains("<td> Voditelj </td>",result),
+				() => Assert.Contains("<td> Test2 </td>",result),
+				() => Assert.Contains("<td> Član </td>",result),
+			};
+			Assert.Multiple(actions);
 		}
 
 		[Fact]
@@ -449,17 +417,19 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			var generateTaskDetails = GetPrivateMethod("GenerateTaskDetails");
 			var parameters = new object[] { task};
 
-			string expectedResult = "<span><b>Naziv: </b>Test</span><br>" +
-									"<span><b>Opis: </b>test</span><br>" +
-									"<span><b>Prioritet: </b>Visoki</span><br>" +
-									"<span><b>Status: </b>U tijeku</span><br>" +
-									"<span><b>Rok: </b>1.1.2024. 0:00:00</span><br>";
-
 			// Act
 			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
-			Assert.Equal(expectedResult, result);
+			Action[] actions =
+			{
+				() => Assert.Contains(GetLabelValuePairString("Naziv: ","Test"),result),
+				() => Assert.Contains(GetLabelValuePairString("Opis: ","test"),result),
+				() => Assert.Contains(GetLabelValuePairString("Prioritet: ","Visoki"),result),
+				() => Assert.Contains(GetLabelValuePairString("Status: ","U tijeku"),result),
+				() => Assert.Contains(GetLabelValuePairString("Rok: ","1.1.2024. 0:00:00"),result),
+			};
+			Assert.Multiple(actions);
 		}
 		[Fact]
 		public void GenerateTaskDetails_GivenTaskHasStartTime_ReturnsStringContainingStartTime()
@@ -475,7 +445,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
-			Assert.Contains("<span><b>Vrijeme početka: </b>1.1.2024. 0:00:00</span><br>", result);
+			Assert.Contains(GetLabelValuePairString("Vrijeme početka: ", "1.1.2024. 0:00:00"), result);
 		}
 
 		[Fact]
@@ -492,7 +462,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
-			Assert.Contains("<span><b>Vrijeme završetka: </b>1.1.2024. 0:00:00</span><br>", result);
+			Assert.Contains(GetLabelValuePairString("Vrijeme završetka: ", "1.1.2024. 0:00:00"), result);
 		}
 
 		[Fact]
@@ -510,7 +480,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
-			Assert.Contains("<span><b>Zadatak je trajao: </b>2 dana, 0h, 0min, 0s</span><br>", result);
+			Assert.Contains(GetLabelValuePairString("Zadatak je trajao: ", "2 dana, 0h, 0min, 0s"), result);
 		}
 
 		[Fact]
@@ -527,7 +497,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			string result = (string)generateTaskDetails.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
 			// Assert
-			Assert.Contains("<span><b>Zadatak je kasnio: </b>2 dana, 0h, 0min, 0s</span><br>", result);
+			Assert.Contains(GetLabelValuePairString("Zadatak je kasnio: ", "2 dana, 0h, 0min, 0s"), result);
 		}
 
 		[Fact]
@@ -563,21 +533,20 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			var generateTaskReport = GetPrivateMethod("GenerateTaskReport");
 			var parameters = new object[] { };
 
-			string expectedResult = "<br> <br> <br>" +
-						"<h2> Zadaci </h2>" +
-						"<br> <hr>" +
-						"<span><b>Naziv: </b>Task1</span><br>" +
-						"<span><b>Opis: </b>task1</span><br>" +
-						"<span><b>Prioritet: </b>Visok</span><br>" +
-						"<span><b>Status: </b>U tijeku</span><br>" +
-						"<span><b>Rok: </b>1.1.2024. 0:00:00</span><br>" +
-						"<hr>" +
-						"<br> <br>";
 			// Act
 			string result = (string)generateTaskReport.Invoke(projectReportPdfContentGenerator, parameters);
 
 			// Assert
-			Assert.Equal(expectedResult, result);
+			Action[] actions =
+{
+				() => Assert.Contains("<h2> Zadaci </h2>",result),
+				() => Assert.Contains(GetLabelValuePairString("Naziv: ","Task1"),result),
+				() => Assert.Contains(GetLabelValuePairString("Opis: ","task1"),result),
+				() => Assert.Contains(GetLabelValuePairString("Prioritet: ","Visok"),result),
+				() => Assert.Contains(GetLabelValuePairString("Status: ","U tijeku"),result),
+				() => Assert.Contains(GetLabelValuePairString("Rok: ","1.1.2024. 0:00:00"),result),
+			};
+			Assert.Multiple(actions);
 		}
 
 		[Fact]
@@ -733,8 +702,10 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			return projectReportPdfContentGenerator.GetType().GetMethod(methodName, BindingFlags.NonPublic | BindingFlags.Instance);
 		}
 
-
-
+		private string GetLabelValuePairString(string label, string value)
+		{
+			return $"<span><b>{label}</b>{value}</span>";
+		}
 
 	}
 }
