@@ -5,6 +5,7 @@ using FakeItEasy;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using System.Security.Cryptography;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.PDF_generation
@@ -579,6 +580,40 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Equal(expectedResult, result);
 		}
 
+		[Fact]
+		public void GenerateAssigneeList_TaskHasNoAssignees_ReturnsEmptyString()
+		{
+			// Arrange
+			var task = new Task();
+			var generateAssigneeList = GetPrivateMethod("GenerateAssigneeList");
+			var parameters = new object[] { task};
+
+			// Act
+			string result = (string)generateAssigneeList.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Equal("", result);
+		}
+
+		[Fact]
+		public void GenerateAssigneeList_TaskHasAssignees_ReturnsStringWithAssigneeNames()
+		{
+			// Arrange
+			var assignees = new List<Assignee> { 
+				new Assignee { TeamMember = new TeamMember { User = new User { Username = "Test1" } } },
+				new Assignee { TeamMember = new TeamMember { User = new User { Username = "Test2" } } }
+				};
+			var task = new Task { Assignees=assignees};
+			var generateAssigneeList = GetPrivateMethod("GenerateAssigneeList");
+			var parameters = new object[] { task };
+
+			string expectedResult = "<br><b>Sudionici: </b><br>" + "Test1<br>" + "Test2<br>";
+			// Act
+			string result = (string)generateAssigneeList.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Equal(expectedResult, result);
+		}
 
 
 

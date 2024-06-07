@@ -163,6 +163,11 @@ namespace BusinessLogicLayer.PDF_generation
 		{
 			List<Task> tasks = _taskService.GetTasksByProjectId(SelectedProject.Id);
 
+			if(tasks.Count == 0)
+			{
+				return string.Empty;
+			}
+
 			StringBuilder sb = new StringBuilder();
 
 			sb.Append("<br> <br> <br>");
@@ -209,9 +214,12 @@ namespace BusinessLogicLayer.PDF_generation
 
 		private string GenerateAssigneeList(Task task)
 		{
+			if(task.Assignees.Count==0)
+			{
+				return string.Empty;
+			}
 
 			StringBuilder sb = new StringBuilder();
-
 			sb.Append($"<br><b>Sudionici: </b><br>");
 
 			foreach (Assignee assignee in task.Assignees)
