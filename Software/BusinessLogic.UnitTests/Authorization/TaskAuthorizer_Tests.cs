@@ -59,12 +59,12 @@ namespace BusinessLogic.UnitTests.Authorization
 			//Arrange
 			int userId = 1;
 			int taskId = 99;
-
-			LogIn();
-			var assigneeService = A.Fake<IAssigneeService>();
+            
+            var assigneeService = A.Fake<IAssigneeService>();
 			A.CallTo(() => assigneeService.GetAssignee(taskId, userId)).Returns(null);
+            LogIn();
 
-			var taskAuthorizer = new TaskAuthorizer(assigneeService);
+            var taskAuthorizer = new TaskAuthorizer(assigneeService);
 
 			//Act
 			bool result = taskAuthorizer.CheckIfUserIsAssignee(taskId);
