@@ -84,7 +84,7 @@ namespace BusinessLogicLayer.PDF_generation
 		{
 			string labelValuePair = "";
 
-			if (!string.IsNullOrEmpty(value))
+			if (!string.IsNullOrEmpty(value) && !string.IsNullOrEmpty(label))
 			{
 				labelValuePair = $"<span><b>{label}</b>{value}</span><br>";
 			}
