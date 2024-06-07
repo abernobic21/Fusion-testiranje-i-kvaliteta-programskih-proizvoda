@@ -30,8 +30,7 @@ namespace PresentationLayer.SupportUserControls {
         public ProjectDetailsTasksUserControl(Project selectedProject) {
             InitializeComponent();
             SelectedProject = selectedProject;
-            ProjectAuthorizer.SetProjectRole(selectedProject.Id);
-
+            SetProjectRole();
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e) {
@@ -42,6 +41,14 @@ namespace PresentationLayer.SupportUserControls {
             }
             LoadTaskData();
         }
+
+        private void SetProjectRole() {
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                ProjectAuthorizer.SetProjectRole(SelectedProject.Id, teamMemberService);
+            }
+        }
+
         private void LoadTaskData() {
             using (var taskStatusRepository = new TaskStatusRepository()) {
                 var taskStatusService = new TaskStatusService(taskStatusRepository);

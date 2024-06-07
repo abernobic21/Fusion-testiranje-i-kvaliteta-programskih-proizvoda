@@ -22,8 +22,15 @@ namespace PresentationLayer.ScreenUserControls {
         public ProjectDetailsUserControl(Project selectedProject) {
             InitializeComponent();
             SelectedProject = selectedProject;
-            ProjectAuthorizer.SetProjectRole(selectedProject.Id);
+            SetProjectRole();
             tasksControl.Content = new ProjectDetailsTasksUserControl(selectedProject);
+        }
+
+        private void SetProjectRole() {
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                var teamMemberService = new TeamMemberService(teamMemberRepository);
+                ProjectAuthorizer.SetProjectRole(SelectedProject.Id, teamMemberService);
+            }
         }
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e)
