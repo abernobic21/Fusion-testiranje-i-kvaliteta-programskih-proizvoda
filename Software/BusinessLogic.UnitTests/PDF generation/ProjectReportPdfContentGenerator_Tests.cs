@@ -216,6 +216,24 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Equal("", result);
 		}
 
+		[Fact]
+		public void GetTimeSpanString_GivenValidTimeSpan_ReturnsExpectedString()
+		{
+			// Arrange
+			var getTimeSpanString = GetPrivateMethod("GetTimeSpanString");
+
+			TimeSpan duration = new TimeSpan(10,10,10,10);
+			var parameters = new object[] { duration };
+
+			string expectedResult = "10 dana, 10h, 10min, 10s";
+
+			// Act
+			string result = (string)getTimeSpanString.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Assert.Equal(expectedResult, result);
+		}
+
 
 		private 
 			ProjectReportPdfContentGenerator CreateBasicProjectReportPdfContentGenerator()
