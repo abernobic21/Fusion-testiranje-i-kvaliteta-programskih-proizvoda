@@ -61,5 +61,31 @@ namespace BusinessLogic.UnitTests.Authorization {
             // Assert
             Assert.Null(ProjectAuthorizer.UsersProjectRole);
         }
+
+        [Fact]
+        public void ResetProjectRole_GivenThereIsProjectRole_ProjectRoleIsNull() {
+            //Arrange
+            ProjectRole projectRole = new ProjectRole { Id = 1 };
+            ProjectAuthorizer.UsersProjectRole = projectRole;
+
+            //Act
+            ProjectAuthorizer.ResetProjectRole();
+
+            //Assert
+            Assert.Null(ProjectAuthorizer.UsersProjectRole);
+        }
+
+        [Fact]
+        public void ResetProjectRole_GivenProjectRoleIsNull_ProjectRoleIsNull() {
+            //Arrange
+            ProjectAuthorizer.UsersProjectRole = null;
+
+            //Act
+            ProjectAuthorizer.ResetProjectRole();
+
+            //Assert
+            Assert.Null(ProjectAuthorizer.UsersProjectRole);
+        }
+
     }
 }
