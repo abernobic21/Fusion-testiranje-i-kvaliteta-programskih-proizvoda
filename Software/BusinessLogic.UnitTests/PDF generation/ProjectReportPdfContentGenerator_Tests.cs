@@ -635,6 +635,65 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Multiple(actions);
 		}
 
+		[Fact]
+		public void GenerateHeader_ReturnsStringContainingHeaderTags()
+		{
+			// Arrange
+			var generateHeader = GetPrivateMethod("GenerateHeader");
+			var parameters = new object[] { };
+			// Act
+			string result = (string)generateHeader.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Action[] actions =
+			{
+				() => Assert.Contains("<header>",result),
+				() => Assert.Contains("</header>",result),
+
+			};
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GenerateFooter_ReturnsStringContainingFooterTags()
+		{
+			// Arrange
+			var generateFooter = GetPrivateMethod("GenerateFooter");
+			var parameters = new object[] { };
+			// Act
+			string result = (string)generateFooter.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
+
+			// Assert
+			Action[] actions =
+			{
+				() => Assert.Contains("<footer>",result),
+				() => Assert.Contains("</footer>",result),
+
+			};
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GenerateContent_ReturnsStringContainingHtmlTags()
+		{
+			// Arrange
+			var project = CreateTestProject();
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(project, A.Fake<ITaskService>(), A.Fake<ITeamMemberService>() );
+			// Act
+			string result = projectReportPdfContentGenerator.GenerateContent();
+
+			// Assert
+			Action[] actions =
+			{
+				() => Assert.Contains("<html",result),
+				() => Assert.Contains("</html>",result),
+
+			};
+			Assert.Multiple(actions);
+		}
+
+
+
 		private Task CreateTestTask()
 		{
 			return new Task
@@ -646,6 +705,18 @@ namespace BusinessLogic.UnitTests.PDF_generation
 				Deadline = new DateTime(2024, 1, 1)
 			};
 
+		}
+
+		private Project CreateTestProject()
+		{
+			return new Project
+			{
+				Name = "Test",
+				Description = "test",
+				StartDate = new DateTime(2024, 1, 1),
+				Deadline = new DateTime(2024, 1, 10),
+				Budget = 1000
+			};
 		}
 
 		private ProjectReportPdfContentGenerator CreateBasicProjectReportPdfContentGenerator()
