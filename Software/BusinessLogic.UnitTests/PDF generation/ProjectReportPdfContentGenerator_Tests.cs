@@ -615,7 +615,25 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			Assert.Equal(expectedResult, result);
 		}
 
+		[Fact]
+		
+		public void GenerateCssStyle_ReturnsStringContainingStyleTags()
+		{   
+			// Arrange
+			var generateCssStyle = GetPrivateMethod("GenerateCssStyle");
+			var parameters = new object[] {};
+			// Act
+			string result = (string)generateCssStyle.Invoke(CreateBasicProjectReportPdfContentGenerator(), parameters);
 
+			// Assert
+			Action[] actions =
+			{
+				() => Assert.Contains("<style>",result),
+				() => Assert.Contains("</style>",result),
+
+			};
+			Assert.Multiple(actions);
+		}
 
 		private Task CreateTestTask()
 		{
