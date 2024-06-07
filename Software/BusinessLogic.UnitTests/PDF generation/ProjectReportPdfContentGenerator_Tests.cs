@@ -5,7 +5,6 @@ using FakeItEasy;
 using System;
 using System.Collections.Generic;
 using System.Reflection;
-using System.Security.Cryptography;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.PDF_generation
@@ -529,6 +528,59 @@ namespace BusinessLogic.UnitTests.PDF_generation
 			// Assert
 			Assert.Contains("<span><b>Zadatak je kasnio: </b>2 dana, 0h, 0min, 0s</span><br>", result);
 		}
+
+		[Fact]
+		public void GenerateTaskReport_NoTasksInProject_ReturnsEmptyString()
+		{
+			// Arrange
+			var tasks = new List<Task>();
+			var taskService = A.Fake<ITaskService>();
+			A.CallTo(() => taskService.GetTasksByProjectId(1)).Returns(tasks);
+
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(new Project { Id = 1 }, taskService, A.Fake<ITeamMemberService>());
+			
+			var generateTaskReport = GetPrivateMethod("GenerateTaskReport");
+			var parameters = new object[] { };
+			// Act
+			string result = (string)generateTaskReport.Invoke(projectReportPdfContentGenerator, parameters);
+
+			// Assert
+			Assert.Equal("", result);
+		}
+
+		[Fact]
+		public void GenerateTaskReport_ProjectHasTasks_ReturnsStringWithTaskDetails()
+		{
+			// Arrange
+			var task1 = new Task { Name = "Task1", Description = "task1", Deadline = new DateTime(2024, 1, 1), TaskPriority = new TaskPriority { Name = "Visok" }, TaskStatus = new TaskStatus { Name = "U tijeku" } };
+			var tasks = new List<Task> { task1 };
+			var taskService = A.Fake<ITaskService>();
+			A.CallTo(() => taskService.GetTasksByProjectId(1)).Returns(tasks);
+
+			var projectReportPdfContentGenerator = new ProjectReportPdfContentGenerator(new Project { Id = 1 }, taskService, A.Fake<ITeamMemberService>());
+
+			var generateTaskReport = GetPrivateMethod("GenerateTaskReport");
+			var parameters = new object[] { };
+
+			string expectedResult = "<br> <br> <br>" +
+						"<h2> Zadaci </h2>" +
+						"<br> <hr>" +
+						"<span><b>Naziv: </b>Task1</span><br>" +
+						"<span><b>Opis: </b>task1</span><br>" +
+						"<span><b>Prioritet: </b>Visok</span><br>" +
+						"<span><b>Status: </b>U tijeku</span><br>" +
+						"<span><b>Rok: </b>1.1.2024. 0:00:00</span><br>" +
+						"<hr>" +
+						"<br> <br>";
+			// Act
+			string result = (string)generateTaskReport.Invoke(projectReportPdfContentGenerator, parameters);
+
+			// Assert
+			Assert.Equal(expectedResult, result);
+		}
+
+
+
 
 		private Task CreateTestTask()
 		{
