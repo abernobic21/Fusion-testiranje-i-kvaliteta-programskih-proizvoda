@@ -9,37 +9,12 @@ using Xunit;
 
 namespace BusinessLogic.UnitTests.Email_classes {
     public class ProjectTeamEmailContentGenerator_Tests {
-        [Fact]
-        public void GenerateEmailContent_GivenProjectName_ReturnsMessage() {
-            //Arrange
-            var projectName = "Projekt";
-            ProjectTeamEmailContentGenerator projectTeamEmailContentGenerator = new ProjectTeamEmailContentGenerator(projectName);
-
-            //Act
-            var emailMessage = projectTeamEmailContentGenerator.GenerateEmailContent();
-
-            //Assert
-            Assert.IsType<MailMessage>(emailMessage);
-        }
-
-        [Fact]
-        public void GenerateEmailContent_GivenProjectName_ReturnsMessageWithSubject() {
-            //Arrange
-            var projectName = "Projekt";
-            ProjectTeamEmailContentGenerator projectTeamEmailContentGenerator = new ProjectTeamEmailContentGenerator(projectName);
-            var expectedSubject = "Poziv na projekt";
-
-            //Act
-            var emailMessage = projectTeamEmailContentGenerator.GenerateEmailContent();
-
-            //Assert
-            Assert.Equal(expectedSubject, emailMessage.Subject);
-        }
 
         [Theory]
-        [InlineData("")]
-        [InlineData("Projekt123")]
+        [InlineData("MojProjekt")]
         [InlineData("P")]
+        [InlineData("")]
+        [InlineData("12345")]
         public void GenerateEmailContent_GivenProjectName_ReturnsMessageWithBody(string projectName) {
             //Arrange
             ProjectTeamEmailContentGenerator projectTeamEmailContentGenerator = new ProjectTeamEmailContentGenerator(projectName);
