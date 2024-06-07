@@ -87,5 +87,43 @@ namespace BusinessLogic.UnitTests.Authorization {
             Assert.Null(ProjectAuthorizer.UsersProjectRole);
         }
 
+        [Fact]
+        public void IsProjectLeader_GivenProjectRoleIsVoditelj_ReturnsTrue() {
+            //Arrange
+            ProjectRole projectRole = new ProjectRole { Id = 1, Name = "Voditelj" };
+            ProjectAuthorizer.UsersProjectRole = projectRole;
+
+            //Act
+            bool result = ProjectAuthorizer.IsProjectLeader();
+
+            //Assert
+            Assert.True(result);
+        }
+
+        [Fact]
+        public void IsProjectLeader_GivenProjectRoleIsNotVoditelj_ReturnsFalse() {
+            //Arrange
+            ProjectRole projectRole = new ProjectRole { Id = 1, Name = "Clan" };
+            ProjectAuthorizer.UsersProjectRole = projectRole;
+
+            //Act
+            bool result = ProjectAuthorizer.IsProjectLeader();
+
+            //Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void IsProjectLeader_GivenProjectRoleIsNull_ReturnsFalse() {
+            //Arrange
+            ProjectAuthorizer.UsersProjectRole = null;
+
+            //Act
+            bool result = ProjectAuthorizer.IsProjectLeader();
+
+            //Assert
+            Assert.False(result);
+        }
+
     }
 }
