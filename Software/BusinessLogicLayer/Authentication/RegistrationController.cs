@@ -39,10 +39,9 @@ namespace BusinessLogicLayer.Authentication
 
 			if (isUsernameAvailable && isEmailAvailable)
 			{
-				ConfirmationCode = ConfirmationCodeGenerator.GeneratedCode();
+				ConfirmationCode = ConfirmationCodeGenerator.GenerateCode();
 				SendEmail(user.Email);
 				return true;
-
 			}
 			else
 			{

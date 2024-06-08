@@ -9,7 +9,7 @@ namespace BusinessLogicLayer.Authentication {
         /// <summary>
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
-        public static string GeneratedCode() {
+        public static string GenerateCode() {
             string code = "";
 
             for (int i = 0; i < 6; i++) {
