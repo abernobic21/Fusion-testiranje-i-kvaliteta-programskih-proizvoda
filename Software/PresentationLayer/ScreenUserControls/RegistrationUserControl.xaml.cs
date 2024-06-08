@@ -2,6 +2,9 @@
 using BusinessLogicLayer.Authentication;
 using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.Exceptions;
+using BusinessLogicLayer.Services;
+using BusinessLogicLayer.Validation;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using System.Diagnostics;
@@ -17,40 +20,40 @@ namespace PresentationLayer.ScreenUserControls {
     /// </summary>
     public partial class RegistrationUserControl : UserControl
     {
-        private RegistrationController registrationUserControl;
+        private RegistrationController registrationUserController;
         private User user;
         public RegistrationUserControl()
         {
             InitializeComponent();
-            registrationUserControl = new RegistrationController(new Sha256PasswordEncrypter());
         }
 
-        private void btnRegister_Click(object sender, RoutedEventArgs e)
-        {
+        private void btnRegister_Click(object sender, RoutedEventArgs e) {
             bool isDataValid = ValidateData();
 
-            if(isDataValid)
-            {
+            if (isDataValid) {
                 spPrivacyPolicy.Visibility = Visibility.Collapsed;
-                user = new User()
-                {
+                user = new User() {
                     Username = txtUsername.Text,
                     Email = txtEmail.Text,
                     Password = txtPassword.Password
                 };
-                try
-                {
-                    if (registrationUserControl.BeginRegistration(user))
-                    {
-                        ChangeUIDisplay();
+                try {
+                    bool registrationBegin;
+                    using (var userRepository = new UserRepository()) {
+                        var userService = new UserService(userRepository);
+                        var userDataValidator = new UserDataValidator(userService);
+                        var passwordEncrypter = new Sha256PasswordEncrypter();
+
+                        registrationUserController = new RegistrationController(passwordEncrypter, userDataValidator);
+                        registrationBegin = registrationUserController.BeginRegistration(user);
                     }
-                    else
-                    {
+
+                    if (registrationBegin) {
+                        ChangeUIDisplay();
+                    } else {
                         ShowWarning("Korisničko ime ili email već postoje");
                     }
-                }
-                catch (EmailException ex)
-                {
+                } catch (EmailException ex) {
                     MessageBox.Show(ex.Info, "Greška", MessageBoxButton.OK, MessageBoxImage.Error);
                 }
 
@@ -131,7 +134,16 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void btnSubmitConfirmationCode_Click(object sender, RoutedEventArgs e)
         {
-            if(registrationUserControl.FinishRegistration(txtConfirmationCode.Text, user))
+            bool registrationFinished;
+            using (var userRepository = new UserRepository()) {
+                var userService = new UserService(userRepository);
+                var userDataValidator = new UserDataValidator(userService);
+                var passwordEncrypter = new Sha256PasswordEncrypter();
+
+                registrationUserController = new RegistrationController(passwordEncrypter, userDataValidator);
+                registrationFinished = registrationUserController.FinishRegistration(txtConfirmationCode.Text, user);
+            }
+            if (registrationFinished)
             {
                 LoginUserControl loginUserControl = new LoginUserControl();
                 MainWindow mainWindow = Window.GetWindow(this) as MainWindow;

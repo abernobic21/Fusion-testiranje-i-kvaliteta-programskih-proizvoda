@@ -167,6 +167,7 @@
     <Compile Include="Services\UserService.cs" />
     <Compile Include="Encrypting\Sha256PasswordEncrypter.cs" />
     <Compile Include="Authorization\TaskAuthorizer.cs" />
+    <Compile Include="ValidationInterfaces\IUserDataValidator.cs" />
     <Compile Include="Validation\RegexValidator.cs" />
     <Compile Include="Validation\UserDataValidator.cs" />
   </ItemGroup>

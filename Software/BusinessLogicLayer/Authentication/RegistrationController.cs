@@ -1,7 +1,9 @@
 ﻿using BusinessLogicLayer.Email_classes;
 using BusinessLogicLayer.Encrypting;
+using BusinessLogicLayer.ServiceInterfaces;
 using BusinessLogicLayer.Services;
 using BusinessLogicLayer.Validation;
+using BusinessLogicLayer.ValidationInterfaces;
 using DataAccessLayer.EntitiyRepositories;
 using EmailTest;
 using EntitiesLayer;
@@ -14,48 +16,35 @@ namespace BusinessLogicLayer.Authentication
 	/// </summary>
 	public class RegistrationController
 	{
-		private IPasswordEncrypter PasswordEncrypter;
-		private string ConfirmationCode;
-		public RegistrationController(IPasswordEncrypter passwordEncrypter)
+		private IPasswordEncrypter _passwordEncrypter;
+		private IUserDataValidator _userDataValidator;
+		private string _confirmationCode;
+		public RegistrationController(IPasswordEncrypter passwordEncrypter, IUserDataValidator userDataValidator)
 		{
-			PasswordEncrypter = passwordEncrypter;
+			_passwordEncrypter = passwordEncrypter;
+			_userDataValidator = userDataValidator;
 		}
 
 
-		public bool BeginRegistration(User user)
-		{
-			bool isUsernameAvailable;
-			bool isEmailAvailable;
+		public bool BeginRegistration(User user) {
 
-			using (var userRepository = new UserRepository())
-			{
-				var userService = new UserService(userRepository);
-				var userDataValidator = new UserDataValidator(userService);
+			bool isUsernameAvailable = _userDataValidator.CheckUsernameAvailability(user.Username);
+			bool isEmailAvailable = _userDataValidator.CheckEmailAvailability(user.Email);
 
-				isUsernameAvailable = userDataValidator.CheckUsernameAvailability(user.Username);
-				isEmailAvailable = userDataValidator.CheckEmailAvailability(user.Email);
-			}
-
-
-			if (isUsernameAvailable && isEmailAvailable)
-			{
-				ConfirmationCode = ConfirmationCodeGenerator.GenerateCode();
+			if (isUsernameAvailable && isEmailAvailable) {
+				_confirmationCode = ConfirmationCodeGenerator.GenerateCode();
 				SendEmail(user.Email);
 				return true;
-			}
-			else
-			{
+			} else {
 				return false;
 			}
-
 		}
-
 		public bool FinishRegistration(string code, User user)
 		{
-			if (code == ConfirmationCode)
+			if (code == _confirmationCode)
 			{
 				user.RegistrationDate = DateTime.Now;
-				user.Password = PasswordEncrypter.Encrypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+				user.Password = _passwordEncrypter.Encrypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 				user.OpenProfile = true;
 				using (var userRepository = new UserRepository())
 				{
@@ -79,7 +68,7 @@ namespace BusinessLogicLayer.Authentication
 
 		private void SendEmail(string email)
 		{
-			RegistrationEmailContentGenerator registrationEmailContentGenerator = new RegistrationEmailContentGenerator(ConfirmationCode);
+			RegistrationEmailContentGenerator registrationEmailContentGenerator = new RegistrationEmailContentGenerator(_confirmationCode);
 			EmailSender emailSender = new EmailSender(registrationEmailContentGenerator);
 			emailSender.SendEmail(email);
 		}
