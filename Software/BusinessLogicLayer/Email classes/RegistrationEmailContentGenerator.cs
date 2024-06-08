@@ -5,7 +5,7 @@ namespace BusinessLogicLayer.Email_classes {
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>
-    internal class RegistrationEmailContentGenerator : EmailContentGenerator
+    public class RegistrationEmailContentGenerator : EmailContentGenerator
     {
         public string ConfirmationCode { get; set; }
         public RegistrationEmailContentGenerator(string confirmationCode) {
