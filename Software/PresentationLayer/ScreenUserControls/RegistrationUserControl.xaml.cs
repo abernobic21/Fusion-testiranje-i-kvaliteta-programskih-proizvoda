@@ -44,7 +44,7 @@ namespace PresentationLayer.ScreenUserControls {
                         var userDataValidator = new UserDataValidator(userService);
                         var passwordEncrypter = new Sha256PasswordEncrypter();
 
-                        registrationUserController = new RegistrationController(passwordEncrypter, userDataValidator);
+                        registrationUserController = new RegistrationController(passwordEncrypter, userDataValidator, userService);
                         registrationBegin = registrationUserController.BeginRegistration(user);
                     }
 
@@ -140,7 +140,7 @@ namespace PresentationLayer.ScreenUserControls {
                 var userDataValidator = new UserDataValidator(userService);
                 var passwordEncrypter = new Sha256PasswordEncrypter();
 
-                registrationUserController = new RegistrationController(passwordEncrypter, userDataValidator);
+                registrationUserController = new RegistrationController(passwordEncrypter, userDataValidator, userService);
                 registrationFinished = registrationUserController.FinishRegistration(txtConfirmationCode.Text, user);
             }
             if (registrationFinished)

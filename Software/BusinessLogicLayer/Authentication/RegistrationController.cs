@@ -18,11 +18,13 @@ namespace BusinessLogicLayer.Authentication
 	{
 		private IPasswordEncrypter _passwordEncrypter;
 		private IUserDataValidator _userDataValidator;
+		private IUserService _userService;
 		private string _confirmationCode;
-		public RegistrationController(IPasswordEncrypter passwordEncrypter, IUserDataValidator userDataValidator)
+		public RegistrationController(IPasswordEncrypter passwordEncrypter, IUserDataValidator userDataValidator, IUserService userService)
 		{
 			_passwordEncrypter = passwordEncrypter;
 			_userDataValidator = userDataValidator;
+			_userService = userService;
 		}
 
 
@@ -39,31 +41,20 @@ namespace BusinessLogicLayer.Authentication
 				return false;
 			}
 		}
-		public bool FinishRegistration(string code, User user)
-		{
-			if (code == _confirmationCode)
-			{
-				user.RegistrationDate = DateTime.Now;
-				user.Password = _passwordEncrypter.Encrypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
-				user.OpenProfile = true;
-				using (var userRepository = new UserRepository())
-				{
-					UserService userService = new UserService(userRepository);
-					if (userService.AddUser(user) == 1)
-					{
-						return true;
-					}
-					else
-					{
-						return false;
-					}
-				}
-			}
-			else
-			{
+		public bool FinishRegistration(string code, User user) {
+			if (code != _confirmationCode) {
 				return false;
 			}
 
+			user.RegistrationDate = DateTime.Now;
+			user.Password = _passwordEncrypter.Encrypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+			user.OpenProfile = true;
+
+			if (_userService.AddUser(user) == 1) {
+				return true;
+			} else {
+				return false;
+			}
 		}
 
 		private void SendEmail(string email)
