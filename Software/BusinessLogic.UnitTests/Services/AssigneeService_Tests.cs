@@ -161,5 +161,74 @@ namespace BusinessLogic.UnitTests.Services {
             // Assert
             Assert.Empty(result);
         }
+
+
+        [Fact]
+        public void AddAssignees_AssigneesWereAdded_ReturnsOne() {
+            // Arrange
+
+            int rowsAffected = 2;
+
+            Assignee assignee1 = new Assignee();
+            Assignee assignee2 = new Assignee();
+
+            var assignees = new List<Assignee> { assignee1, assignee2 };
+
+            var assigneeRepository = A.Fake<IAssigneeRepository>();
+
+            A.CallTo(() => assigneeRepository.AddAssignees(assignees)).Returns(rowsAffected);
+
+            var assigneeService = new AssigneeService(assigneeRepository);
+
+            //	Act
+            var result = assigneeService.AddAssignees(assignees);
+
+            // Assert
+            Assert.Equal(result, rowsAffected);
+        }
+
+        [Fact]
+        public void AddAssignees_AssigneesWereNotAdded_ReturnsZero() {
+            // Arrange
+
+            int rowsAffected = 0;
+
+            Assignee assignee1 = new Assignee();
+            Assignee assignee2 = new Assignee();
+
+            var assignees = new List<Assignee> { assignee1, assignee2 };
+
+            var assigneeRepository = A.Fake<IAssigneeRepository>();
+
+            A.CallTo(() => assigneeRepository.AddAssignees(assignees)).Returns(rowsAffected);
+
+            var assigneeService = new AssigneeService(assigneeRepository);
+
+            //	Act
+            var result = assigneeService.AddAssignees(assignees);
+
+            // Assert
+            Assert.Equal(result, rowsAffected);
+        }
+
+        [Fact]
+        public void AddAssignees_AssigneesAreNull_ReturnsZero() {
+            // Arrange
+            int rowsAffected = 0;
+
+            var assignees = new List<Assignee> { };
+
+            var assigneeRepository = A.Fake<IAssigneeRepository>();
+
+            A.CallTo(() => assigneeRepository.AddAssignees(assignees)).Returns(rowsAffected);
+
+            var assigneeService = new AssigneeService(assigneeRepository);
+
+            //	Act
+            var result = assigneeService.AddAssignees(assignees);
+
+            // Assert
+            Assert.Equal(result, rowsAffected);
+        }
     }
 }
