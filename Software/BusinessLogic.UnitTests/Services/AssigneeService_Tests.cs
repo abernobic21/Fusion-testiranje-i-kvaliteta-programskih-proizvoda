@@ -1,6 +1,7 @@
 ﻿using BusinessLogicLayer.Services;
 using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
+using EntitiesLayer.Views;
 using FakeItEasy;
 using System;
 using System.Collections.Generic;
@@ -106,5 +107,59 @@ namespace BusinessLogic.UnitTests.Services {
             Assert.Null(result);
         }
 
+        [Fact]
+        public void GetAssigneesAsViewsByTaskId_GivenTaskId_ReturnsAssigneesViews() {
+            // Arrange
+
+            int taskId = 1;
+
+            var assigneeView1 = new AssigneeView {
+                Username = "Username1",
+                ProjectRole = "ProjectRole1"
+            };
+
+            var assigneeView2 = new AssigneeView {
+                Username = "Username2",
+                ProjectRole = "ProjectRole2"
+            };
+
+            var assigneesViews = new List<AssigneeView> { assigneeView1, assigneeView2 }.AsQueryable();
+
+            var assigneeRepository = A.Fake<IAssigneeRepository>();
+            A.CallTo(() => assigneeRepository.GetTaskAssigneesAsViews(taskId)).Returns(assigneesViews);
+
+            var assigneeService = new AssigneeService(assigneeRepository);
+
+            //	Act
+            var result = assigneeService.GetAssigneesAsViewsByTaskId(taskId);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(assigneeView1, result),
+                () => Assert.Contains(assigneeView2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetAssigneesAsViewsByTaskId_GivenInvalidTaskId_ReturnsEmptyList() {
+            // Arrange
+
+            int taskId = 0;
+
+            var assigneesViews = new List<AssigneeView> { }.AsQueryable();
+
+            var assigneeRepository = A.Fake<IAssigneeRepository>();
+            A.CallTo(() => assigneeRepository.GetTaskAssigneesAsViews(taskId)).Returns(assigneesViews);
+
+            var assigneeService = new AssigneeService(assigneeRepository);
+
+            //	Act
+            var result = assigneeService.GetAssigneesAsViewsByTaskId(taskId);
+
+            // Assert
+            Assert.Empty(result);
+        }
     }
 }
