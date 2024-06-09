@@ -1,43 +1,25 @@
 ﻿using BusinessLogicLayer.Authorization;
 using BusinessLogicLayer.ServiceInterfaces;
-using BusinessLogicLayer;
 using EntitiesLayer;
-using System;
 using Xunit;
 using FakeItEasy;
 
 namespace BusinessLogic.UnitTests.Authorization {
-    public class ProjectAuthorizer_Tests : IDisposable {
-
-        public ProjectAuthorizer_Tests() {
-            ResetState();
-        }
-
-        public void Dispose() {
-            ResetState();
-        }
-
-        private void ResetState() {
-            Authenticator.LogOut();
-            ProjectAuthorizer.UsersProjectRole = null;
-        }
+    public class ProjectAuthorizer_Tests {
 
         [Fact]
-        public void SetProjectRole_GivenValidTeamMember_ReturnsProjectRole() {
+        public void SetProjectRole_GivenValidUserIdAndProjectId_ReturnsProjectRole() {
             // Arrange
-            Authenticator.LogOut();
-            ProjectAuthorizer.UsersProjectRole = null;
             int projectId = 1;
             var fakeTeamMemberService = A.Fake<ITeamMemberService>();
             var expectedRole = new ProjectRole { Name = "Voditelj" };
-            var loggedInUser = new User { Id = 123 };
-            Authenticator.LoggedInUser = loggedInUser;
+            var loggedInUser = new User { Id = 1 };
 
             var teamMember = new TeamMember { UserId = loggedInUser.Id, ProjectRole = expectedRole };
             A.CallTo(() => fakeTeamMemberService.GetTeamMember(loggedInUser.Id, projectId)).Returns(teamMember);
 
             // Act
-            ProjectAuthorizer.SetProjectRole(projectId, fakeTeamMemberService);
+            ProjectAuthorizer.SetProjectRole(projectId, loggedInUser.Id, fakeTeamMemberService);
 
             // Assert
             Assert.Equal(expectedRole, ProjectAuthorizer.UsersProjectRole);
@@ -46,17 +28,49 @@ namespace BusinessLogic.UnitTests.Authorization {
         [Fact]
         public void SetProjectRole_GivenInvalidProjectId_SetsProjectRoleToNull() {
             // Arrange
-            Authenticator.LogOut();
             ProjectAuthorizer.UsersProjectRole = null;
             int projectId = 0;
             var fakeTeamMemberService = A.Fake<ITeamMemberService>();
             var loggedInUser = new User { Id = 1 };
-            Authenticator.LoggedInUser = loggedInUser;
 
             A.CallTo(() => fakeTeamMemberService.GetTeamMember(loggedInUser.Id, projectId)).Returns(null);
 
             // Act
-            ProjectAuthorizer.SetProjectRole(projectId, fakeTeamMemberService);
+            ProjectAuthorizer.SetProjectRole(projectId, loggedInUser.Id, fakeTeamMemberService);
+
+            // Assert
+            Assert.Null(ProjectAuthorizer.UsersProjectRole);
+        }
+
+        [Fact]
+        public void SetProjectRole_GivenInvalidUserId_SetsProjectRoleToNull() {
+            // Arrange
+            ProjectAuthorizer.UsersProjectRole = null;
+            int projectId = 1;
+            var fakeTeamMemberService = A.Fake<ITeamMemberService>();
+            var loggedInUser = new User { Id = 0 };
+
+            A.CallTo(() => fakeTeamMemberService.GetTeamMember(loggedInUser.Id, projectId)).Returns(null);
+
+            // Act
+            ProjectAuthorizer.SetProjectRole(projectId, loggedInUser.Id, fakeTeamMemberService);
+
+            // Assert
+            Assert.Null(ProjectAuthorizer.UsersProjectRole);
+        }
+
+        [Fact]
+        public void SetProjectRole_GivenInvalidIds_SetsProjectRoleToNull() {
+            // Arrange
+            ProjectAuthorizer.UsersProjectRole = null;
+            int projectId = 0;
+            var fakeTeamMemberService = A.Fake<ITeamMemberService>();
+            var loggedInUser = new User { Id = 0 };
+
+            A.CallTo(() => fakeTeamMemberService.GetTeamMember(loggedInUser.Id, projectId)).Returns(null);
+
+            // Act
+            ProjectAuthorizer.SetProjectRole(projectId, loggedInUser.Id, fakeTeamMemberService);
 
             // Assert
             Assert.Null(ProjectAuthorizer.UsersProjectRole);
