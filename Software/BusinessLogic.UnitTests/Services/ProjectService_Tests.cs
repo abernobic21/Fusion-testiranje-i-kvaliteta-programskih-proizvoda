@@ -482,7 +482,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project = new Project { Id = 1 };
-            var rowsAffected = 1;
+            int rowsAffected = 1;
 
             A.CallTo(() => projectRepository.Remove(project)).Returns(rowsAffected);
 
@@ -500,7 +500,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project = new Project { Id = 1 };
-            var rowsAffected = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => projectRepository.Remove(project)).Returns(rowsAffected);
 
@@ -518,7 +518,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project = new Project { Id = 1 };
-            var rowsAffected = 1;
+            int rowsAffected = 1;
 
             A.CallTo(() => projectRepository.Update(project)).Returns(rowsAffected);
 
@@ -536,7 +536,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project = new Project { Id = 1 };
-            var rowsAffected = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => projectRepository.Update(project)).Returns(rowsAffected);
 
@@ -554,7 +554,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project = new Project { Id = 1};
-            var rowsAffected = 1;
+            int rowsAffected = 1;
 
             A.CallTo(() => projectRepository.FinishProject(project.Id)).Returns(rowsAffected);
 
@@ -572,7 +572,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var projectRepository = A.Fake<IProjectRepository>();
             var project = new Project { Id = 1};
-            var rowsAffected = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => projectRepository.FinishProject(project.Id)).Returns(rowsAffected);
 
