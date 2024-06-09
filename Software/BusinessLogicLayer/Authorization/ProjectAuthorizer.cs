@@ -10,9 +10,8 @@ namespace BusinessLogicLayer.Authorization {
     public static class ProjectAuthorizer {
         public static ProjectRole UsersProjectRole { get; set; }
 
-        public static void SetProjectRole(int projectId, ITeamMemberService teamMemberService) {
+        public static void SetProjectRole(int projectId,int userId, ITeamMemberService teamMemberService) {
             TeamMember teamMember;
-            int userId = Authenticator.LoggedInUser.Id;
 
             teamMember = teamMemberService.GetTeamMember(userId, projectId);
 

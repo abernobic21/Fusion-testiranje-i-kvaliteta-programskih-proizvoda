@@ -29,7 +29,8 @@ namespace PresentationLayer.ScreenUserControls {
         private void SetProjectRole() {
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 var teamMemberService = new TeamMemberService(teamMemberRepository);
-                ProjectAuthorizer.SetProjectRole(SelectedProject.Id, teamMemberService);
+                int loggedInUserId = Authenticator.LoggedInUser.Id;
+                ProjectAuthorizer.SetProjectRole(SelectedProject.Id, loggedInUserId, teamMemberService);
             }
         }
 
