@@ -5,8 +5,6 @@ using FakeItEasy;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.Services {
@@ -16,8 +14,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMember_GivenValidIds_ReturnsTeamMember() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 1;
-            var userId = 1;
+            int projectId = 1;
+            int userId = 1;
             var teamMember = new TeamMember { ProjectId = projectId, UserId = userId };
             var teamMembers = new List<TeamMember> { teamMember }.AsQueryable();
             A.CallTo(() => teamMemberRepository.GetTeamMember(userId, projectId)).Returns(teamMembers);
@@ -40,8 +38,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMember_GivenInvalidIds_ReturnsNull() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 0;
-            var userId = 0;
+            int projectId = 0;
+            int userId = 0;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetTeamMember(userId, projectId)).Returns(teamMembers);
 
@@ -58,8 +56,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMember_GivenInvalidProjectId_ReturnsNull() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 0;
-            var userId = 1;
+            int projectId = 0;
+            int userId = 1;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetTeamMember(userId, projectId)).Returns(teamMembers);
 
@@ -76,8 +74,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMember_GivenInvalidUserId_ReturnsNull() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 1;
-            var userId = 0;
+            int projectId = 1;
+            int userId = 0;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetTeamMember(userId, projectId)).Returns(teamMembers);
 
@@ -94,7 +92,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMembersByProjectId_GivenProjectWithTeamMembers_ReturnsTeamMembersList() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 1;
+            int projectId = 1;
             var teamMember1 = new TeamMember { ProjectId = projectId };
             var teamMember2 = new TeamMember { ProjectId = projectId };
             var teamMembers = new List<TeamMember> { teamMember1, teamMember2 }.AsQueryable();
@@ -118,7 +116,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMembersByProjectId_GivenProjectWithNoTeamMembers_ReturnsEmptyList() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 1;
+            int projectId = 1;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetTeamMembersByProjectId(projectId)).Returns(teamMembers);
 
@@ -135,7 +133,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetTeamMembersByProjectId_GivenInvalidId_ReturnsEmptyList() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 0;
+            int projectId = 0;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetTeamMembersByProjectId(projectId)).Returns(teamMembers);
 
@@ -152,7 +150,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectTeamMembers_GivenProjectWithTeamMembers_ReturnsTeamMembersList() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 1;
+            int projectId = 1;
             var teamMember1 = new TeamMember { ProjectId = projectId };
             var teamMember2 = new TeamMember { ProjectId = projectId };
             var teamMembers = new List<TeamMember> { teamMember1, teamMember2 }.AsQueryable();
@@ -176,7 +174,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectTeamMembers_GivenProjectWithNoTeamMembers_ReturnsEmptyList() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 1;
+            int projectId = 1;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetProjectTeamMembers(projectId)).Returns(teamMembers);
 
@@ -193,7 +191,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void GetProjectTeamMembers_GivenInvalidId_ReturnsEmptyList() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var projectId = 0;
+            int projectId = 0;
             var teamMembers = new List<TeamMember>().AsQueryable();
             A.CallTo(() => teamMemberRepository.GetProjectTeamMembers(projectId)).Returns(teamMembers);
 
@@ -212,7 +210,7 @@ namespace BusinessLogic.UnitTests.Services {
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
             var userToAdd = new User { Id = 1};
             var project = new Project { Id = 1 };
-            var rowsAffected = 1;
+            int rowsAffected = 1;
 
             A.CallTo(() => teamMemberRepository.AddTeamMember(userToAdd.Id, project.Id)).Returns(rowsAffected);
 
@@ -231,7 +229,7 @@ namespace BusinessLogic.UnitTests.Services {
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
             var userToAdd = new User { Id = 0 };
             var project = new Project { Id = 0 };
-            var rowsAffected = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => teamMemberRepository.AddTeamMember(userToAdd.Id, project.Id)).Returns(rowsAffected);
 
@@ -248,9 +246,9 @@ namespace BusinessLogic.UnitTests.Services {
         public void AcceptInvitation_GivenValidIds_ReturnsOne() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var userId = 1;
-            var projectId = 1;
-            var rowsAffected = 1;
+            int userId = 1;
+            int projectId = 1;
+            int rowsAffected = 1;
 
             A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
 
@@ -267,9 +265,9 @@ namespace BusinessLogic.UnitTests.Services {
         public void AcceptInvitation_GivenInvalidIdOfProject_ReturnsZero() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var userId = 1;
-            var projectId = 0;
-            var rowsAffected = 0;
+            int userId = 1;
+            int projectId = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
 
@@ -286,8 +284,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void AcceptInvitation_GivenInvalidIdOfUser_ReturnsZero() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var userId = 0;
-            var projectId = 1;
+            int userId = 0;
+            int projectId = 1;
             var rowsAffected = 0;
 
             A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
@@ -305,8 +303,8 @@ namespace BusinessLogic.UnitTests.Services {
         public void AcceptInvitation_GivenInvalidIds_ReturnsZero() {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var userId = 0;
-            var projectId = 0;
+            int userId = 0;
+            int projectId = 0;
             var rowsAffected = 0;
 
             A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
@@ -328,7 +326,7 @@ namespace BusinessLogic.UnitTests.Services {
         public void RejectInvitation_GivenData_ReturnsZero(int userId, int projectId) {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
-            var rowsAffected = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
 
@@ -346,7 +344,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
             var teamMemberToRemove = new TeamMember { UserId = 1, ProjectId = 1 };
-            var rowsAffected = 1;
+            int rowsAffected = 1;
 
             A.CallTo(() => teamMemberRepository.Remove(teamMemberToRemove)).Returns(rowsAffected);
 
@@ -364,7 +362,7 @@ namespace BusinessLogic.UnitTests.Services {
             // Arrange
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
             var teamMemberToRemove = new TeamMember { UserId = 1, ProjectId = 1 };
-            var rowsAffected = 0;
+            int rowsAffected = 0;
 
             A.CallTo(() => teamMemberRepository.Remove(teamMemberToRemove)).Returns(rowsAffected);
 
