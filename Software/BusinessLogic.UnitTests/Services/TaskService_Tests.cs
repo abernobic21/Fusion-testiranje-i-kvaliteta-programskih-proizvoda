@@ -62,7 +62,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var tasks = new List<Task>();
-			int projectId = 99;
+			int projectId = 0;
 
 			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectId(projectId)).Returns(tasks.AsQueryable());
@@ -128,7 +128,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var tasks = new List<Task>();
-			int projectId = 99;
+			int projectId = 0;
 			int statusId = 1;
 
 			var taskRepository = A.Fake<ITaskRepository>();
@@ -149,7 +149,7 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			var tasks = new List<Task>();
 			int projectId = 1;
-			int statusId = 99;
+			int statusId = 0;
 			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksByProjectIdAndTaskStatusId(projectId, statusId)).Returns(tasks.AsQueryable());
 
@@ -203,7 +203,7 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksCountByProjectIdAndStatus_GivenInvalidProjectId_ReturnsZero()
 		{
 			// Arrange
-			int projectId = 99;
+			int projectId = 0;
 			int statusId = 1;
 
 			var taskRepository = A.Fake<ITaskRepository>();
@@ -223,7 +223,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			int projectId = 1;
-			int statusId = 99;
+			int statusId = 0;
 
 			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksCountByProjectIdAndStatus(projectId,statusId)).Returns(0);
@@ -288,7 +288,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			var tasks = new List<Task> { };
-			int projectId = 99;
+			int projectId = 0;
 
 			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTasksWithExpensesByProjectId(projectId)).Returns(tasks.AsQueryable());
@@ -345,7 +345,7 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTaskExpensesSumByProjectId_GivenInvalidId_ReturnsZero()
 		{
 			// Arrange
-			int projectId = 99;
+			int projectId = 0;
 			decimal expensesSum = 0;
 
 			var taskRepository = A.Fake<ITaskRepository>();
@@ -446,7 +446,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			string expectedName = "Naziv";
-			int projectId = 99;
+			int projectId = 0;
 
 			var taskRepository = A.Fake<ITaskRepository>();
 			A.CallTo(() => taskRepository.GetTaskByProjectIdAndName(projectId, expectedName)).Returns(null);
@@ -591,7 +591,7 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetAllUserTasks_GivenInvalidProjectId_ReturnsEmptyList()
 		{
 			// Arrange
-			int projectId = 99;
+			int projectId = 0;
 			int userId = 1;
 			var tasks = new List<Task>();
 
@@ -612,7 +612,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			int projectId = 1;
-			int userId =99;
+			int userId =0;
 			var tasks = new List<Task>();
 
 			var taskRepository = A.Fake<ITaskRepository>();
@@ -681,7 +681,7 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidProjectId_ReturnsEmptyList()
 		{
 			// Arrange
-			int projectId = 99;
+			int projectId = 0;
 			int userId = 1;
 			int statusId = 1;
 			var tasks = new List<Task>();
@@ -704,7 +704,7 @@ namespace BusinessLogic.UnitTests.Services
 			// Arrange
 			int projectId = 1;
 			int userId = 1;
-			int statusId = 99;
+			int statusId = 0;
 			var tasks = new List<Task>();
 
 			var taskRepository = A.Fake<ITaskRepository>();
@@ -724,7 +724,7 @@ namespace BusinessLogic.UnitTests.Services
 		{
 			// Arrange
 			int projectId = 1;
-			int userId = 99;
+			int userId = 0;
 			int statusId = 1;
 			var tasks = new List<Task>();
 

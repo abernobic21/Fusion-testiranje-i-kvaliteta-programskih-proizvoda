@@ -65,7 +65,7 @@ namespace BusinessLogic.UnitTests.Services
 		public void GetAllCommentsByTaskId_GivenInvalidTaskId_ReturnsEmptyList()
 		{
 			// Arrange
-			int taskId = 99;
+			int taskId = 0;
 
 			var progressComments = new List<ProgressCommentView>();
 			var progressCommentRepository = A.Fake<IProgressCommentRepository>();
