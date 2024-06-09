@@ -15,14 +15,8 @@ namespace BusinessLogicLayer.Authorization
 			_assigneeService = assigneeService;
 		}
 
-		public bool CheckIfUserIsAssignee(int taskId)
+		public bool CheckIfUserIsAssignee(int userId ,int taskId)
 		{
-			if (Authenticator.LoggedInUser == null)
-			{
-				throw new UserNotLoggedInException("Korisnik nije prijavljen");
-			}
-
-			int userId = Authenticator.LoggedInUser.Id;
 			var assignee = _assigneeService.GetAssignee(taskId, userId);
 
             return assignee != null;

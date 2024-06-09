@@ -56,7 +56,7 @@ namespace PresentationLayer.ScreenUserControls
 			{
 				var assigneeService = new AssigneeService(assigneeRepository);
 				var taskAuthorizer = new TaskAuthorizer(assigneeService);
-				userIsAssignee = taskAuthorizer.CheckIfUserIsAssignee(SelectedTask.Id);
+				userIsAssignee = taskAuthorizer.CheckIfUserIsAssignee(Authenticator.LoggedInUser.Id, SelectedTask.Id);
 			}
 
 

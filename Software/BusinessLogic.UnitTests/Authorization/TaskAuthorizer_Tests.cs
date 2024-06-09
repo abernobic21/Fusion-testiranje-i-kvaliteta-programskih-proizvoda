@@ -9,17 +9,16 @@ using Xunit;
 
 namespace BusinessLogic.UnitTests.Authorization
 {
-	public class TaskAuthorizer_Tests : IDisposable
+	public class TaskAuthorizer_Tests
 	{
 
 		[Fact]
-		public void CheckIfUserIsAssignee_LoggedInUserIsAssignee_ReturnsTrue()
+		public void CheckIfUserIsAssignee_UserIsAssignee_ReturnsTrue()
 		{
 			//Arrange
 			int userId = 1;
 			int taskId = 1;
 
-			LogIn();
 			var assignee = new Assignee { TaskId = taskId, TeamMemberUserId=userId };
 			var assigneeService = A.Fake<IAssigneeService>();
 			A.CallTo(() => assigneeService.GetAssignee(taskId,userId)).Returns(assignee);
@@ -27,27 +26,26 @@ namespace BusinessLogic.UnitTests.Authorization
 			var taskAuthorizer = new TaskAuthorizer(assigneeService);
 
 			//Act
-			bool result = taskAuthorizer.CheckIfUserIsAssignee(taskId);
+			bool result = taskAuthorizer.CheckIfUserIsAssignee(userId, taskId);
 
 			//Assert
 			Assert.True(result);
 		}
 
 		[Fact]
-		public void CheckIfUserIsAssignee_LoggedInUserIsNotAssignee_ReturnsFalse()
+		public void CheckIfUserIsAssignee_UserIsNotAssignee_ReturnsFalse()
 		{
 			//Arrange
 			int userId = 1;
 			int taskId = 1;
 
-			LogIn();
 			var assigneeService = A.Fake<IAssigneeService>();
 			A.CallTo(() => assigneeService.GetAssignee(taskId, userId)).Returns(null);
 
 			var taskAuthorizer = new TaskAuthorizer(assigneeService);
 
 			//Act
-			bool result = taskAuthorizer.CheckIfUserIsAssignee(taskId);
+			bool result = taskAuthorizer.CheckIfUserIsAssignee(userId, taskId);
 
 			//Assert
 			Assert.False(result);
@@ -58,46 +56,38 @@ namespace BusinessLogic.UnitTests.Authorization
 		{
 			//Arrange
 			int userId = 1;
-			int taskId = 99;
+			int taskId = 0;
             
             var assigneeService = A.Fake<IAssigneeService>();
 			A.CallTo(() => assigneeService.GetAssignee(taskId, userId)).Returns(null);
-            LogIn();
 
             var taskAuthorizer = new TaskAuthorizer(assigneeService);
 
 			//Act
-			bool result = taskAuthorizer.CheckIfUserIsAssignee(taskId);
+			bool result = taskAuthorizer.CheckIfUserIsAssignee(userId, taskId);
 
 			//Assert
 			Assert.False(result);
 		}
 
 		[Fact]
-		public void CheckIfUserIsAssignee_UserIsNotLoggedIn_ThrowsException()
+		public void CheckIfUserIsAssignee_GivenInvalidUserId_ReturnsFalse()
 		{
 			//Arrange
+			int userId = 0;
 			int taskId = 1;
 
 			var assigneeService = A.Fake<IAssigneeService>();
+			A.CallTo(() => assigneeService.GetAssignee(taskId, userId)).Returns(null);
+
 			var taskAuthorizer = new TaskAuthorizer(assigneeService);
 
 			//Act
-			Action act = () => { taskAuthorizer.CheckIfUserIsAssignee(taskId); };
+			bool result = taskAuthorizer.CheckIfUserIsAssignee(userId, taskId);
 
 			//Assert
-			Assert.Throws<UserNotLoggedInException>(act);
+			Assert.False(result);
 		}
 
-		private void LogIn()
-		{
-			var loggedInUser = new User { Id = 1 };
-			Authenticator.LoggedInUser = loggedInUser;
-		}
-
-		public void Dispose()
-		{
-			Authenticator.LogOut();
-		}
 	}
 }
