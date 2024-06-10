@@ -328,12 +328,12 @@ namespace BusinessLogic.UnitTests.Services {
             var teamMemberRepository = A.Fake<ITeamMemberRepository>();
             int rowsAffected = 0;
 
-            A.CallTo(() => teamMemberRepository.AcceptInvitation(userId, projectId)).Returns(rowsAffected);
+            A.CallTo(() => teamMemberRepository.RejectInvitation(userId, projectId)).Returns(rowsAffected);
 
             var teamMemberService = new TeamMemberService(teamMemberRepository);
 
             // Act
-            var result = teamMemberService.AcceptInvitation(userId, projectId);
+            var result = teamMemberService.RejectInvitation(userId, projectId);
 
             // Assert
             Assert.Equal(0, result);
