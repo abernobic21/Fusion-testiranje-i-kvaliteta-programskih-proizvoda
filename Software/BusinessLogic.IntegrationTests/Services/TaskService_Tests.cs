@@ -61,7 +61,67 @@ namespace BusinessLogic.IntegrationTests.Services
 			return tasks;
 		}
 
+		[Fact]
+		public void GetTasksByProjectIdAndTaskStatusId_GivenValidProjectId_ReturnsTaskWithGivenProjectIdAndTaskStatusId()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int taskStatusId = 1;
 
+			//Act
+			returnedTasks = GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId);
+
+			//Assert
+			Action[] actions = {
+				() => Assert.Single(returnedTasks),
+				()=>Assert.Equal(projectId, returnedTasks[0].ProjectId)
+
+			};
+
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GetTasksByProjectIdAndTaskStatusId_GivenInvalidProjectId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 0;
+			int taskStatusId = 1;
+
+			//Act
+			returnedTasks = GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+		[Fact]
+		public void GetTasksByProjectIdAndTaskStatusId_GivenInvalidTaskStatusId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int taskStatusId = 0;
+
+			//Act
+			returnedTasks = GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+		private List<Task> GetTasksByProjectIdAndTaskStatusId(int projectId, int taskStatusId)
+		{
+			List<Task> tasks;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				tasks = taskService.GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId);
+			}
+			return tasks;
+		}
 
 
 	}
