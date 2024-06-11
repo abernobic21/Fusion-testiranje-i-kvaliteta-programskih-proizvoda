@@ -1,0 +1,80 @@
+﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntityRepositoryInterfaces;
+using EntitiesLayer;
+using FakeItEasy;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Xunit;
+
+namespace BusinessLogic.UnitTests.Services
+{
+    public class UserService_Tests
+    {
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenNonexistentUser_ReturnEmptyList()
+        {
+            var users = new List<User>();
+            string usernameOrEmail = "invalid";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByNameOrEmail(usernameOrEmail)).Returns(users.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUsersByUsernameOrEmail(usernameOrEmail);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenValidUsername_ReturnListWithOneUser()
+        {
+            var user = new User { Username = "novi" };
+            var users = new List<User>() { user };
+            string username = "novi";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByNameOrEmail(username)).Returns(users.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUsersByUsernameOrEmail(username);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(user, result),
+                () => Assert.Single(result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenValidEmail_ReturnListWithOneUser()
+        {
+            var user = new User { Email = "novi@gmail.com" };
+            var users = new List<User>() { user };
+            string email = "novi@gmail.com";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByNameOrEmail(email)).Returns(users.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUsersByUsernameOrEmail(email);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(user, result),
+                () => Assert.Single(result)
+            };
+
+            Assert.Multiple(actions);
+        }
+    }
+}
