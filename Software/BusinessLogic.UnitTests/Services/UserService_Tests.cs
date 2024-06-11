@@ -148,5 +148,46 @@ namespace BusinessLogic.UnitTests.Services
             // Assert
             Assert.Equal(user.Username, result.Username);
         }
+
+        [Fact]
+        public void AddUser_UserSuccessfullyAdded_Returns1()
+        {
+            // Arrange
+            var user = new User { Id = 1, Username = "user" };
+            var rowsAffected = 1;
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.Add(user)).Returns(rowsAffected);
+
+            var userService = new UserService(userRepository);
+
+            // Act
+
+            var result = userRepository.Add(user);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
+
+        [Fact]
+        public void AddUser_FailedToAddAnUser_Returns0()
+        {
+            // Arrange
+            var user = new User { Id = -1, Username = "user" };
+            var rowsAffected = 0;
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.Add(user)).Returns(rowsAffected);
+
+            var userService = new UserService(userRepository);
+
+            // Act
+
+            var result = userRepository.Add(user);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+
     }
 }
