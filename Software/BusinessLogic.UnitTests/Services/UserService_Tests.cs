@@ -112,5 +112,41 @@ namespace BusinessLogic.UnitTests.Services
             // Assert
             Assert.Equal(user.Username, result.Username);
         }
+
+        [Fact]
+        public void GetUserByEmail_GivenInvalidEmail_ReturnsNull()
+        {
+            string email = "krivi";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByUsername(email)).Returns(Enumerable.Empty<User>().AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUserByUsername(email);
+
+            // Assert
+            Assert.Null(result);
+        }
+
+        [Fact]
+        public void GetUserByEmail_GivenValidEmail_ReturnsUser()
+        {
+            string email = "tester@gmail.com";
+            var user = new User { Username = email };
+            var users = new List<User> { user };
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByUsername(email)).Returns(users.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUserByUsername(email);
+
+            // Assert
+            Assert.Equal(user.Username, result.Username);
+        }
     }
 }
