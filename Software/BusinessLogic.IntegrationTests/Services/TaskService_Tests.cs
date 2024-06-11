@@ -3,6 +3,7 @@ using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services
@@ -435,6 +436,154 @@ namespace BusinessLogic.IntegrationTests.Services
 		}
 
 
+		[Fact]
+		public void GetAllUserTasks_GivenValidIds_ReturnsTaskWithGivenProjectId()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int userId = 1;
+
+			//Act
+			returnedTasks = GetAllUserTasks(projectId,userId);
+
+			//Assert
+			Action[] actions = {
+				() => Assert.Single(returnedTasks),
+				()=>Assert.Equal(projectId, returnedTasks[0].ProjectId),
+
+			};
+
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GetAllUserTasks_GivenInvalidProjectId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 0;
+			int userId = 1;
+
+			//Act
+			returnedTasks = GetAllUserTasks(projectId, userId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+
+		[Fact]
+		public void GetAllUserTasks_GivenInvalidUserId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int userId = 0;
+
+			//Act
+			returnedTasks = GetAllUserTasks(projectId, userId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+
+		private List<Task> GetAllUserTasks(int projectId, int userId)
+		{
+			List<Task> tasks;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				tasks = taskService.GetAllUserTasks(projectId, userId);
+			}
+			return tasks;
+		}
+
+
+		[Fact]
+		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenValidIds_ReturnsTaskWithGivenProjectIdAndGivenTaskStatusId()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int userId = 1;
+			int taskStatusId=1;
+
+			//Act
+			returnedTasks = GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId);
+
+			//Assert
+			Action[] actions = {
+				() => Assert.Single(returnedTasks),
+				()=>Assert.Equal(projectId, returnedTasks[0].ProjectId),
+				()=>Assert.Equal(taskStatusId, returnedTasks[0].TaskStatusId),
+			};
+
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidProjectId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 0;
+			int userId = 1;
+			int taskStatusId = 1;
+
+			//Act
+			returnedTasks = GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+
+		[Fact]
+		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidUserId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int userId = 0;
+			int taskStatusId = 1;
+
+			//Act
+			returnedTasks = GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+
+		[Fact]
+		public void GetTasksByProjectIdAndUserIdAndTaskStatusIds_GivenInvalidTaskStatusId_ReturnsEmptyList()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+			int userId = 1;
+			int taskStatusId = 0;
+
+			//Act
+			returnedTasks = GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+
+		private List<Task> GetTasksByProjectIdAndUserIdAndTaskStatusId(int projectId, int userId, int taskStatusId)
+		{
+			List<Task> tasks;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				tasks = taskService.GetTasksByProjectIdAndUserIdAndTaskStatusId(projectId, userId, taskStatusId);
+			}
+			return tasks;
+		}
 
 	}
 }
