@@ -256,5 +256,65 @@ namespace BusinessLogic.UnitTests.Services
             //Arrange
             Assert.Equal(1, result);
         }
+
+
+        [Fact]
+        public void GetAllIncomingMeetingsByUserId_GivenInvalidUserId_ReturnsEmptyList()
+        {
+            // Arrange
+            var meetings = new List<Meeting>();
+            int userId = -3;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetAllIncomingMeetingsByUserId(userId)).Returns(meetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetAllIncomingMeetingsByUserId(userId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetAllIncomingMeetingsByUserId_GivenValidUserButWithoutMeetings_ReturnsEmptyList()
+        {
+            // Arrange
+            var meetings = new List<Meeting>();
+            int userId = 1;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetAllIncomingMeetingsByUserId(userId)).Returns(meetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetAllIncomingMeetingsByUserId(userId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetAllIncomingMeetingsByUserId_GivenValidUserIdWithIncomingMeetings_ReturnsListOfMeetings()
+        {
+            // Arrange
+            var user = new Attendee { MeetingId = 1, TeamMemberProjectId = 1, TeamMemberUserId = 1 };
+            var attendees = new List<Attendee> { user };
+            var meeting1 = new Meeting { Id = 1, HoldingTime = DateTime.Now, Attendees = attendees };
+            var meetings = new List<Meeting> { meeting1 };
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetAllIncomingMeetingsByUserId(user.TeamMemberUserId)).Returns(meetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetAllIncomingMeetingsByUserId(user.TeamMemberUserId);
+
+            // Assert
+            Assert.Contains(meeting1, result);
+        }
     }
 }
