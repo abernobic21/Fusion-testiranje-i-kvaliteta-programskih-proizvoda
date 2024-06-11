@@ -180,5 +180,43 @@ namespace BusinessLogic.UnitTests.Services
 
             Assert.Multiple(actions);
         }
+
+        [Fact]
+        public void RemoveMeeting_FailedToRemoveAMeeting_Returns0()
+        {
+            // Arrange
+            var meeting = new Meeting { Id = 1 };
+            var rowsAffected = 0;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.Remove(meeting)).Returns(rowsAffected);
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            // Act
+            var result = meetingService.RemoveMeeting(meeting);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void RemoveMeeting_MeetingSuccessfullyRemoved_Returns1()
+        {
+            // Arrange
+            var meeting = new Meeting { Id = 1 };
+            var rowsAffected = 1;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.Remove(meeting)).Returns(rowsAffected);
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            // Act
+            var result = meetingService.RemoveMeeting(meeting);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
     }
 }
