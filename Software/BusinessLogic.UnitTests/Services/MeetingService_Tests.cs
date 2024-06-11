@@ -218,5 +218,43 @@ namespace BusinessLogic.UnitTests.Services
             //Arrange
             Assert.Equal(1, result);
         }
+
+        [Fact]
+        public void UpdateMeeting_FailedToUpdateAMeeting_Returns0()
+        {
+            // Arrange
+            var meeting = new Meeting { Id = 1 };
+            var rowsAffected = 0;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.Update(meeting)).Returns(rowsAffected);
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            // Act
+            var result = meetingService.UpdateMeeting(meeting);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void UpdateMeeting_MeetingSuccessfullyUpdated_Returns1()
+        {
+            // Arrange
+            var meeting = new Meeting { Id = 1 };
+            var rowsAffected = 1;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.Update(meeting)).Returns(rowsAffected);
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            // Act
+            var result = meetingService.UpdateMeeting(meeting);
+
+            //Arrange
+            Assert.Equal(1, result);
+        }
     }
 }
