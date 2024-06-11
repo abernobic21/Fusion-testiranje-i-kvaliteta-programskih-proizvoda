@@ -351,6 +351,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project = new Project { Id = 1};
             int affectedRows;
+            
             //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -366,6 +367,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project = new Project { Id = 0 };
             int affectedRows;
+
             //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -374,6 +376,22 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             //Arrange
             Assert.Equal(0, affectedRows);
+        }
+
+        [Fact]
+        public void UpdateProject_ProjectWasUpdated_ReturnsOne() {
+            // Arrange
+            Project updatedProject = new Project { Id = 1, Name = "Novi naziv" };
+            int affectedRows;
+
+            // Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                affectedRows = projectService.UpdateProject(updatedProject);
+            }
+
+            //Arrange
+            Assert.Equal(1, affectedRows);
         }
     }
 }
