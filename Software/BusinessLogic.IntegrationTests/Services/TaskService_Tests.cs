@@ -395,6 +395,45 @@ namespace BusinessLogic.IntegrationTests.Services
 			return affectedRows;
 		}
 
+		[Fact]
+		public void RemoveTask_GivenValidTask_ReturnsOneAffectedRow()
+		{
+			//Arrange
+			Task taskForRemoving = new Task { Id=2 };
+			int numberOfAffectedRows;
+			int expectedNumberOfAffectedRows = 1;
+			//Act
+			numberOfAffectedRows = RemoveTask(taskForRemoving);
+
+			//Assert
+			Assert.Equal(expectedNumberOfAffectedRows, numberOfAffectedRows);
+		}
+
+		[Fact]
+		public void RemoveTask_GivenTaskWithInvalidId_ReturnsOneAffectedRow()
+		{
+			//Arrange
+			Task taskForRemoving = new Task { Id = 0 };
+			int numberOfAffectedRows;
+			int expectedNumberOfAffectedRows = 0;
+			//Act
+			numberOfAffectedRows = RemoveTask(taskForRemoving);
+
+			//Assert
+			Assert.Equal(expectedNumberOfAffectedRows, numberOfAffectedRows);
+		}
+
+		private int RemoveTask(Task task)
+		{
+			int affectedRows;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				affectedRows = taskService.RemoveTask(task);
+			}
+			return affectedRows;
+		}
+
 
 
 	}
