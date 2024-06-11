@@ -1,4 +1,6 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -24,16 +26,21 @@ namespace PresentationLayer.ScreenUserControls
 
             if (dataIsValid)
             {
-                bool succcessfulLogin = Authenticator.AuthenticateUser(txtUsername.Text, txtPassword.Password);
-                if (succcessfulLogin)
+                using (var userRepository = new UserRepository())
                 {
-                    MainUserControl mainUserControl = new MainUserControl();
-                    ChangeContent(mainUserControl);
+                    var userService = new UserService(userRepository);
 
-                }
-                else
-                {
-                    ChangeMessage(Visibility.Visible, "Pogrešni podaci");
+                    bool succcessfulLogin = Authenticator.AuthenticateUser(txtUsername.Text, txtPassword.Password, userService);
+                    if (succcessfulLogin)
+                    {
+                        MainUserControl mainUserControl = new MainUserControl();
+                        ChangeContent(mainUserControl);
+
+                    }
+                    else
+                    {
+                        ChangeMessage(Visibility.Visible, "Pogrešni podaci");
+                    }
                 }
             }
             else

@@ -1,5 +1,5 @@
 ﻿using BusinessLogicLayer.Encrypting;
-using BusinessLogicLayer.Services;
+using BusinessLogicLayer.ServiceInterfaces;
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System.Collections.Generic;
@@ -14,11 +14,10 @@ namespace BusinessLogicLayer
     {
         public static User LoggedInUser = null;
 
-        public static bool AuthenticateUser(string usernameOrEmail, string password)
+        public static bool AuthenticateUser(string usernameOrEmail, string password, IUserService userService)
         {
             using (var userRepository = new UserRepository())
             {
-                var userService = new UserService(userRepository);
                 List<User> users = userService.GetUsersByUsernameOrEmail(usernameOrEmail);
 
                 if (users.Count != 1)
@@ -40,7 +39,7 @@ namespace BusinessLogicLayer
         {
             LoggedInUser = null;
 
-		}
+        }
         private static bool IsPasswordValid(User user, string password)
         {
             string encryptedPassword = EncryptPassword(password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
