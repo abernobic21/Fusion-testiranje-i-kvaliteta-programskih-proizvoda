@@ -2,6 +2,9 @@
 using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.Services
@@ -46,6 +49,70 @@ namespace BusinessLogic.UnitTests.Services
 
             //Arrange
             Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void GetScheaduledMeetingsByProjectId_GivenInvalidProjectId_ReturnsEmptyList()
+        {
+            // Arrange
+            var meetings = new List<Meeting>();
+            int projectId = -3;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetScheaduledMeetingsByProjectId(projectId)).Returns(meetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetScheaduledMeetingsByProjectId(projectId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetScheaduledMeetingsByProjectId_GivenValidProjectIdWithoutMeetings_ReturnsEmptyList()
+        {
+            // Arrange
+            var meetings = new List<Meeting>();
+            int projectId = 1;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetScheaduledMeetingsByProjectId(projectId)).Returns(meetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetScheaduledMeetingsByProjectId(projectId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetScheaduledMeetingsByProjectId_GivenValidProjectIdWithMeetings_ReturnsListOfMeetings()
+        {
+            // Arrange
+            int projectId = 1;
+            var meeting1 = new Meeting { Id = 1, HoldingTime = DateTime.Now, ProjectId = projectId };
+            var meeting2 = new Meeting { Id = 2, HoldingTime = DateTime.Now, ProjectId = projectId };
+            var meetings = new List<Meeting> { meeting1, meeting2 };
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetScheaduledMeetingsByProjectId(projectId)).Returns(meetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetScheaduledMeetingsByProjectId(projectId);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(meeting1, result),
+                () => Assert.Contains(meeting2, result)
+            };
+
+            Assert.Multiple(actions);
         }
     }
 }
