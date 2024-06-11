@@ -306,6 +306,96 @@ namespace BusinessLogic.IntegrationTests.Services
 			return updateSuccessful;
 		}
 
+		[Fact]
+		public void GetTaskByProjectIdAndName_GivenValidProjectIdAndName_ReturnsTaskWithGivenProjectIdAndName()
+		{
+			//Arrange
+			Task returnedTask;
+			int projectId = 1;
+			string taskName = "Zadatak 1";
+
+			//Act
+			returnedTask = GetTaskByProjectIdAndName(projectId, taskName);
+
+			//Assert
+			Action[] actions = {
+				()=>Assert.Equal(taskName, returnedTask.Name),
+				()=>Assert.Equal(projectId, returnedTask.ProjectId)
+
+			};
+
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GetTaskByProjectIdAndName_GivenInvalidProjectId_ReturnsNull()
+		{
+			//Arrange
+			Task returnedTask;
+			int projectId = 0;
+			string taskName = "Zadatak";
+
+			//Act
+			returnedTask = GetTaskByProjectIdAndName(projectId, taskName);
+
+			//Assert
+			Assert.Null(returnedTask);
+		}
+
+		[Fact]
+		public void GetTaskByProjectIdAndName_GivenInvalidName_ReturnsNull()
+		{
+			//Arrange
+			Task returnedTask;
+			int projectId =1;
+			string taskName = "";
+
+			//Act
+			returnedTask = GetTaskByProjectIdAndName(projectId, taskName);
+
+			//Assert
+			Assert.Null(returnedTask);
+		}
+
+
+		private Task GetTaskByProjectIdAndName(int projectId, string name)
+		{
+			Task task;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				task = taskService.GetTaskByProjectIdAndName(projectId, name);
+			}
+			return task;
+		}
+
+		[Fact]
+
+		public void AddTask_GivenValidTask_ReturnsOneAffectedRow()
+		{
+			//Arrange
+			Task taskForAdding = new Task {Name = "Novo ime", ProjectId = 1, TaskPriorityId = 1, TaskStatusId = 1 };
+			int numberOfAffectedRows;
+			int expectedNumberOfAffectedRows = 1;
+			//Act
+			numberOfAffectedRows = AddTask(taskForAdding);
+
+			//Assert
+			Assert.Equal(expectedNumberOfAffectedRows,numberOfAffectedRows);
+		}
+
+		private int AddTask(Task task)
+		{
+			int affectedRows;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				affectedRows = taskService.AddTask(task);
+			}
+			return affectedRows;
+		}
+
+
 
 	}
 }
