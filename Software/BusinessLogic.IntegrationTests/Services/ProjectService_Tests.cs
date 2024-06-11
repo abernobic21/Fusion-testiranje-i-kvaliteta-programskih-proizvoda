@@ -34,6 +34,37 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Assert
             Assert.Equal(2, numberOfAffectedRows);
         }
+       
+        [Fact]
+        public void GetProjectsByUserId_GivenIdOfUserWithProjects_ReturnsProjectsList() {
+            //Arrange
+            List<Project> projects;
+            User user = new User { Id = 1 };
+
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projects = projectService.GetProjectsByUserId(user.Id);
+            }
+
+            //Arrange
+            Assert.NotEmpty(projects);
+        }
+
+        [Fact]
+        public void GetProjectsByUserId_GivenIdOfUserWithoutProjects_ReturnsEmptyList() {
+            //Arrange
+            List<Project> projects;
+            User user = new User { Id = 99999999 };
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projects = projectService.GetProjectsByUserId(user.Id);
+            }
+
+            //Arrange
+            Assert.Empty(projects);
+        }
 
     }
 }
