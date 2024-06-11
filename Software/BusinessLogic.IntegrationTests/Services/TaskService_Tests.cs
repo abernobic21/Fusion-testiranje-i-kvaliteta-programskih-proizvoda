@@ -55,7 +55,7 @@ namespace BusinessLogic.IntegrationTests.Services
 			using (var repository = new TaskRepository())
 			{
 				TaskService taskService = new TaskService(repository);
-				 tasks = taskService.GetTasksByProjectId(projectId);
+				tasks = taskService.GetTasksByProjectId(projectId);
 			}
 			return tasks;
 		}
@@ -125,7 +125,7 @@ namespace BusinessLogic.IntegrationTests.Services
 
 
 		[Theory]
-		[InlineData(1,1,1)]
+		[InlineData(1, 1, 1)]
 		[InlineData(1, 2, 2)]
 		public void GetTasksCountByProjectIdAndStatus_GivenValidProjectIdAndTaskStatusId_ReturnsExpectedCount(int projectId, int taskStatusId, int expectedCount)
 		{
@@ -268,6 +268,43 @@ namespace BusinessLogic.IntegrationTests.Services
 			return count;
 		}
 
+		[Fact]
+
+		public void Update_GivenTaskWithExistingId_ReturnsTrue()
+		{
+			//Arrange
+			Task taskForUpdating = new Task { Id = 1, Name = "Novo ime", ProjectId = 1, TaskPriorityId = 1, TaskStatusId = 1 };
+			bool updateSuccessful;
+			//Act
+			updateSuccessful = Update(taskForUpdating);
+
+			//Assert
+			Assert.True(updateSuccessful);
+		}
+
+		[Fact]
+		public void Update_GivenTaskWithNonExistingId_ReturnsFalse()
+		{
+			//Arrange
+			Task taskForUpdating = new Task { Id = 0, Name = "Novo ime" };
+			bool updateSuccessful;
+			//Act
+			updateSuccessful = Update(taskForUpdating);
+
+			//Assert
+			Assert.False(updateSuccessful);
+		}
+
+		private bool Update(Task task)
+		{
+			bool updateSuccessful;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				updateSuccessful = taskService.Update(task);
+			}
+			return updateSuccessful;
+		}
 
 
 	}
