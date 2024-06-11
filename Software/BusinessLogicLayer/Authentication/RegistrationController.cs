@@ -19,7 +19,7 @@ namespace BusinessLogicLayer.Authentication
 		private IPasswordEncrypter _passwordEncrypter;
 		private IUserDataValidator _userDataValidator;
 		private IUserService _userService;
-		private string _confirmationCode;
+		private static string _confirmationCode;
 		public RegistrationController(IPasswordEncrypter passwordEncrypter, IUserDataValidator userDataValidator, IUserService userService)
 		{
 			_passwordEncrypter = passwordEncrypter;
