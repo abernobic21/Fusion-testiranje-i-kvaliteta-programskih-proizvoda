@@ -76,5 +76,41 @@ namespace BusinessLogic.UnitTests.Services
 
             Assert.Multiple(actions);
         }
+
+        [Fact]
+        public void GetUserByUsername_GivenInvalidUsername_ReturnsNull()
+        {
+            string username = "krivo";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByUsername(username)).Returns(Enumerable.Empty<User>().AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUserByUsername(username);
+
+            // Assert
+            Assert.Null(result);
+        }
+
+        [Fact]
+        public void GetUserByUsername_GivenValidUsername_ReturnsUser()
+        {
+            string username = "tester";
+            var user = new User { Username = username };
+            var users = new List<User> { user };
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByUsername(username)).Returns(users.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            //	Act
+            var result = userService.GetUserByUsername(username);
+
+            // Assert
+            Assert.Equal(user.Username, result.Username);
+        }
     }
 }
