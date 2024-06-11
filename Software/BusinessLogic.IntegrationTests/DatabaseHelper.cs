@@ -27,7 +27,7 @@ namespace BusinessLogic.IntegrationTests
 
 		private static void Connect()
 		{
-			string connectionString = ConfigurationManager.ConnectionStrings["TestDatabase"].ConnectionString;
+			string connectionString = ConfigurationManager.ConnectionStrings["DatabaseModelConnection"].ConnectionString;
 			_connection = new SqlConnection(connectionString);
 			_connection.Open();
 		}
