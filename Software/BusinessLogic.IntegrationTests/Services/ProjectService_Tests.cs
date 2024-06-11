@@ -1,11 +1,8 @@
 ﻿using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
-using System;
+using EntitiesLayer.Views;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
@@ -161,6 +158,36 @@ namespace BusinessLogic.IntegrationTests.Services {
             }
             //Assert
             Assert.Null(project);
+        }
+
+        [Fact]
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenIdOfUserWithProjects_ReturnsUnfinishedProjectsViewsList() {
+            //Arrange
+            User user = new User { Id = 1 };
+            List<UnfinishedProjectView> unfinishedProjects;
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                unfinishedProjects = projectService.GetUnfinishedProjectsAsViewsByUserId(user.Id);
+            }
+
+            //Assert
+            Assert.NotEmpty(unfinishedProjects);
+        }
+
+        [Fact]
+        public void GetUnfinishedProjectsAsViewsByUserId_GivenIdOfUserWithoutProjects_ReturnEmptyList() {
+            //Arrange
+            User user = new User { Id = 0 };
+            List<UnfinishedProjectView> unfinishedProjects;
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                unfinishedProjects = projectService.GetUnfinishedProjectsAsViewsByUserId(user.Id);
+            }
+
+            //Assert
+            Assert.Empty(unfinishedProjects);
         }
     }
 }
