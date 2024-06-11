@@ -182,6 +182,93 @@ namespace BusinessLogic.IntegrationTests.Services
 			return count;
 		}
 
+		[Fact]
+		public void GetTasksWithExpensesByProjectId_GivenValidProjectId_ReturnsTaskWithExpenses()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 1;
+
+			//Act
+			returnedTasks = GetTasksWithExpensesByProjectId(projectId);
+
+			//Assert
+			Action[] actions = {
+				() => Assert.Single(returnedTasks),
+				()=>Assert.True(returnedTasks[0].Expenses>0)
+			};
+
+			Assert.Multiple(actions);
+		}
+
+		[Fact]
+		public void GetTasksWithExpensesByProjectId_GivenInvalidProjectId_ReturnsTaskWithExpenses()
+		{
+			//Arrange
+			List<Task> returnedTasks;
+			int projectId = 0;
+
+			//Act
+			returnedTasks = GetTasksWithExpensesByProjectId(projectId);
+
+			//Assert
+			Assert.Empty(returnedTasks);
+		}
+
+		private List<Task> GetTasksWithExpensesByProjectId(int projectId)
+		{
+			List<Task> tasks;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				tasks = taskService.GetTasksWithExpensesByProjectId(projectId);
+			}
+			return tasks;
+		}
+
+		[Fact]
+
+		public void GetTaskExpensesSumByProjectId_GivenValidProjectId_ReturnsExpectedSum()
+		{
+			//Arrange
+			int projectId = 1;
+			decimal expectedSum = 10;
+			decimal sum;
+
+			//Act
+			sum = GetTaskExpensesSumByProjectId(projectId);
+
+			//Assert
+			Assert.Equal(expectedSum, sum);
+		}
+
+		[Fact]
+		public void GetTaskExpensesSumByProjectId_GivenInvalidProjectId_ReturnsZero()
+		{
+			//Arrange
+			int projectId = 0;
+			decimal expectedSum = 0;
+			decimal sum;
+
+			//Act
+			sum = GetTaskExpensesSumByProjectId(projectId);
+
+			//Assert
+			Assert.Equal(expectedSum, sum);
+		}
+
+		private decimal GetTaskExpensesSumByProjectId(int projectId)
+		{
+			decimal count;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				count = taskService.GetTaskExpensesSumByProjectId(projectId);
+			}
+			return count;
+		}
+
+
 
 	}
 }
