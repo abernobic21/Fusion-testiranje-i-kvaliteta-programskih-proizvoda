@@ -15,7 +15,9 @@ Project("{54435603-DBB4-11D2-8724-00A0C9A8B90C}") = "Setup", "Setup\Setup.vdproj
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{3B777210-CD78-4799-B66E-7EAFC2288A5C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogic.UnitTests", "BusinessLogic.UnitTests\BusinessLogic.UnitTests.csproj", "{FE9EC192-52C7-40F5-87DE-E2E5F648CB66}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BusinessLogic.UnitTests", "BusinessLogic.UnitTests\BusinessLogic.UnitTests.csproj", "{FE9EC192-52C7-40F5-87DE-E2E5F648CB66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BusinessLogic.IntegrationTests", "BusinessLogic.IntegrationTests\BusinessLogic.IntegrationTests.csproj", "{EC64DB99-2618-4B19-8798-FDE84393957C}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,12 +47,17 @@ Global
 		{FE9EC192-52C7-40F5-87DE-E2E5F648CB66}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FE9EC192-52C7-40F5-87DE-E2E5F648CB66}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FE9EC192-52C7-40F5-87DE-E2E5F648CB66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EC64DB99-2618-4B19-8798-FDE84393957C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC64DB99-2618-4B19-8798-FDE84393957C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC64DB99-2618-4B19-8798-FDE84393957C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC64DB99-2618-4B19-8798-FDE84393957C}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{FE9EC192-52C7-40F5-87DE-E2E5F648CB66} = {3B777210-CD78-4799-B66E-7EAFC2288A5C}
+		{EC64DB99-2618-4B19-8798-FDE84393957C} = {3B777210-CD78-4799-B66E-7EAFC2288A5C}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {5AC0005C-7E31-4F16-A937-2D69460D4DF0}
