@@ -423,7 +423,9 @@ namespace BusinessLogic.IntegrationTests
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Tasks] ([ProjectId] ,[Name] ,[Description] ,[Deadline] ,[TaskStatusId] ,[TaskPriorityId] ,[Expenses] ,[StartTime] ,[FinishTime]) VALUES
-				(1, 'Zadatak 1', 'Opis prvog zadatka', '1.1.2024', 1, 1, 0, '1.1.2024', '1.1.2024')";
+				(1, 'Zadatak 1', 'Opis prvog zadatka', '1.1.2024', 1, 1, 10, '1.1.2024', '1.1.2024'),
+				(1, 'Zadatak 2', 'Opis drugpg zadatka', '1.1.2024', 2, 1, 0, '1.1.2024', '1.1.2024'),
+				(1, 'Zadatak 3', 'Opis treceg zadatka', '1.1.2024', 2, 1, 0, '1.1.2024', '1.1.2024')";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoAssigness() {
