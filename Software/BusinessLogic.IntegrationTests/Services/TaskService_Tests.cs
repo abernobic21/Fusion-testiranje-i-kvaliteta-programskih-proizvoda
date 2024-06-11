@@ -1,5 +1,4 @@
-﻿using BusinessLogicLayer.ServiceInterfaces;
-using BusinessLogicLayer.Services;
+﻿using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
@@ -62,7 +61,7 @@ namespace BusinessLogic.IntegrationTests.Services
 		}
 
 		[Fact]
-		public void GetTasksByProjectIdAndTaskStatusId_GivenValidProjectId_ReturnsTaskWithGivenProjectIdAndTaskStatusId()
+		public void GetTasksByProjectIdAndTaskStatusId_GivenValidProjectIdAndTaskStatusId_ReturnsTaskWithGivenProjectIdAndTaskStatusId()
 		{
 			//Arrange
 			List<Task> returnedTasks;
@@ -121,6 +120,66 @@ namespace BusinessLogic.IntegrationTests.Services
 				tasks = taskService.GetTasksByProjectIdAndTaskStatusId(projectId, taskStatusId);
 			}
 			return tasks;
+		}
+
+
+
+		[Theory]
+		[InlineData(1,1,1)]
+		[InlineData(1, 2, 2)]
+		public void GetTasksCountByProjectIdAndStatus_GivenValidProjectIdAndTaskStatusId_ReturnsExpectedCount(int projectId, int taskStatusId, int expectedCount)
+		{
+			//Arrange
+			int count;
+
+			//Act
+			count = GetTasksCountByProjectIdAndStatus(projectId, taskStatusId);
+
+			//Assert
+			Assert.Equal(expectedCount, count);
+		}
+
+		[Fact]
+		public void GetTasksCountByProjectIdAndStatus_GivenInvalidProjectId_ReturnsZero()
+		{
+			//Arrange
+			int projectId = 0;
+			int taskStatusId = 1;
+			int count;
+			int expectedCount = 0;
+
+			//Act
+			count = GetTasksCountByProjectIdAndStatus(projectId, taskStatusId);
+
+			//Assert
+			Assert.Equal(expectedCount, count);
+		}
+
+		[Fact]
+		public void GetTasksCountByProjectIdAndStatus_GivenInvalidTaskStatusId_ReturnsZero()
+		{
+			//Arrange
+			int projectId = 1;
+			int taskStatusId = 0;
+			int count;
+			int expectedCount = 0;
+
+			//Act
+			count = GetTasksCountByProjectIdAndStatus(projectId, taskStatusId);
+
+			//Assert
+			Assert.Equal(expectedCount, count);
+		}
+
+		private int GetTasksCountByProjectIdAndStatus(int projectId, int taskStatusId)
+		{
+			int count;
+			using (var repository = new TaskRepository())
+			{
+				TaskService taskService = new TaskService(repository);
+				count = taskService.GetTasksCountByProjectIdAndStatus(projectId, taskStatusId);
+			}
+			return count;
 		}
 
 
