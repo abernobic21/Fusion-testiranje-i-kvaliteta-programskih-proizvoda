@@ -311,6 +311,22 @@ namespace BusinessLogic.IntegrationTests.Services {
         [Fact]
         public void GetAllInvitations_GivenUserWithoutInvitations_ReturnsEmptyList() {
             //Arrange
+            User user = new User { Id = 1 };
+            List<Project> projectInvitations;
+
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projectInvitations = projectService.GetAllInvitations(user.Id);
+            }
+
+            //Assert
+            Assert.Empty(projectInvitations);
+        }
+
+        [Fact]
+        public void GetAllInvitations_GivenInvalidId_ReturnsEmptyList() {
+            //Arrange
             User user = new User { Id = 0 };
             List<Project> projectInvitations;
 
