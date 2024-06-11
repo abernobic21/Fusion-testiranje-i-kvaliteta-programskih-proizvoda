@@ -66,5 +66,75 @@ namespace BusinessLogic.IntegrationTests.Services {
             Assert.Empty(projects);
         }
 
+
+        [Fact]
+        public void GetProjectsByUserAndProjectRole_GivenValidIds_ReturnsProjectsList() {
+            // Arrange
+            User user = new User { Id = 1, };
+            ProjectRole projectRole = new ProjectRole { Id = 1 };
+            List<Project> projects;
+
+            //	Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
+            }
+
+            // Assert
+            Assert.NotEmpty(projects);
+        }
+
+        [Fact]
+        public void GetProjectsByUserAndProjectRole_GivenInvalidUserId_ReturnsEmptyList() {
+            // Arrange
+            User user = new User { Id = 999999, };
+            ProjectRole projectRole = new ProjectRole { Id = 1 };
+            List<Project> projects;
+
+            //	Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
+            }
+
+            // Assert
+            Assert.Empty(projects);
+        }
+
+        [Fact]
+        public void GetProjectsByUserAndProjectRole_GivenInvalidProjectRoleId_ReturnsEmptyList() {
+            // Arrange
+            User user = new User { Id = 1, };
+            ProjectRole projectRole = new ProjectRole { Id = 9999999 };
+            List<Project> projects;
+
+            //	Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
+            }
+
+            // Assert
+            Assert.Empty(projects);
+        }
+
+        [Fact]
+        public void GetProjectsByUserAndProjectRole_GivenInvalidIds_ReturnsEmptyList() {
+            // Arrange
+            User user = new User { Id = 999999, };
+            ProjectRole projectRole = new ProjectRole { Id = 9999999 };
+            List<Project> projects;
+
+            //	Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
+            }
+
+            // Assert
+            Assert.Empty(projects);
+        }
+
+
     }
 }
