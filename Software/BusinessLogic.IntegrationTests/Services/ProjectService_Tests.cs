@@ -2,7 +2,9 @@
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using EntitiesLayer.Views;
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
@@ -137,6 +139,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project;
             int expectedProjectId = 1;
+            
             //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -151,6 +154,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project;
             int projectId = 0;
+           
             //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -165,6 +169,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             User user = new User { Id = 1 };
             List<UnfinishedProjectView> unfinishedProjects;
+            
             //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -180,6 +185,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             User user = new User { Id = 0 };
             List<UnfinishedProjectView> unfinishedProjects;
+            
             //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -188,6 +194,38 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             //Assert
             Assert.Empty(unfinishedProjects);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsAsViewsByUserId_GivenIdOfUserWithFinishedProjects_ReturnsFinishedProjectsViewsList() {
+            //Arrange
+            User user = new User { Id = 1 };
+            List<FinishedProjectView> finishedProjects;
+            
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                finishedProjects = projectService.GetFinishedProjectsAsViewsByUserId(user.Id);
+            }
+
+            //Assert
+            Assert.NotEmpty(finishedProjects);
+        }
+
+        [Fact]
+        public void GetFinishedProjectsAsViewsByUserId_GivenIdOfUserWithoutFinishedProjects_ReturnsEmptyList() {
+            //Arrange
+            User user = new User { Id = 0 };
+            List<FinishedProjectView> finishedProjects;
+            
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                finishedProjects = projectService.GetFinishedProjectsAsViewsByUserId(user.Id);
+            }
+
+            //Assert
+            Assert.Empty(finishedProjects);
         }
     }
 }
