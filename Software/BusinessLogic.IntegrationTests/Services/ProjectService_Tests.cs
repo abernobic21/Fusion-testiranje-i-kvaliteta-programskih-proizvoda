@@ -8,6 +8,8 @@ using System.Linq;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
+
+    [CollectionDefinition("Non-Parallel Collection", DisableParallelization = true)]
     public class ProjectService_Tests {
 
         public ProjectService_Tests() {
@@ -230,27 +232,29 @@ namespace BusinessLogic.IntegrationTests.Services {
 
         [Fact]
         public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenValidIds_ReturnsProjectsList() {
-            // Arrange
+            //Arrange
             User user = new User { Id = 1 };
             ProjectRole projectRole = new ProjectRole { Id = 1 };
             List<Project> projects;
-            //	Act
+            
+            //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
             }
 
-            // Assert
+            //Assert
             Assert.NotEmpty(projects);
         }
 
         [Fact]
         public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenInvalidUserId_ReturnsEmptyList() {
-            // Arrange
+            //Arrange
             User user = new User { Id = 0 };
             ProjectRole projectRole = new ProjectRole { Id = 1 };
             List<Project> projects;
-            //	Act
+            
+            //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
@@ -266,6 +270,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             User user = new User { Id = 1 };
             ProjectRole projectRole = new ProjectRole { Id = 0 };
             List<Project> projects;
+            
             //	Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
@@ -278,17 +283,18 @@ namespace BusinessLogic.IntegrationTests.Services {
 
         [Fact]
         public void GetFinishedProjectsByUserIdAndProjectRoleId_GivenInvalidIds_ReturnsEmptyList() {
-            // Arrange
+            //Arrange
             User user = new User { Id = 0 };
             ProjectRole projectRole = new ProjectRole { Id = 0 };
             List<Project> projects;
-            //	Act
+            
+            //Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
             }
 
-            // Assert
+            //Assert
             Assert.Empty(projects);
         }
 
@@ -338,6 +344,36 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             //Assert
             Assert.Empty(projectInvitations);
+        }
+
+        [Fact]
+        public void DeleteProject_ProjectWasDeleted_ReturnsChanges() {
+            //Arrange
+            Project project = new Project { Id = 1};
+            int affectedRows;
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                affectedRows = projectService.DeleteProject(project);
+            }
+
+            //Arrange
+            Assert.NotEqual(0, affectedRows);
+        }
+
+        [Fact]
+        public void DeleteProject_ProjectWasNotDeleted_ReturnsChanges() {
+            //Arrange
+            Project project = new Project { Id = 0 };
+            int affectedRows;
+            //Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                affectedRows = projectService.DeleteProject(project);
+            }
+
+            //Arrange
+            Assert.Equal(0, affectedRows);
         }
     }
 }
