@@ -90,7 +90,7 @@ namespace BusinessLogic.UnitTests.Services
         }
 
         [Fact]
-        public void GetScheaduledMeetingsByProjectId_GivenValidProjectIdWithMeetings_ReturnsListOfMeetings()
+        public void GetScheaduledMeetingsByProjectId_GivenValidProjectIdWithScheduledMeetings_ReturnsListOfMeetings()
         {
             // Arrange
             int projectId = 1;
@@ -105,6 +105,72 @@ namespace BusinessLogic.UnitTests.Services
 
             //	Act
             var result = meetingService.GetScheaduledMeetingsByProjectId(projectId);
+
+            // Assert
+            Action[] actions = {
+                () => Assert.Contains(meeting1, result),
+                () => Assert.Contains(meeting2, result)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetFinishedMeetingsByProjectId_GivenInvalidProjectId_ReturnsEmptyList()
+        {
+            // Arrange
+            var finishedMeetings = new List<Meeting>();
+            int projectId = -3;
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetFinishedMeetingsByProjectId(projectId)).Returns(finishedMeetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetFinishedMeetingsByProjectId(projectId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetFinishedMeetingsByProjectId_GivenProjectIdWithoutFinishedMeetings_ReturnsEmptyList()
+        {
+            // Arrange
+            int projectId = 1;
+            var meeting1 = new Meeting { Id = 1, FinishTime = null, ProjectId = projectId };
+            var scheduledMeetings = new List<Meeting> { meeting1 };
+            var finishedMeetings = new List<Meeting>();
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetFinishedMeetingsByProjectId(projectId)).Returns(finishedMeetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetFinishedMeetingsByProjectId(projectId);
+
+            // Assert
+            Assert.Empty(result);
+        }
+
+        [Fact]
+        public void GetFinishedMeetingsByProjectId_GivenProjectIdWithFinishedMeetings_ReturnsListOfMeetings()
+        {
+            // Arrange
+            int projectId = 1;
+            var meeting1 = new Meeting { Id = 1, FinishTime = DateTime.UtcNow, ProjectId = projectId };
+            var meeting2 = new Meeting { Id = 2, FinishTime = DateTime.UtcNow, ProjectId = projectId };
+            var finishedMeetings = new List<Meeting> { meeting1, meeting2 };
+
+            var meetingRepository = A.Fake<IMeetingRepository>();
+            A.CallTo(() => meetingRepository.GetFinishedMeetingsByProjectId(projectId)).Returns(finishedMeetings.AsQueryable());
+
+            var meetingService = new MeetingService(meetingRepository);
+
+            //	Act
+            var result = meetingService.GetFinishedMeetingsByProjectId(projectId);
 
             // Assert
             Action[] actions = {
