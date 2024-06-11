@@ -11,6 +11,7 @@ namespace BusinessLogic.IntegrationTests
 			Connect();
 			DropTables();
 			CreateTables();
+			InsertData();
 			Disconnect();
 		}
 
@@ -55,6 +56,16 @@ namespace BusinessLogic.IntegrationTests
 			CreateProgressCommentsTable();
 		}
 
+		private static void InsertData() {
+			InsertDataIntoUsers();
+            InsertDataIntoProjects();
+			InsertDataIntoTeamMembers();
+			InsertDataIntoTasks();
+			InsertDataIntoAssigness();
+			InsertDataIntoProgressComments();
+			InsertDataIntoMeetings();
+			InsertDataIntoAttendees();
+        }
 
 		private static void ExecuteSqlCommand(string sqlCommand)
 		{
@@ -103,13 +114,11 @@ namespace BusinessLogic.IntegrationTests
 				";
 			ExecuteSqlCommand(sql);
 		}
-
-
-
-		private static void DropAttendeesTable()
+        private static void DropAttendeesTable()
 		{
 			string sql = @"
-				USE [RPP2324_T14_DB]
+
+                USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[Attendees] DROP CONSTRAINT [FK_attendees_Toteam_members]
 				ALTER TABLE [dbo].[Attendees] DROP CONSTRAINT [FK_attendees_Tomeetings]
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Attendees]') AND type in (N'U'))
@@ -388,5 +397,65 @@ namespace BusinessLogic.IntegrationTests
 									";
 			ExecuteSqlCommand(sql);
 		}
-	}
+
+        private static void InsertDataIntoUsers() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[Users] ([Email] ,[Username] ,[Password] ,[RegistrationDate] ,[OpenProfile]) VALUES 
+				('ivan@gmail.com','Ivan','1234','6.11.2024',1)";
+            ExecuteSqlCommand(sql);
+        }
+        private static void InsertDataIntoProjects() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[Projects] ([Name] ,[Description] ,[Budget] ,[Deadline] ,[Finished] ,[FinishDate] ,[StartDate]) VALUES
+				('Projekat 1', 'Ovo je projekat', 1000, '1.1.2024', 1, '1.1.2024','1.1.2024')";
+            ExecuteSqlCommand(sql);
+        }
+        private static void InsertDataIntoTeamMembers() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[TeamMembers] ([UserId] ,[ProjectId] ,[InviteAccepted] ,[ProjectRoleId]) VALUES
+				(1, 1, 1, 1)";
+            ExecuteSqlCommand(sql);
+        }
+        private static void InsertDataIntoTasks() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[Tasks] ([ProjectId] ,[Name] ,[Description] ,[Deadline] ,[TaskStatusId] ,[TaskPriorityId] ,[Expenses] ,[StartTime] ,[FinishTime]) VALUES
+				(1, 'Zadatak 1', 'Opis prvog zadatka', '1.1.2024', 1, 1, 0, '1.1.2024', '1.1.2024')";
+            ExecuteSqlCommand(sql);
+        }
+        private static void InsertDataIntoAssigness() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[Assignees] ([TaskId] ,[TeamMemberUserId] ,[TeamMemberProjectId]) VALUES 
+				(1, 1, 1)";
+            ExecuteSqlCommand(sql);
+        }
+        private static void InsertDataIntoProgressComments() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[ProgressComments] ([AssigneeTaskId] ,[AssigneeTeamMemberUserId] ,[AssigneeTeamMemberProjectId] ,[Comment] ,[Date]) VALUES
+				(1, 1, 1, 'Komentar', '1.1.2024')";
+            ExecuteSqlCommand(sql);
+        }
+
+        private static void InsertDataIntoMeetings() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[Meetings] ([ProjectId] ,[Subject] ,[Description] ,[Record] ,[FinishTime] ,[HoldingTime]) VALUES
+				(1, 'Prvi sastanak','Opis', 'Zapis', '1.1.2024', '1.1.2024')";
+            ExecuteSqlCommand(sql);
+        }
+
+        private static void InsertDataIntoAttendees() {
+            string sql = @"
+				USE [RPP2324_T14_DB]
+				INSERT INTO [dbo].[Attendees] ([MeetingId] ,[TeamMemberUserId] ,[TeamMemberProjectId] ,[Attended]) VALUES
+				(1, 1, 1, 1)";
+            ExecuteSqlCommand(sql);
+        }
+
+    }
 }
