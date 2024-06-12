@@ -4,6 +4,7 @@ using EntitiesLayer;
 using FakeItEasy;
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.Authentication
@@ -61,6 +62,75 @@ namespace BusinessLogic.UnitTests.Authentication
 
             //Assert
             Assert.Null(Authenticator.LoggedInUser);
+        }
+
+        [Fact]
+        public void IsPasswordValid_ValidUserAndPassword_ReturnsTrue()
+        {
+            // Arrange
+            var methodEncryptPassword = typeof(Authenticator).GetMethod("EncryptPassword", BindingFlags.NonPublic | BindingFlags.Static);
+            var encryptedPassword = (string)methodEncryptPassword.Invoke(null, new object[] { "password123", "2024-01-01 00:00:00" });
+
+            var user = new User
+            {
+                Username = "tester",
+                Password = encryptedPassword,
+                RegistrationDate = new DateTime(2024, 1, 1)
+            };
+            string password = "password123";
+
+            // Act
+            var methodIsPasswordValid = typeof(Authenticator).GetMethod("IsPasswordValid", BindingFlags.NonPublic | BindingFlags.Static);
+            bool result = (bool)methodIsPasswordValid.Invoke(null, new object[] { user, password });
+
+            // Assert
+            Assert.True(result);
+        }
+
+        [Fact]
+        public void IsPasswordValid_ValidUserInvalidPassword_ReturnsFalse()
+        {
+            // Arrange
+            var methodEncryptPassword = typeof(Authenticator).GetMethod("EncryptPassword", BindingFlags.NonPublic | BindingFlags.Static);
+            var encryptedPassword = (string)methodEncryptPassword.Invoke(null, new object[] { "password123", "2024-01-01 00:00:00" });
+
+            var user = new User
+            {
+                Username = "tester",
+                Password = encryptedPassword,
+                RegistrationDate = new DateTime(2024, 1, 1)
+            };
+            string password = "wrong";
+
+            // Act
+            var methodIsPasswordValid = typeof(Authenticator).GetMethod("IsPasswordValid", BindingFlags.NonPublic | BindingFlags.Static);
+            bool result = (bool)methodIsPasswordValid.Invoke(null, new object[] { user, password });
+
+            // Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public void IsPasswordValid_ValidUserEmptyPassword_ReturnsFalse()
+        {
+            // Arrange
+            var methodEncryptPassword = typeof(Authenticator).GetMethod("EncryptPassword", BindingFlags.NonPublic | BindingFlags.Static);
+            var encryptedPassword = (string)methodEncryptPassword.Invoke(null, new object[] { "password123", "2024-01-01 00:00:00" });
+
+            var user = new User
+            {
+                Username = "tester",
+                Password = encryptedPassword,
+                RegistrationDate = new DateTime(2024, 1, 1)
+            };
+            string password = "";
+
+            // Act
+            var methodIsPasswordValid = typeof(Authenticator).GetMethod("IsPasswordValid", BindingFlags.NonPublic | BindingFlags.Static);
+            bool result = (bool)methodIsPasswordValid.Invoke(null, new object[] { user, password });
+
+            // Assert
+            Assert.False(result);
         }
     }
 }
