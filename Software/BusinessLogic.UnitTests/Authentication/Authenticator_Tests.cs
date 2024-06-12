@@ -49,5 +49,18 @@ namespace BusinessLogic.UnitTests.Authentication
             //Assert
             Assert.True(result);
         }
+
+        [Fact]
+        public void LogOut_SuccessfullyLoggedOut_LoggedInUserIsNull()
+        {
+            //Arrange
+            Authenticator.LoggedInUser = new User { Username = "tester" };
+
+            //Act
+            Authenticator.LogOut();
+
+            //Assert
+            Assert.Null(Authenticator.LoggedInUser);
+        }
     }
 }
