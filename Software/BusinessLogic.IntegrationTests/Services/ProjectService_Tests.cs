@@ -393,5 +393,53 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Assert.Equal(1, affectedRows);
         }
+
+        [Fact]
+        public void UpdateProject_ProjectWasUpdated_ReturnsZero() {
+            // Arrange
+            Project updatedProject = new Project { Id = 0, Name = "Novi naziv" };
+            int affectedRows;
+
+            // Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                affectedRows = projectService.UpdateProject(updatedProject);
+            }
+
+            //Arrange
+            Assert.Equal(0, affectedRows);
+        }
+
+        [Fact]
+        public void FinishProject_ProjectWasFinished_ReturnsOne() {
+            // Arrange
+            Project projectToFinish = new Project { Id = 2};
+            int affectedRows;
+
+            // Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                affectedRows = projectService.UpdateProject(projectToFinish);
+            }
+
+            //Arrange
+            Assert.Equal(1, affectedRows);
+        }
+
+        [Fact]
+        public void FinishProject_GivenInvalidId_ReturnsOne() {
+            // Arrange
+            Project projectToFinish = new Project { Id = 0 };
+            int affectedRows;
+
+            // Act
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                affectedRows = projectService.UpdateProject(projectToFinish);
+            }
+
+            //Arrange
+            Assert.Equal(1, affectedRows);
+        }
     }
 }
