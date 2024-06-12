@@ -132,5 +132,19 @@ namespace BusinessLogic.UnitTests.Authentication
             // Assert
             Assert.False(result);
         }
+
+        [Fact]
+        public void SetLoggedInUser_UserSuccessfullySet_LoggedInUserIsGivenUser()
+        {
+            //Arrange
+            var user = new User { Username = "tester" };
+
+            //Act
+            var methodSetLoggedInUser = typeof(Authenticator).GetMethod("SetLoggedInUser", BindingFlags.NonPublic | BindingFlags.Static);
+            methodSetLoggedInUser.Invoke(null, new object[] { user });
+
+            //Assert
+            Assert.Equal(user, Authenticator.LoggedInUser);
+        }
     }
 }
