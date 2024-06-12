@@ -22,20 +22,27 @@ namespace BusinessLogic.IntegrationTests.Services {
             ProjectRole leaderRole = new ProjectRole { Id = 1 };
             User user = new User { Id = 1 };
             TeamMember teamMember = new TeamMember { User = user, ProjectRole = leaderRole };
-            Project project = new Project { Id = 100, Name = "Projekt"};
+            Project project = new Project { Id = 100, Name = "Projekt" };
             project.TeamMembers.Add(teamMember);
             int numberOfAffectedRows;
 
             //Act
+            numberOfAffectedRows = AddProject(project);
+
+            //Assert
+            Assert.Equal(2, numberOfAffectedRows);
+        }
+
+        private int AddProject(Project project) {
+            int numberOfAffectedRows;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 numberOfAffectedRows = projectService.AddProject(project);
             }
 
-            //Assert
-            Assert.Equal(2, numberOfAffectedRows);
+            return numberOfAffectedRows;
         }
-       
+
         [Fact]
         public void GetProjectsByUserId_GivenIdOfUserWithProjects_ReturnsProjectsList() {
             //Arrange
@@ -43,10 +50,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             User user = new User { Id = 1 };
 
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetProjectsByUserId(user.Id);
-            }
+            projects = GetProjectsByUserId(user);
 
             //Arrange
             Assert.NotEmpty(projects);
@@ -58,13 +62,21 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projects;
             User user = new User { Id = 0 };
             //Act
+            projects = GetProjectsByUserId(user);
+
+
+            //Arrange
+            Assert.Empty(projects);
+        }
+
+        private List<Project> GetProjectsByUserId(User user) {
+            List<Project> projects;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projects = projectService.GetProjectsByUserId(user.Id);
             }
 
-            //Arrange
-            Assert.Empty(projects);
+            return projects;
         }
 
 
@@ -76,10 +88,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projects;
 
             //	Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
-            }
+            projects = GetProjectsByUserAndProjectRole(user, projectRole);
 
             // Assert
             Assert.NotEmpty(projects);
@@ -93,10 +102,8 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projects;
 
             //	Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
-            }
+            projects = GetProjectsByUserAndProjectRole(user, projectRole);
+
 
             // Assert
             Assert.Empty(projects);
@@ -110,10 +117,8 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projects;
 
             //	Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
-            }
+            projects = GetProjectsByUserAndProjectRole(user, projectRole);
+
 
             // Assert
             Assert.Empty(projects);
@@ -127,13 +132,21 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projects;
 
             //	Act
+            projects = GetProjectsByUserAndProjectRole(user, projectRole);
+
+
+            // Assert
+            Assert.Empty(projects);
+        }
+
+        private List<Project> GetProjectsByUserAndProjectRole(User user, ProjectRole projectRole) {
+            List<Project> projects;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projects = projectService.GetProjectsByUserAndProjectRole(user.Id, projectRole.Id);
             }
 
-            // Assert
-            Assert.Empty(projects);
+            return projects;
         }
 
         [Fact]
@@ -141,12 +154,10 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project;
             int expectedProjectId = 1;
-            
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                project = projectService.GetProjectById(expectedProjectId);
-            }
+            project = GetProjectById(expectedProjectId);
+
             //Assert
             Assert.Equal(expectedProjectId, project.Id);
         }
@@ -156,14 +167,23 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project;
             int projectId = 0;
-           
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                project = projectService.GetProjectById(projectId);
-            }
+            project = GetProjectById(projectId);
+
+
             //Assert
             Assert.Null(project);
+        }
+
+        private Project GetProjectById(int expectedProjectId) {
+            Project project;
+            using (var projectRepository = new ProjectRepository()) {
+                ProjectService projectService = new ProjectService(projectRepository);
+                project = projectService.GetProjectById(expectedProjectId);
+            }
+
+            return project;
         }
 
         [Fact]
@@ -171,12 +191,9 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             User user = new User { Id = 1 };
             List<UnfinishedProjectView> unfinishedProjects;
-            
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                unfinishedProjects = projectService.GetUnfinishedProjectsAsViewsByUserId(user.Id);
-            }
+            unfinishedProjects = GetUnfinishedProjectsAsViiewsByUserId(user);
 
             //Assert
             Assert.NotEmpty(unfinishedProjects);
@@ -187,15 +204,22 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             User user = new User { Id = 0 };
             List<UnfinishedProjectView> unfinishedProjects;
-            
+
             //Act
+            unfinishedProjects = GetUnfinishedProjectsAsViiewsByUserId(user);
+
+            //Assert
+            Assert.Empty(unfinishedProjects);
+        }
+
+        private List<UnfinishedProjectView> GetUnfinishedProjectsAsViiewsByUserId(User user) {
+            List<UnfinishedProjectView> unfinishedProjects;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 unfinishedProjects = projectService.GetUnfinishedProjectsAsViewsByUserId(user.Id);
             }
 
-            //Assert
-            Assert.Empty(unfinishedProjects);
+            return unfinishedProjects;
         }
 
         [Fact]
@@ -203,12 +227,10 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             User user = new User { Id = 1 };
             List<FinishedProjectView> finishedProjects;
-            
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                finishedProjects = projectService.GetFinishedProjectsAsViewsByUserId(user.Id);
-            }
+            finishedProjects = GetFinishedProjectsAsViewsByUserId(user);
+
 
             //Assert
             Assert.NotEmpty(finishedProjects);
@@ -219,15 +241,22 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             User user = new User { Id = 0 };
             List<FinishedProjectView> finishedProjects;
-            
+
             //Act
+            finishedProjects = GetFinishedProjectsAsViewsByUserId(user);
+
+            //Assert
+            Assert.Empty(finishedProjects);
+        }
+
+        private List<FinishedProjectView> GetFinishedProjectsAsViewsByUserId(User user) {
+            List<FinishedProjectView> finishedProjects;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 finishedProjects = projectService.GetFinishedProjectsAsViewsByUserId(user.Id);
             }
 
-            //Assert
-            Assert.Empty(finishedProjects);
+            return finishedProjects;
         }
 
         [Fact]
@@ -236,12 +265,10 @@ namespace BusinessLogic.IntegrationTests.Services {
             User user = new User { Id = 1 };
             ProjectRole projectRole = new ProjectRole { Id = 1 };
             List<Project> projects;
-            
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
-            }
+            projects = GetFinishedProjectsByUserIdAndProjectRoleId(user, projectRole);
+
 
             //Assert
             Assert.NotEmpty(projects);
@@ -253,12 +280,10 @@ namespace BusinessLogic.IntegrationTests.Services {
             User user = new User { Id = 0 };
             ProjectRole projectRole = new ProjectRole { Id = 1 };
             List<Project> projects;
-            
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
-            }
+            projects = GetFinishedProjectsByUserIdAndProjectRoleId(user, projectRole);
+
 
             // Assert
             Assert.Empty(projects);
@@ -270,12 +295,10 @@ namespace BusinessLogic.IntegrationTests.Services {
             User user = new User { Id = 1 };
             ProjectRole projectRole = new ProjectRole { Id = 0 };
             List<Project> projects;
-            
+
             //	Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
-            }
+            projects = GetFinishedProjectsByUserIdAndProjectRoleId(user, projectRole);
+
 
             // Assert
             Assert.Empty(projects);
@@ -287,15 +310,22 @@ namespace BusinessLogic.IntegrationTests.Services {
             User user = new User { Id = 0 };
             ProjectRole projectRole = new ProjectRole { Id = 0 };
             List<Project> projects;
-            
+
             //Act
+            projects = GetFinishedProjectsByUserIdAndProjectRoleId(user, projectRole);
+
+            //Assert
+            Assert.Empty(projects);
+        }
+
+        private List<Project> GetFinishedProjectsByUserIdAndProjectRoleId(User user, ProjectRole projectRole) {
+            List<Project> projects;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projects = projectService.GetFinishedProjectsByUserIdAndProjectRoleId(user.Id, projectRole.Id);
             }
 
-            //Assert
-            Assert.Empty(projects);
+            return projects;
         }
 
         [Fact]
@@ -321,10 +351,8 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projectInvitations;
 
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                projectInvitations = projectService.GetAllInvitations(user.Id);
-            }
+            projectInvitations = GetAllInvitations(user);
+
 
             //Assert
             Assert.Empty(projectInvitations);
@@ -337,13 +365,20 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<Project> projectInvitations;
 
             //Act
+            projectInvitations = GetAllInvitations(user);
+
+            //Assert
+            Assert.Empty(projectInvitations);
+        }
+
+        private List<Project> GetAllInvitations(User user) {
+            List<Project> projectInvitations;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 projectInvitations = projectService.GetAllInvitations(user.Id);
             }
 
-            //Assert
-            Assert.Empty(projectInvitations);
+            return projectInvitations;
         }
 
         [Fact]
@@ -351,12 +386,10 @@ namespace BusinessLogic.IntegrationTests.Services {
             //Arrange
             Project project = new Project { Id = 1};
             int affectedRows;
-            
+
             //Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                affectedRows = projectService.DeleteProject(project);
-            }
+            affectedRows = DeleteProject(project);
+
 
             //Arrange
             Assert.NotEqual(0, affectedRows);
@@ -369,13 +402,20 @@ namespace BusinessLogic.IntegrationTests.Services {
             int affectedRows;
 
             //Act
+            affectedRows = DeleteProject(project);
+
+            //Arrange
+            Assert.Equal(0, affectedRows);
+        }
+
+        private int DeleteProject(Project project) {
+            int affectedRows;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 affectedRows = projectService.DeleteProject(project);
             }
 
-            //Arrange
-            Assert.Equal(0, affectedRows);
+            return affectedRows;
         }
 
         [Fact]
@@ -385,10 +425,8 @@ namespace BusinessLogic.IntegrationTests.Services {
             int affectedRows;
 
             // Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                affectedRows = projectService.UpdateProject(updatedProject);
-            }
+            affectedRows = UpdateProject(updatedProject);
+
 
             //Arrange
             Assert.Equal(1, affectedRows);
@@ -401,13 +439,20 @@ namespace BusinessLogic.IntegrationTests.Services {
             int affectedRows;
 
             // Act
+            affectedRows = UpdateProject(updatedProject);
+
+            //Arrange
+            Assert.Equal(0, affectedRows);
+        }
+
+        private int UpdateProject(Project updatedProject) {
+            int affectedRows;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 affectedRows = projectService.UpdateProject(updatedProject);
             }
 
-            //Arrange
-            Assert.Equal(0, affectedRows);
+            return affectedRows;
         }
 
         [Fact]
@@ -417,10 +462,8 @@ namespace BusinessLogic.IntegrationTests.Services {
             int affectedRows;
 
             // Act
-            using (var projectRepository = new ProjectRepository()) {
-                ProjectService projectService = new ProjectService(projectRepository);
-                affectedRows = projectService.FinishProject(projectToFinish.Id);
-            }
+            affectedRows = FinishProject(projectToFinish);
+
 
             //Arrange
             Assert.Equal(1, affectedRows);
@@ -433,13 +476,20 @@ namespace BusinessLogic.IntegrationTests.Services {
             int affectedRows;
 
             // Act
+            affectedRows = FinishProject(projectToFinish);
+
+            //Arrange
+            Assert.Equal(0, affectedRows);
+        }
+
+        private static int FinishProject(Project projectToFinish) {
+            int affectedRows;
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
                 affectedRows = projectService.FinishProject(projectToFinish.Id);
             }
 
-            //Arrange
-            Assert.Equal(0, affectedRows);
+            return affectedRows;
         }
     }
 }
