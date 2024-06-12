@@ -35,7 +35,7 @@ namespace BusinessLogic.UnitTests.Authentication
             var user = new User
             {
                 Username = "tester",
-                Password = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b",
+                Password = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b", // "lozinka"
                 RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0)
             };
             string usernameOrEmail = "tester";
@@ -145,6 +145,38 @@ namespace BusinessLogic.UnitTests.Authentication
 
             //Assert
             Assert.Equal(user, Authenticator.LoggedInUser);
+        }
+
+        [Fact]
+        public void EncryptPassword_ValidPasswordAndDate_ReturnsExpectedHash()
+        {
+            // Arrange
+            string password = "lozinka";
+            string registrationDate = "2023-06-11 12:00:00";
+            string expectedHash = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b"; // "lozinka"
+
+            // Act
+            var methodEncryptPassword = typeof(Authenticator).GetMethod("EncryptPassword", BindingFlags.NonPublic | BindingFlags.Static);
+            string result = (string)methodEncryptPassword.Invoke(null, new object[] { password, registrationDate });
+
+            // Assert
+            Assert.Equal(expectedHash, result);
+        }
+
+        [Fact]
+        public void EncryptPassword_InvalidPasswordOrDate_ReturnsWrongHash()
+        {
+            // Arrange
+            string password = "wrong";
+            string registrationDate = "2023-06-11 12:00:00";
+            string expectedHash = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b"; // "lozinka"
+
+            // Act
+            var methodEncryptPassword = typeof(Authenticator).GetMethod("EncryptPassword", BindingFlags.NonPublic | BindingFlags.Static);
+            string result = (string)methodEncryptPassword.Invoke(null, new object[] { password, registrationDate });
+
+            // Assert
+            Assert.NotEqual(expectedHash, result);
         }
     }
 }
