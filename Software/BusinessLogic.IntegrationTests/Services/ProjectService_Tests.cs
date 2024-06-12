@@ -419,7 +419,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             // Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
-                affectedRows = projectService.UpdateProject(projectToFinish);
+                affectedRows = projectService.FinishProject(projectToFinish.Id);
             }
 
             //Arrange
@@ -427,7 +427,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void FinishProject_GivenInvalidId_ReturnsOne() {
+        public void FinishProject_GivenInvalidId_ReturnsZero() {
             // Arrange
             Project projectToFinish = new Project { Id = 0 };
             int affectedRows;
@@ -435,11 +435,11 @@ namespace BusinessLogic.IntegrationTests.Services {
             // Act
             using (var projectRepository = new ProjectRepository()) {
                 ProjectService projectService = new ProjectService(projectRepository);
-                affectedRows = projectService.UpdateProject(projectToFinish);
+                affectedRows = projectService.FinishProject(projectToFinish.Id);
             }
 
             //Arrange
-            Assert.Equal(1, affectedRows);
+            Assert.Equal(0, affectedRows);
         }
     }
 }
