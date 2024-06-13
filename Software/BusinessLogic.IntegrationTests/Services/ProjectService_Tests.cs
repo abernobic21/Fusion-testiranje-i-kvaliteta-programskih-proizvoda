@@ -346,7 +346,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         [Fact]
         public void GetAllInvitations_GivenUserWithoutInvitations_ReturnsEmptyList() {
             //Arrange
-            User user = new User { Id = 1 };
+            User user = new User { Id = 0 };
             List<Project> projectInvitations;
 
             //Act
