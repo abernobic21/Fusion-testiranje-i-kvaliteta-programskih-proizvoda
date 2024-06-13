@@ -422,7 +422,8 @@ namespace BusinessLogic.IntegrationTests
 				INSERT INTO [dbo].[TeamMembers] ([UserId] ,[ProjectId] ,[InviteAccepted] ,[ProjectRoleId]) VALUES
 				(1, 1, 1, 1),
 				(1, 2, 1, 1),
-				(2, 1, 0, 2)";
+				(2, 1, 0, 2),
+				(2, 2, 1, 1)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoTasks() {

@@ -146,5 +146,46 @@ namespace BusinessLogic.IntegrationTests.Services {
             }
             return assigneesViews;
         }
+
+
+        [Fact]
+        public void AddAssignees_AssigneesWereAdded_ReturnsTwo() {
+            
+            // Arrange
+            int expectedAffectedRows = 2;
+
+            Assignee assignee1 = new Assignee { TaskId = 2, TeamMemberUserId = 1, TeamMemberProjectId = 2 };
+            Assignee assignee2 = new Assignee { TaskId = 2, TeamMemberUserId = 2, TeamMemberProjectId = 2};
+
+            var assignees = new List<Assignee> { assignee1, assignee2 };
+
+            //	Act
+            int affectedRows = AddAssignees(assignees);
+
+            // Assert
+            Assert.Equal(affectedRows, expectedAffectedRows);
+        }
+
+        [Fact]
+        public void AddAssignees_AssigneesAreNull_ReturnsZero() {
+            // Arrange
+            int expectedAffectedRows = 0;
+
+            var assignees = new List<Assignee> { };
+
+            //	Act
+            var affectedRows = AddAssignees(assignees);
+
+            // Assert
+            Assert.Equal(affectedRows, expectedAffectedRows);
+        }
+
+        private int AddAssignees(List<Assignee> assignees) {
+            using (var assigneeRepository = new AssigneeRepository()) {
+                AssigneeService assigneeService = new AssigneeService(assigneeRepository);
+
+                return assigneeService.AddAssignees(assignees);
+            }
+        }
     }
 }
