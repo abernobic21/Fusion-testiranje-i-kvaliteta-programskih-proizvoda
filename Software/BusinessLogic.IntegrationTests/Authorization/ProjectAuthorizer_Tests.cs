@@ -8,13 +8,16 @@ using Xunit;
 namespace BusinessLogic.IntegrationTests.Authorization {
     public class ProjectAuthorizer_Tests : IDisposable {
 
-        [Fact]
-        public void SetProjectRole_GivenValidUserIdAndProjectId_ReturnsProjectRole() {
-            // Arrange
+        public ProjectAuthorizer_Tests() {
             ProjectAuthorizer.UsersProjectRole = null;
-            var expectedRole = new ProjectRole { Name = "Voditelj" };
+        }
+
+        [Fact]
+        public void SetProjectRole_GivenUserTeamMemberThatIsLeader_SetsLeaderProjectRole() {
+            // Arrange
             var loggedInUser = new User { Id = 1 };
             int projectId = 1;
+            var expectedRoleName = "Voditelj";
             TeamMemberRepository teamMemberRepository = new TeamMemberRepository();
             TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
 
@@ -22,13 +25,29 @@ namespace BusinessLogic.IntegrationTests.Authorization {
             ProjectAuthorizer.SetProjectRole(projectId, loggedInUser.Id, teamMemberService);
 
             // Assert
-            Assert.Equal(expectedRole, ProjectAuthorizer.UsersProjectRole);
+            Assert.Equal(expectedRoleName, ProjectAuthorizer.UsersProjectRole.Name);
+        }
+
+
+        [Fact]
+        public void SetProjectRole_GivenUserTeamMemberThatIsMember_SetsMemberProjectRole() {
+            // Arrange
+            var loggedInUser = new User { Id = 2 };
+            int projectId = 1;
+            var expectedRoleName = "Član";
+            TeamMemberRepository teamMemberRepository = new TeamMemberRepository();
+            TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+
+            // Act
+            ProjectAuthorizer.SetProjectRole(projectId, loggedInUser.Id, teamMemberService);
+
+            // Assert
+            Assert.Equal(expectedRoleName, ProjectAuthorizer.UsersProjectRole.Name);
         }
 
         [Fact]
         public void SetProjectRole_GivenInvalidUserId_ReturnsNull() {
             // Arrange
-            ProjectAuthorizer.UsersProjectRole = null;
             var loggedInUser = new User { Id = 0 };
             int projectId = 1;
             TeamMemberRepository teamMemberRepository = new TeamMemberRepository();
@@ -44,7 +63,6 @@ namespace BusinessLogic.IntegrationTests.Authorization {
         [Fact]
         public void SetProjectRole_GivenInvalidProjectId_ReturnsNull() {
             // Arrange
-            ProjectAuthorizer.UsersProjectRole = null;
             var loggedInUser = new User { Id = 1 };
             int projectId = 0;
             TeamMemberRepository teamMemberRepository = new TeamMemberRepository();
@@ -60,7 +78,6 @@ namespace BusinessLogic.IntegrationTests.Authorization {
         [Fact]
         public void SetProjectRole_GivenInvalidIds_ReturnsNull() {
             // Arrange
-            ProjectAuthorizer.UsersProjectRole = null;
             var loggedInUser = new User { Id = 0 };
             int projectId = 0;
             TeamMemberRepository teamMemberRepository = new TeamMemberRepository();
