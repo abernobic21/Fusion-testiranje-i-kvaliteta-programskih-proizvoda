@@ -423,7 +423,7 @@ namespace BusinessLogic.IntegrationTests
 				INSERT INTO [dbo].[TeamMembers] ([UserId] ,[ProjectId] ,[InviteAccepted] ,[ProjectRoleId]) VALUES
 				(1, 1, 1, 1),
 				(1, 2, 1, 1),
-				(2, 1, 0, 1),
+				(2, 1, 0, 2),
 				(1, 3, 0, 1)";
             ExecuteSqlCommand(sql);
         }

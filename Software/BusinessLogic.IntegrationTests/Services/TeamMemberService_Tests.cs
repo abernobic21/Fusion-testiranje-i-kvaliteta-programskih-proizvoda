@@ -1,13 +1,8 @@
 ﻿using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
-using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
-using System.Data.Common;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
