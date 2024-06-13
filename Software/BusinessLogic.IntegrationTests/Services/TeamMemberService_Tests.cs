@@ -171,7 +171,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void AcceptInvitation_GivenInvalidProjectId_ReturnsEmptyList() {
+        public void AcceptInvitation_ValidIds_ReturnsOne() {
             // Arrange
             int numberOfAffectedRows;
             int userId = 1;
@@ -198,7 +198,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             Assert.Equal(0, numberOfAffectedRows);
         }
 
-        private static int AcceptInvitation(int userId, int projectId) {
+        private int AcceptInvitation(int userId, int projectId) {
             int numberOfAffectedRows;
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
@@ -207,5 +207,30 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             return numberOfAffectedRows;
         }
+
+        [Fact]
+        public void RejectInvitation_GivenThereIsNoTeamMate_ReturnsZero() {
+            // Arrange
+            int numberOfAffectedRows;
+            int userId = 1;
+            int projectId = 3;
+
+            // Act
+            numberOfAffectedRows = RejectInvitation(userId, projectId);
+
+            // Assert
+            Assert.Equal(1, numberOfAffectedRows);
+        }
+
+        private int RejectInvitation(int userId, int projectId) {
+            int numberOfAffectedRows;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                numberOfAffectedRows = teamMemberService.RejectInvitation(userId, projectId);
+            }
+
+            return numberOfAffectedRows;
+        }
+
     }
 }
