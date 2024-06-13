@@ -67,7 +67,7 @@ namespace BusinessLogic.IntegrationTests.Services
         }
 
         [Fact]
-        public void GetScheaduledMeetingsByProjectId_GivenProjectWithoutScheduledMeetings_ReturnsScheduledMeetingsForGivenProject()
+        public void GetScheaduledMeetingsByProjectId_GivenProjectWithoutScheduledMeetings_ReturnsEmptyList()
         {
             //Arrange
             int projectId = 55;
@@ -87,6 +87,51 @@ namespace BusinessLogic.IntegrationTests.Services
             {
                 MeetingService meetingService = new MeetingService(repository);
                 meetings = meetingService.GetScheaduledMeetingsByProjectId(projectId);
+            }
+            return meetings;
+        }
+
+        [Fact]
+        public void GetFinishedMeetingsByProjectId_GivenProjectWithFinishedMeetings_ReturnsFinishedMeetingsForGivenProject()
+        {
+            //Arrange
+            int projectId = 1;
+            List<Meeting> returnedFinishedMeetings;
+
+            //Act
+            returnedFinishedMeetings = GetFinishedMeetingsByProjectId(projectId);
+
+            //Assert
+            Action[] actions =
+            {
+                () => Assert.Single(returnedFinishedMeetings),
+                ()=>Assert.Equal(projectId, returnedFinishedMeetings[0].ProjectId)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetFinishedMeetingsByProjectId_GivenProjectWithoutFinishedMeetings_ReturnsEmptyList()
+        {
+            //Arrange
+            int projectId = 2;
+            List<Meeting> returnedFinishedMeetings;
+
+            //Act
+            returnedFinishedMeetings = GetFinishedMeetingsByProjectId(projectId);
+
+            //Assert
+            Assert.Empty(returnedFinishedMeetings);
+        }
+
+        private List<Meeting> GetFinishedMeetingsByProjectId(int projectId)
+        {
+            List<Meeting> meetings;
+            using (var repository = new MeetingRepository())
+            {
+                MeetingService meetingService = new MeetingService(repository);
+                meetings = meetingService.GetFinishedMeetingsByProjectId(projectId);
             }
             return meetings;
         }
