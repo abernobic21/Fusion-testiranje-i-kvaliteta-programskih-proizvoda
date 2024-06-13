@@ -2,14 +2,11 @@
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using EntitiesLayer.Views;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
 
-    [CollectionDefinition("Non-Parallel Collection", DisableParallelization = true)]
     public class ProjectService_Tests {
 
         public ProjectService_Tests() {
@@ -347,7 +344,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         [Fact]
         public void GetAllInvitations_GivenUserWithoutInvitations_ReturnsEmptyList() {
             //Arrange
-            User user = new User { Id = 1 };
+            User user = new User { Id = 0 };
             List<Project> projectInvitations;
 
             //Act

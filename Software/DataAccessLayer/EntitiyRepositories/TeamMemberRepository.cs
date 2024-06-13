@@ -38,9 +38,16 @@ namespace DataAccessLayer.EntitiyRepositories {
         /// <Author>Gabriel Vesel</Author>
         /// </summary>
         public int AddTeamMember(int userId, int projectId) {
+            var user = Context.Users.SingleOrDefault(u => u.Id == userId);
+            var project = Context.Projects.SingleOrDefault(p => p.Id == projectId);
+
+            if (user == null || project == null) {
+                return 0;
+            }
+
             TeamMember teamMember = new TeamMember() {
-                UserId = userId,
-                ProjectId = projectId,
+                UserId = user.Id,
+                ProjectId = project.Id,
                 InviteAccepted = false,
                 ProjectRoleId = 2
             };
