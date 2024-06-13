@@ -422,7 +422,7 @@ namespace BusinessLogic.IntegrationTests
 				INSERT INTO [dbo].[TeamMembers] ([UserId] ,[ProjectId] ,[InviteAccepted] ,[ProjectRoleId]) VALUES
 				(1, 1, 1, 1),
 				(1, 2, 1, 1),
-				(2, 1, 0, 1)";
+				(2, 1, 0, 2)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoTasks() {
@@ -438,7 +438,7 @@ namespace BusinessLogic.IntegrationTests
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Assignees] ([TaskId] ,[TeamMemberUserId] ,[TeamMemberProjectId]) VALUES 
-				(1, 1, 1)";
+				(1, 1, 1), (1, 2, 1)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoProgressComments() {
