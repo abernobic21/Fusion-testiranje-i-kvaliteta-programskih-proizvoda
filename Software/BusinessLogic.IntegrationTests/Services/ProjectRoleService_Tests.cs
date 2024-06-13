@@ -21,10 +21,7 @@ namespace BusinessLogic.IntegrationTests.Services {
             ProjectRole projectRole;
 
             //Act
-            using (var projectRoleRepository = new ProjectRoleRepository()) {
-                var projectRoleService = new ProjectRoleService(projectRoleRepository);
-                projectRole = projectRoleService.GetProjectLeaderRole();
-            }
+            projectRole = GetProjectLeaderRole();
 
             //Assert
             Action[] actions = {
@@ -36,16 +33,23 @@ namespace BusinessLogic.IntegrationTests.Services {
             Assert.Multiple(actions);
         }
 
-        [Fact]
-        public void GetTeamMemberRole_RoleIsRequested_ReturnsLeaderRole() {
-            //Arrange
+        private static ProjectRole GetProjectLeaderRole() {
             ProjectRole projectRole;
-
-            //Act
             using (var projectRoleRepository = new ProjectRoleRepository()) {
                 var projectRoleService = new ProjectRoleService(projectRoleRepository);
                 projectRole = projectRoleService.GetProjectLeaderRole();
             }
+
+            return projectRole;
+        }
+
+        [Fact]
+        public void GetProjectMemberRole_RoleIsRequested_ReturnsLeaderRole() {
+            //Arrange
+            ProjectRole projectRole;
+
+            //Act
+            projectRole = GetProjectMemberRole();
 
             //Assert
             Action[] actions = {
@@ -57,5 +61,14 @@ namespace BusinessLogic.IntegrationTests.Services {
             Assert.Multiple(actions);
         }
 
+        private static ProjectRole GetProjectMemberRole() {
+            ProjectRole projectRole;
+            using (var projectRoleRepository = new ProjectRoleRepository()) {
+                var projectRoleService = new ProjectRoleService(projectRoleRepository);
+                projectRole = projectRoleService.GetProjectMemberRole();
+            }
+
+            return projectRole;
+        }
     }
 }
