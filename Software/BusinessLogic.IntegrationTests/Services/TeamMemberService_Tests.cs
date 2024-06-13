@@ -88,7 +88,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void GetTeamMembersByProjectId_GiveninvalidProjectId_ReturnsEmptyList() {
+        public void GetTeamMembersByProjectId_GivenInvalidProjectId_ReturnsEmptyList() {
             // Arrange
             int projectId = 0;
             List<TeamMember> teamMembers;
@@ -148,7 +148,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void GetProjectTeamMembers_GiveninvalidProjectId_ReturnsEmptyList() {
+        public void GetProjectTeamMembers_GivenInvalidProjectId_ReturnsEmptyList() {
             // Arrange
             int projectId = 0;
             List<TeamMember> teamMembers;
@@ -164,10 +164,42 @@ namespace BusinessLogic.IntegrationTests.Services {
             List<TeamMember> teamMembers;
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
-                teamMembers = teamMemberService.GetTeamMembersByProjectId(projectId);
+                teamMembers = teamMemberService.GetProjectTeamMembers(projectId);
             }
 
             return teamMembers;
+        }
+
+        [Fact]
+        public void AcceptInvitation_GivenInvalidProjectId_ReturnsEmptyList() {
+            // Arrange
+            int numberOfAffectedRows;
+            int userId = 1;
+            int projectId = 3;
+
+            // Act
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                numberOfAffectedRows = teamMemberService.AcceptInvitation(userId, projectId);
+            }
+            // Assert
+            Assert.Equal(1, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void AcceptInvitation_GivenThereIsNoTeamMate_ReturnsZero() {
+            // Arrange
+            int numberOfAffectedRows;
+            int userId = 0;
+            int projectId = 3;
+
+            // Act
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                numberOfAffectedRows = teamMemberService.AcceptInvitation(userId, projectId);
+            }
+            // Assert
+            Assert.Equal(0, numberOfAffectedRows);
         }
     }
 }

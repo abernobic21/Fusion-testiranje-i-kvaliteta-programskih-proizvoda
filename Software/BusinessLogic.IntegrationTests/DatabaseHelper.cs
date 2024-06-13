@@ -411,7 +411,8 @@ namespace BusinessLogic.IntegrationTests
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Projects] ([Name] ,[Description] ,[Budget] ,[Deadline] ,[Finished] ,[FinishDate] ,[StartDate]) VALUES
 				('Projekat 1', 'Ovo je projekat', 1000, '1.1.2024', 1, '1.1.2024','1.1.2024'),
-				('Projekat 2', 'Ovo je drugi projekat', 1500, '2024-02-01', 0, NULL, '2024-02-01')";
+				('Projekat 2', 'Ovo je drugi projekat', 1500, '2024-02-01', 0, NULL, '2024-02-01'),
+				('Projekat 3', 'Ovo je treci projekat', 1500, '2024-02-01', 0, NULL, '2024-02-01')";
 
             ExecuteSqlCommand(sql);
         }
@@ -422,7 +423,8 @@ namespace BusinessLogic.IntegrationTests
 				INSERT INTO [dbo].[TeamMembers] ([UserId] ,[ProjectId] ,[InviteAccepted] ,[ProjectRoleId]) VALUES
 				(1, 1, 1, 1),
 				(1, 2, 1, 1),
-				(2, 1, 0, 1)";
+				(2, 1, 0, 1),
+				(1, 3, 0, 1)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoTasks() {
