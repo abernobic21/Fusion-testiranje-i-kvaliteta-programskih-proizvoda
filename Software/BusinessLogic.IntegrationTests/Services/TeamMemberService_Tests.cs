@@ -58,11 +58,12 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             // Act
             teamMember = GetTeamMember(userId, projectId);
+            
             // Assert
             Assert.Null(teamMember);
         }
 
-        private static TeamMember GetTeamMember(int userId, int projectId) {
+        private TeamMember GetTeamMember(int userId, int projectId) {
             TeamMember teamMember;
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
@@ -70,6 +71,36 @@ namespace BusinessLogic.IntegrationTests.Services {
             }
 
             return teamMember;
+        }
+
+        [Fact]
+        public void GetTeamMembersByProjectId_GivenValidProjectId_ReturnsTeamMembers() {
+            // Arrange
+            int projectId = 1;
+            List<TeamMember> teamMembers;
+
+            // Act
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMembers = teamMemberService.GetTeamMembersByProjectId(projectId);
+            }
+            // Assert
+            Assert.NotEmpty(teamMembers);
+        }
+
+        [Fact]
+        public void GetTeamMembersByProjectId_GiveninvalidProjectId_ReturnsTeamMembers() {
+            // Arrange
+            int projectId = 0;
+            List<TeamMember> teamMembers;
+
+            // Act
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMembers = teamMemberService.GetTeamMembersByProjectId(projectId);
+            }
+            // Assert
+            Assert.Empty(teamMembers);
         }
     }
 }
