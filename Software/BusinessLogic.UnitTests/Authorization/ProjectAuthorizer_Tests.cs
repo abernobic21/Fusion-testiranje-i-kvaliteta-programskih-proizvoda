@@ -3,9 +3,10 @@ using BusinessLogicLayer.ServiceInterfaces;
 using EntitiesLayer;
 using Xunit;
 using FakeItEasy;
+using System;
 
 namespace BusinessLogic.UnitTests.Authorization {
-    public class ProjectAuthorizer_Tests {
+    public class ProjectAuthorizer_Tests : IDisposable {
 
         [Fact]
         public void SetProjectRole_GivenValidUserIdAndProjectId_ReturnsProjectRole() {
@@ -160,5 +161,8 @@ namespace BusinessLogic.UnitTests.Authorization {
             Assert.False(result);
         }
 
+        public void Dispose() {
+            ProjectAuthorizer.UsersProjectRole = null;
+        }
     }
 }
