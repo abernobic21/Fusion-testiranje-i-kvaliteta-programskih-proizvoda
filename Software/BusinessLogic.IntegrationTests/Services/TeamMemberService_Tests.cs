@@ -178,10 +178,8 @@ namespace BusinessLogic.IntegrationTests.Services {
             int projectId = 3;
 
             // Act
-            using (var teamMemberRepository = new TeamMemberRepository()) {
-                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
-                numberOfAffectedRows = teamMemberService.AcceptInvitation(userId, projectId);
-            }
+            numberOfAffectedRows = AcceptInvitation(userId, projectId);
+
             // Assert
             Assert.Equal(1, numberOfAffectedRows);
         }
@@ -194,12 +192,20 @@ namespace BusinessLogic.IntegrationTests.Services {
             int projectId = 3;
 
             // Act
+            numberOfAffectedRows = AcceptInvitation(userId, projectId);
+
+            // Assert
+            Assert.Equal(0, numberOfAffectedRows);
+        }
+
+        private static int AcceptInvitation(int userId, int projectId) {
+            int numberOfAffectedRows;
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
                 numberOfAffectedRows = teamMemberService.AcceptInvitation(userId, projectId);
             }
-            // Assert
-            Assert.Equal(0, numberOfAffectedRows);
+
+            return numberOfAffectedRows;
         }
     }
 }
