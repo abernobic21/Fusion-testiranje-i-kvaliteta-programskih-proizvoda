@@ -111,7 +111,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void AddTeamMember_GivenValidProjectAndUser_ReturnsTeamMembers() {
+        public void AddTeamMember_GivenValidProjectAndUser_ReturnsOne() {
             // Arrange
             User user = new User { Id = 2 };
             Project project = new Project { Id = 2 };
@@ -227,7 +227,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void AcceptInvitation_GivenThereIsNoTeamMate_ReturnsZero() {
+        public void AcceptInvitation_GivenNoTeamMember_ReturnsZero() {
             // Arrange
             int numberOfAffectedRows;
             int userId = 0;
