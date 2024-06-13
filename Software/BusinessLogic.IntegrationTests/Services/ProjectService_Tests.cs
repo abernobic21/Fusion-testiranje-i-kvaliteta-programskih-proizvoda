@@ -9,7 +9,6 @@ using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
 
-    [CollectionDefinition("Non-Parallel Collection", DisableParallelization = true)]
     public class ProjectService_Tests {
 
         public ProjectService_Tests() {

@@ -39,23 +39,22 @@ namespace BusinessLogicLayer.Services
 		/// <summary>
 		/// <Author>Gabriel Vesel</Author>
 		/// </summary>
-		public List<TeamMember> GetProjectTeamMembers(int projectId)
-		{
-			return _teamMemberRepository.GetProjectTeamMembers(projectId).ToList();
-		}
-
-		/// <summary>
-		/// <Author>Gabriel Vesel</Author>
-		/// </summary>
 		public int AddTeamMember(User user, Project project)
 		{
 			return _teamMemberRepository.AddTeamMember(user.Id, project.Id);
 		}
 
-		/// <summary>
-		/// <Author>Gabriel Vesel</Author>
-		/// </summary>
-		public int AcceptInvitation(int userId, int projectId)
+        /// <summary>
+        /// <Author>Gabriel Vesel</Author>
+        /// </summary>
+        public List<TeamMember> GetProjectTeamMembers(int projectId) {
+            return _teamMemberRepository.GetProjectTeamMembers(projectId).ToList();
+        }
+
+        /// <summary>
+        /// <Author>Gabriel Vesel</Author>
+        /// </summary>
+        public int AcceptInvitation(int userId, int projectId)
 		{
 			return _teamMemberRepository.AcceptInvitation(userId, projectId);
 		}
