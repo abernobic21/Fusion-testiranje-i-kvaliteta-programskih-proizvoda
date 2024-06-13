@@ -4,6 +4,7 @@ using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -87,7 +88,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void GetTeamMembersByProjectId_GiveninvalidProjectId_ReturnsTeamMembers() {
+        public void GetTeamMembersByProjectId_GiveninvalidProjectId_ReturnsEmptyList() {
             // Arrange
             int projectId = 0;
             List<TeamMember> teamMembers;
@@ -106,6 +107,29 @@ namespace BusinessLogic.IntegrationTests.Services {
             }
 
             return teamMembers;
+        }
+
+        [Fact]
+        public void AddTeamMember_ValidProjectAndUser_ReturnsTeamMembers() {
+            // Arrange
+            User user = new User { Id = 2 };
+            Project project = new Project { Id = 2 };
+            int numberOfAffectedRows;
+
+            // Act
+            numberOfAffectedRows = AddTeamMember(user, project);
+            // Assert
+            Assert.Equal(1, numberOfAffectedRows);
+        }
+
+        private static int AddTeamMember(User user, Project project) {
+            int numberOfAffectedRows;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                numberOfAffectedRows = teamMemberService.AddTeamMember(user, project);
+            }
+
+            return numberOfAffectedRows;
         }
     }
 }
