@@ -37,7 +37,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void GetTeamMember_GivenInvalidUserId_ReturnsTeamMember() {
+        public void GetTeamMember_GivenInvalidUserId_ReturnsNull() {
             // Arrange
             int userId = 0;
             int projectId = 1;
@@ -111,7 +111,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void AddTeamMember_ValidProjectAndUser_ReturnsTeamMembers() {
+        public void AddTeamMember_GivenValidProjectAndUser_ReturnsTeamMembers() {
             // Arrange
             User user = new User { Id = 2 };
             Project project = new Project { Id = 2 };
@@ -122,6 +122,48 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             // Assert
             Assert.Equal(1, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void AddTeamMember_GivenInvalidUserId_ReturnsZero() {
+            // Arrange
+            User user = new User { Id = 0 };
+            Project project = new Project { Id = 2 };
+            int numberOfAffectedRows;
+
+            // Act
+            numberOfAffectedRows = AddTeamMember(user, project);
+
+            // Assert
+            Assert.Equal(0, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void AddTeamMember_GivenInvalidProjectid_ReturnsZero() {
+            // Arrange
+            User user = new User { Id = 2 };
+            Project project = new Project { Id = 0 };
+            int numberOfAffectedRows;
+
+            // Act
+            numberOfAffectedRows = AddTeamMember(user, project);
+
+            // Assert
+            Assert.Equal(0, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void AddTeamMember_GivenInvalidIds_ReturnsZero() {
+            // Arrange
+            User user = new User { Id = 0 };
+            Project project = new Project { Id = 0 };
+            int numberOfAffectedRows;
+
+            // Act
+            numberOfAffectedRows = AddTeamMember(user, project);
+
+            // Assert
+            Assert.Equal(0, numberOfAffectedRows);
         }
 
         private int AddTeamMember(User user, Project project) {
@@ -209,7 +251,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void RejectInvitation_GivenThereIsNoTeamMate_ReturnsZero() {
+        public void RejectInvitation_GivenTeamMember_ReturnsOne() {
             // Arrange
             int numberOfAffectedRows;
             int userId = 1;
@@ -246,7 +288,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void RemoveTeamMember_GivenTeamMemberWhichDidntAcceptInvitation_ReturnsChanges() {
+        public void RemoveTeamMember_GivenTeamMemberWhoDidntAcceptInvitation_ReturnsChanges() {
             // Arrange
             int numberOfAffectedRows;
             TeamMember teamMember = new TeamMember { UserId = 1, ProjectId = 3 };
@@ -259,7 +301,7 @@ namespace BusinessLogic.IntegrationTests.Services {
         }
 
         [Fact]
-        public void RemoveTeamMember_GivenInvalidTeamMember_ReturnsChanges() {
+        public void RemoveTeamMember_GivenInvalidTeamMember_ReturnsZero() {
             // Arrange
             int numberOfAffectedRows;
             TeamMember teamMember = new TeamMember { UserId = 0, ProjectId = 0 };
