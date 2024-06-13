@@ -95,11 +95,12 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             // Act
             teamMembers = GetTeamMembersByProjectId(projectId);
+
             // Assert
             Assert.Empty(teamMembers);
         }
 
-        private static List<TeamMember> GetTeamMembersByProjectId(int projectId) {
+        private List<TeamMember> GetTeamMembersByProjectId(int projectId) {
             List<TeamMember> teamMembers;
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
@@ -118,11 +119,12 @@ namespace BusinessLogic.IntegrationTests.Services {
 
             // Act
             numberOfAffectedRows = AddTeamMember(user, project);
+
             // Assert
             Assert.Equal(1, numberOfAffectedRows);
         }
 
-        private static int AddTeamMember(User user, Project project) {
+        private int AddTeamMember(User user, Project project) {
             int numberOfAffectedRows;
             using (var teamMemberRepository = new TeamMemberRepository()) {
                 TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
@@ -130,6 +132,42 @@ namespace BusinessLogic.IntegrationTests.Services {
             }
 
             return numberOfAffectedRows;
+        }
+
+        [Fact]
+        public void GetProjectTeamMembers_GivenValidProjectId_ReturnsTeamMembers() {
+            // Arrange
+            int projectId = 1;
+            List<TeamMember> teamMembers;
+
+            // Act
+            teamMembers = GetProjectTeamMembers(projectId);
+
+            // Assert
+            Assert.NotEmpty(teamMembers);
+        }
+
+        [Fact]
+        public void GetProjectTeamMembers_GiveninvalidProjectId_ReturnsEmptyList() {
+            // Arrange
+            int projectId = 0;
+            List<TeamMember> teamMembers;
+
+            // Act
+            teamMembers = GetProjectTeamMembers(projectId);
+
+            // Assert
+            Assert.Empty(teamMembers);
+        }
+
+        private List<TeamMember> GetProjectTeamMembers(int projectId) {
+            List<TeamMember> teamMembers;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                teamMembers = teamMemberService.GetTeamMembersByProjectId(projectId);
+            }
+
+            return teamMembers;
         }
     }
 }
