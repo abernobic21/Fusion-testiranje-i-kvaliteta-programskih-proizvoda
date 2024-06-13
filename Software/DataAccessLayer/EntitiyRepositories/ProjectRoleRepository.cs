@@ -26,13 +26,6 @@ namespace DataAccessLayer.EntitiyRepositories {
             return query;
         }
 
-        public IQueryable<ProjectRole> GetProjectRole(int projectRoleId) {
-            var query = from e in Entities
-                        where (e.Id == projectRoleId)
-                        select e;
-            return query;
-        }
-
         public override int Update(ProjectRole entity) {
             throw new NotImplementedException();
         }
