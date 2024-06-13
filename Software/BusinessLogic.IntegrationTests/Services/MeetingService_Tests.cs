@@ -135,5 +135,52 @@ namespace BusinessLogic.IntegrationTests.Services
             }
             return meetings;
         }
+
+        [Fact]
+        public void RemoveMeeting_GivenValidMeeting_ReturnsOneAffectedRow()
+        {
+            //Arrange
+            Meeting meeting = new Meeting
+            {
+                Id = 2
+            };
+            int affectedRows;
+            int expectedAffectedRows = 1;
+
+            //Act
+            affectedRows = RemoveMeeting(meeting);
+
+            //Assert
+            Assert.Equal(expectedAffectedRows, affectedRows);
+        }
+
+        [Fact]
+        public void RemoveMeeting_GivenInvalidMeeting_ReturnsZeroffectedRows()
+        {
+            //Arrange
+            Meeting meeting = new Meeting
+            {
+                Id = 55
+            };
+            int affectedRows;
+            int expectedAffectedRows = 0;
+
+            //Act
+            affectedRows = RemoveMeeting(meeting);
+
+            //Assert
+            Assert.Equal(expectedAffectedRows, affectedRows);
+        }
+
+        private int RemoveMeeting(Meeting meeting)
+        {
+            int affectedRows;
+            using (var repository = new MeetingRepository())
+            {
+                MeetingService meetingService = new MeetingService(repository);
+                affectedRows = meetingService.RemoveMeeting(meeting);
+            }
+            return affectedRows;
+        }
     }
 }
