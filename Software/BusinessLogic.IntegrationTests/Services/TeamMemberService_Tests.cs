@@ -232,5 +232,53 @@ namespace BusinessLogic.IntegrationTests.Services {
             return numberOfAffectedRows;
         }
 
+        [Fact]
+        public void RemoveTeamMember_GivenValidTeamMember_ReturnsChanges() {
+            // Arrange
+            int numberOfAffectedRows;
+            TeamMember teamMember = new TeamMember { UserId = 1, ProjectId = 1 };
+
+            // Act
+            numberOfAffectedRows = RemoveTeamMember(teamMember);
+
+            // Assert
+            Assert.NotEqual(0, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void RemoveTeamMember_GivenTeamMemberWhichDidntAcceptInvitation_ReturnsChanges() {
+            // Arrange
+            int numberOfAffectedRows;
+            TeamMember teamMember = new TeamMember { UserId = 1, ProjectId = 3 };
+
+            // Act
+            numberOfAffectedRows = RemoveTeamMember(teamMember);
+
+            // Assert
+            Assert.NotEqual(0, numberOfAffectedRows);
+        }
+
+        [Fact]
+        public void RemoveTeamMember_GivenInvalidTeamMember_ReturnsChanges() {
+            // Arrange
+            int numberOfAffectedRows;
+            TeamMember teamMember = new TeamMember { UserId = 0, ProjectId = 0 };
+
+            // Act
+            numberOfAffectedRows = RemoveTeamMember(teamMember);
+
+            // Assert
+            Assert.Equal(0, numberOfAffectedRows);
+        }
+
+        private int RemoveTeamMember(TeamMember teamMember) {
+            int numberOfAffectedRows;
+            using (var teamMemberRepository = new TeamMemberRepository()) {
+                TeamMemberService teamMemberService = new TeamMemberService(teamMemberRepository);
+                numberOfAffectedRows = teamMemberService.RemoveTeamMember(teamMember);
+            }
+
+            return numberOfAffectedRows;
+        }
     }
 }
