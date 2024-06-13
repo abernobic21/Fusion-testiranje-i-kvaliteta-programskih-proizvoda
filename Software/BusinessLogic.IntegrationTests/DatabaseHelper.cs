@@ -2,94 +2,95 @@
 using System.Data.SqlClient;
 namespace BusinessLogic.IntegrationTests
 {
-	internal class DatabaseHelper
-	{
-		private static SqlConnection _connection;
+    internal class DatabaseHelper
+    {
+        private static SqlConnection _connection;
 
-		public static void ResetDatabase()
-		{
-			Connect();
-			DropTables();
-			CreateTables();
-			InsertData();
-			Disconnect();
-		}
-
-		private static void Disconnect()
-		{
-			if (_connection != null && _connection.State != System.Data.ConnectionState.Closed)
-			{
-				_connection.Close();
-				_connection.Dispose();
-				_connection = null;
-			}
-		}
-
-		private static void Connect()
-		{
-			string connectionString = ConfigurationManager.ConnectionStrings["DatabaseModelConnection"].ConnectionString;
-			_connection = new SqlConnection(connectionString);
-			_connection.Open();
-		}
-
-		private static void DropTables()
-		{
-			DropProgressCommentsTable();
-			DropAssigneesTable();
-			DropTasksTable();
-			DropAttendeesTable();
-			DropMeetingsTable();
-			DropTeamMembersTable();
-			DropProjectsTable();
-			DropUsersTable();
-		}
-
-		private static void CreateTables()
-		{
-			CreateUsersTable();
-			CreateProjectsTable();
-			CreateTeamMembersTable();
-			CreateMeetingsTable();
-			CreateAttendeesTable();
-			CreateTasksTable();
-			CreateAssigneesTable();
-			CreateProgressCommentsTable();
-		}
-
-		private static void InsertData() {
-			InsertDataIntoUsers();
-            InsertDataIntoProjects();
-			InsertDataIntoTeamMembers();
-			InsertDataIntoTasks();
-			InsertDataIntoAssigness();
-			InsertDataIntoProgressComments();
-			InsertDataIntoMeetings();
-			InsertDataIntoAttendees();
+        public static void ResetDatabase()
+        {
+            Connect();
+            DropTables();
+            CreateTables();
+            InsertData();
+            Disconnect();
         }
 
-		private static void ExecuteSqlCommand(string sqlCommand)
-		{
-			using (SqlCommand command = new SqlCommand(sqlCommand, _connection))
-			{
-				command.ExecuteNonQuery();
-			}
-		}
+        private static void Disconnect()
+        {
+            if (_connection != null && _connection.State != System.Data.ConnectionState.Closed)
+            {
+                _connection.Close();
+                _connection.Dispose();
+                _connection = null;
+            }
+        }
 
-		private static void DropAssigneesTable()
-		{
-			string sql = @"
+        private static void Connect()
+        {
+            string connectionString = ConfigurationManager.ConnectionStrings["DatabaseModelConnection"].ConnectionString;
+            _connection = new SqlConnection(connectionString);
+            _connection.Open();
+        }
+
+        private static void DropTables()
+        {
+            DropProgressCommentsTable();
+            DropAssigneesTable();
+            DropTasksTable();
+            DropAttendeesTable();
+            DropMeetingsTable();
+            DropTeamMembersTable();
+            DropProjectsTable();
+            DropUsersTable();
+        }
+
+        private static void CreateTables()
+        {
+            CreateUsersTable();
+            CreateProjectsTable();
+            CreateTeamMembersTable();
+            CreateMeetingsTable();
+            CreateAttendeesTable();
+            CreateTasksTable();
+            CreateAssigneesTable();
+            CreateProgressCommentsTable();
+        }
+
+        private static void InsertData()
+        {
+            InsertDataIntoUsers();
+            InsertDataIntoProjects();
+            InsertDataIntoTeamMembers();
+            InsertDataIntoTasks();
+            InsertDataIntoAssigness();
+            InsertDataIntoProgressComments();
+            InsertDataIntoMeetings();
+            InsertDataIntoAttendees();
+        }
+
+        private static void ExecuteSqlCommand(string sqlCommand)
+        {
+            using (SqlCommand command = new SqlCommand(sqlCommand, _connection))
+            {
+                command.ExecuteNonQuery();
+            }
+        }
+
+        private static void DropAssigneesTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[Assignees] DROP CONSTRAINT [FK_Assignees_Toteam_members]
 				ALTER TABLE [dbo].[Assignees] DROP CONSTRAINT [FK_assignees_tasks]
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Assignees]') AND type in (N'U'))
 				DROP TABLE [dbo].[Assignees]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateAssigneesTable()
-		{
-			string sql = @"
+        private static void CreateAssigneesTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -112,11 +113,11 @@ namespace BusinessLogic.IntegrationTests
 				ALTER TABLE [dbo].[Assignees] CHECK CONSTRAINT [FK_Assignees_Toteam_members]
 
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
         private static void DropAttendeesTable()
-		{
-			string sql = @"
+        {
+            string sql = @"
 
                 USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[Attendees] DROP CONSTRAINT [FK_attendees_Toteam_members]
@@ -125,12 +126,12 @@ namespace BusinessLogic.IntegrationTests
 				DROP TABLE [dbo].[Attendees]
 
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateAttendeesTable()
-		{
-			string sql = @"
+        private static void CreateAttendeesTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -153,23 +154,23 @@ namespace BusinessLogic.IntegrationTests
 				REFERENCES [dbo].[TeamMembers] ([UserId], [ProjectId])
 				ALTER TABLE [dbo].[Attendees] CHECK CONSTRAINT [FK_attendees_Toteam_members]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void DropMeetingsTable()
-		{
-			string sql = @"
+        private static void DropMeetingsTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[Meetings] DROP CONSTRAINT [FK_meetings_projects]
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Meetings]') AND type in (N'U'))
 				DROP TABLE [dbo].[Meetings]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateMeetingsTable()
-		{
-			string sql = @"
+        private static void CreateMeetingsTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -190,23 +191,23 @@ namespace BusinessLogic.IntegrationTests
 				REFERENCES [dbo].[Projects] ([Id])
 				ALTER TABLE [dbo].[Meetings] CHECK CONSTRAINT [FK_meetings_projects]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
 
-		private static void DropProjectsTable()
-		{
-			string sql = @"
+        private static void DropProjectsTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Projects]') AND type in (N'U'))
 				DROP TABLE [dbo].[Projects]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateProjectsTable()
-		{
-			string sql = @"
+        private static void CreateProjectsTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -225,12 +226,12 @@ namespace BusinessLogic.IntegrationTests
 				)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 				) ON [PRIMARY] TEXTIMAGE_ON [PRIMARY]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void DropTasksTable()
-		{
-			string sql = @"
+        private static void DropTasksTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[Tasks] DROP CONSTRAINT [FK_tasks_task_status]
 				ALTER TABLE [dbo].[Tasks] DROP CONSTRAINT [FK_tasks_task_priorities]
@@ -238,12 +239,12 @@ namespace BusinessLogic.IntegrationTests
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Tasks]') AND type in (N'U'))
 				DROP TABLE [dbo].[Tasks]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateTasksTable()
-		{
-			string sql = @"
+        private static void CreateTasksTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -273,24 +274,24 @@ namespace BusinessLogic.IntegrationTests
 				REFERENCES [dbo].[TaskStatuses] ([Id])
 				ALTER TABLE [dbo].[Tasks] CHECK CONSTRAINT [FK_tasks_task_status]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
 
-		private static void DropProgressCommentsTable()
-		{
-			string sql = @"
+        private static void DropProgressCommentsTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[ProgressComments] DROP CONSTRAINT [FK_Progress_comments_ToAssignees]
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[ProgressComments]') AND type in (N'U'))
 				DROP TABLE [dbo].[ProgressComments]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateProgressCommentsTable()
-		{
-			string sql = @"
+        private static void CreateProgressCommentsTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -310,13 +311,13 @@ namespace BusinessLogic.IntegrationTests
 				REFERENCES [dbo].[Assignees] ([TaskId], [TeamMemberUserId], [TeamMemberProjectId])
 				ALTER TABLE [dbo].[ProgressComments] CHECK CONSTRAINT [FK_Progress_comments_ToAssignees]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
 
-		private static void DropTeamMembersTable()
-		{
-			string sql = @"
+        private static void DropTeamMembersTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				ALTER TABLE [dbo].[TeamMembers] DROP CONSTRAINT [FK_TeamMembers_ToProjectRoles]
 				ALTER TABLE [dbo].[TeamMembers] DROP CONSTRAINT [FK_team_members_users]
@@ -324,12 +325,12 @@ namespace BusinessLogic.IntegrationTests
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[TeamMembers]') AND type in (N'U'))
 				DROP TABLE [dbo].[TeamMembers]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateTeamMembersTable()
-		{
-			string sql = @"
+        private static void CreateTeamMembersTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -354,23 +355,23 @@ namespace BusinessLogic.IntegrationTests
 				REFERENCES [dbo].[ProjectRoles] ([Id])
 				ALTER TABLE [dbo].[TeamMembers] CHECK CONSTRAINT [FK_TeamMembers_ToProjectRoles]
 				";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
 
-		private static void DropUsersTable()
-		{
-			string sql = @"
+        private static void DropUsersTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				IF  EXISTS (SELECT * FROM sys.objects WHERE object_id = OBJECT_ID(N'[dbo].[Users]') AND type in (N'U'))
 				DROP TABLE [dbo].[Users]
 									";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-		private static void CreateUsersTable()
-		{
-			string sql = @"
+        private static void CreateUsersTable()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				SET ANSI_NULLS ON
 				SET QUOTED_IDENTIFIER ON
@@ -395,10 +396,11 @@ namespace BusinessLogic.IntegrationTests
 				)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 				) ON [PRIMARY]
 									";
-			ExecuteSqlCommand(sql);
-		}
+            ExecuteSqlCommand(sql);
+        }
 
-        private static void InsertDataIntoUsers() {
+        private static void InsertDataIntoUsers()
+        {
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Users] ([Email] ,[Username] ,[Password] ,[RegistrationDate] ,[OpenProfile]) VALUES 
@@ -406,8 +408,9 @@ namespace BusinessLogic.IntegrationTests
 				('livaja@gmail.com','Livaja','1234','6.11.2024',1)";
             ExecuteSqlCommand(sql);
         }
-        private static void InsertDataIntoProjects() {
-			string sql = @"
+        private static void InsertDataIntoProjects()
+        {
+            string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Projects] ([Name] ,[Description] ,[Budget] ,[Deadline] ,[Finished] ,[FinishDate] ,[StartDate]) VALUES
 				('Projekat 1', 'Ovo je projekat', 1000, '1.1.2024', 1, '1.1.2024','1.1.2024'),
@@ -415,7 +418,8 @@ namespace BusinessLogic.IntegrationTests
 
             ExecuteSqlCommand(sql);
         }
-        private static void InsertDataIntoTeamMembers() {
+        private static void InsertDataIntoTeamMembers()
+        {
             string sql = @"
 
                 USE [RPP2324_T14_DB]
@@ -425,7 +429,8 @@ namespace BusinessLogic.IntegrationTests
 				(2, 1, 0, 1)";
             ExecuteSqlCommand(sql);
         }
-        private static void InsertDataIntoTasks() {
+        private static void InsertDataIntoTasks()
+        {
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Tasks] ([ProjectId] ,[Name] ,[Description] ,[Deadline] ,[TaskStatusId] ,[TaskPriorityId] ,[Expenses] ,[StartTime] ,[FinishTime]) VALUES
@@ -434,14 +439,16 @@ namespace BusinessLogic.IntegrationTests
 				(1, 'Zadatak 3', 'Opis treceg zadatka', '1.1.2024', 2, 1, 0, '1.1.2024', '1.1.2024')";
             ExecuteSqlCommand(sql);
         }
-        private static void InsertDataIntoAssigness() {
+        private static void InsertDataIntoAssigness()
+        {
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Assignees] ([TaskId] ,[TeamMemberUserId] ,[TeamMemberProjectId]) VALUES 
 				(1, 1, 1)";
             ExecuteSqlCommand(sql);
         }
-        private static void InsertDataIntoProgressComments() {
+        private static void InsertDataIntoProgressComments()
+        {
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[ProgressComments] ([AssigneeTaskId] ,[AssigneeTeamMemberUserId] ,[AssigneeTeamMemberProjectId] ,[Comment] ,[Date]) VALUES
@@ -449,15 +456,17 @@ namespace BusinessLogic.IntegrationTests
             ExecuteSqlCommand(sql);
         }
 
-        private static void InsertDataIntoMeetings() {
+        private static void InsertDataIntoMeetings()
+        {
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Meetings] ([ProjectId] ,[Subject] ,[Description] ,[Record] ,[FinishTime] ,[HoldingTime]) VALUES
-				(1, 'Prvi sastanak','Opis', 'Zapis', '1.1.2024', '1.1.2024')";
+				(1, 'Prvi sastanak','Opis', 'Zapis', '1.1.2024', '1.1.2024'), (2, 'Drugi sastanak','Opis', 'Zapis', NULL , '1.1.2024')";
             ExecuteSqlCommand(sql);
         }
 
-        private static void InsertDataIntoAttendees() {
+        private static void InsertDataIntoAttendees()
+        {
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Attendees] ([MeetingId] ,[TeamMemberUserId] ,[TeamMemberProjectId] ,[Attended]) VALUES
