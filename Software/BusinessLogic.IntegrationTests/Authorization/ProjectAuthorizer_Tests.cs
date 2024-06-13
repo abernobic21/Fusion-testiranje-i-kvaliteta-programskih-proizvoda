@@ -1,13 +1,8 @@
 ﻿using BusinessLogicLayer.Authorization;
-using BusinessLogicLayer.ServiceInterfaces;
 using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Authorization {

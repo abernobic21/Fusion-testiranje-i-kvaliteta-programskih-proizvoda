@@ -2,9 +2,7 @@
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using EntitiesLayer.Views;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services {
