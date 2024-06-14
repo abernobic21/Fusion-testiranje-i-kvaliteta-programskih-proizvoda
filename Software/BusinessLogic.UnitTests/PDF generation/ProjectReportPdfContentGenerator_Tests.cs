@@ -4,6 +4,7 @@ using EntitiesLayer;
 using FakeItEasy;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Reflection;
 using Xunit;
 
@@ -11,8 +12,11 @@ namespace BusinessLogic.UnitTests.PDF_generation
 {
 	public class ProjectReportPdfContentGenerator_Tests
 	{
+        public ProjectReportPdfContentGenerator_Tests() {
+            CultureInfo.CurrentCulture = new CultureInfo("hr-HR");
+        }
 
-		[Fact]
+        [Fact]
 		public void GenerateLabelValuePairString_GivenValidInput_ReturnsExpectedString()
 		{
 			// Arrange

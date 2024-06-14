@@ -12,11 +12,6 @@ using Xunit;
 
 namespace BusinessLogic.UnitTests.Email_classes {
     public class ProjectTeamEmailContentGenerator_Tests {
-
-        public ProjectTeamEmailContentGenerator_Tests() {
-            CultureInfo.CurrentCulture = new CultureInfo("hr-HR");
-        }
-
         [Theory]
         [InlineData("MojProjekt")]
         [InlineData("P")]
