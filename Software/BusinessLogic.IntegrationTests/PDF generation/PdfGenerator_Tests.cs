@@ -1,5 +1,7 @@
 ﻿using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.PDF_generation;
+using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using Xunit;
@@ -19,15 +21,19 @@ namespace BusinessLogic.IntegrationTests.PDF_generation
 		public void GeneratePdf_GivenEmptySavePath_ThrowsPdfGenerationException()
 		{
 			//Arrange
-			PdfGenerator pdfGenerator = new PdfGenerator(GetContentGenerator());
-			string savePath = "";
+			using (var repository = new AttendeeRepository())
+			{
+				var service = new AttendeeService(repository);
+				var contentGenerator = new MeetingReportPdfContentGenerator(GetMeeting(), service);
+				PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+				string savePath = "";
 
-			//Act
-			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
+				//Act
+				Action act = () => { pdfGenerator.GeneratePdf(savePath); };
 
-			//Assert
-			Assert.Throws<PdfGenerationException>(act);
-
+				//Assert
+				Assert.Throws<PdfGenerationException>(act);
+			}
 		}
 
 		[Fact]
@@ -35,22 +41,27 @@ namespace BusinessLogic.IntegrationTests.PDF_generation
 		public void GeneratePdf_GivenWrongSavePath_ThrowsPdfGenerationException()
 		{
 			//Arrange
-			PdfGenerator pdfGenerator = new PdfGenerator(GetContentGenerator());
-			string savePath = "Z:\\wrong\\path";
+			using (var repository = new AttendeeRepository())
+			{
+				var service = new AttendeeService(repository);
+				var contentGenerator = new MeetingReportPdfContentGenerator(GetMeeting(), service);
+				PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
 
-			//Act
-			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
+				string savePath = "Z:\\wrong\\path";
 
-			//Assert
-			Assert.Throws<PdfGenerationException>(act);
+				//Act
+				Action act = () => { pdfGenerator.GeneratePdf(savePath); };
 
+				//Assert
+				Assert.Throws<PdfGenerationException>(act);
+			}
 		}
 
 		[Fact]
 		public void GeneratePdf_GivenContentGeneratorThrowsException_ThrowsPdfGenerationException()
 		{
 			//Arrange
-			MeetingReportPdfContentGenerator meetingReportPdfContent = new MeetingReportPdfContentGenerator(null);
+			MeetingReportPdfContentGenerator meetingReportPdfContent = new MeetingReportPdfContentGenerator(null,null);
 			PdfGenerator pdfGenerator = new PdfGenerator(meetingReportPdfContent);
 			string savePath = "test.pdf";
 
@@ -65,20 +76,24 @@ namespace BusinessLogic.IntegrationTests.PDF_generation
 		public void GeneratePdf_GivenValidSavePath_DoesNotThrowException()
 		{
 			//Arrange
-			PdfGenerator pdfGenerator = new PdfGenerator(GetContentGenerator());
-			string savePath = "test.pdf";
+			using (var repository = new AttendeeRepository())
+			{
+				var service = new AttendeeService(repository);
+				var contentGenerator = new MeetingReportPdfContentGenerator(GetMeeting(), service);
+				PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+				string savePath = "test.pdf";
 
-			//Act
-			Action act = () => { pdfGenerator.GeneratePdf(savePath); };
-			var exception = Record.Exception(act);
+				//Act
+				Action act = () => { pdfGenerator.GeneratePdf(savePath); };
+				var exception = Record.Exception(act);
 
-			//Assert
+				//Assert
 
-			Assert.Null(exception);
-
+				Assert.Null(exception);
+			}
 		}
 
-		private MeetingReportPdfContentGenerator GetContentGenerator()
+		private Meeting GetMeeting()
 		{
 			Meeting meeting = new Meeting
 			{
@@ -91,7 +106,7 @@ namespace BusinessLogic.IntegrationTests.PDF_generation
 				FinishTime = DateTime.Now,
 			};
 
-			return new MeetingReportPdfContentGenerator(meeting);
+			return meeting;
 		}
 	}
 }
