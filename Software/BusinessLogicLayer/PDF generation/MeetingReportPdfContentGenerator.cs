@@ -1,4 +1,5 @@
-﻿using BusinessLogicLayer.Services;
+﻿using BusinessLogicLayer.ServiceInterfaces;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System.Collections.Generic;
@@ -9,9 +10,12 @@ namespace BusinessLogicLayer.PDF_generation
     public class MeetingReportPdfContentGenerator : PdfContentGenerator
     {
         private Meeting SelectedMeeting { get; set; }
-        public MeetingReportPdfContentGenerator(Meeting selectedMeeting)
+
+        private IAttendeeService _attendeeService;
+        public MeetingReportPdfContentGenerator(Meeting selectedMeeting, IAttendeeService attendeeService)
         {
             SelectedMeeting = selectedMeeting;
+            _attendeeService = attendeeService;
         }
         public override string GenerateContent()
         {
@@ -65,36 +69,26 @@ namespace BusinessLogicLayer.PDF_generation
             return sb.ToString();
         }
 
-        private string GenerateAttendeesTable()
-        {
+        private string GenerateAttendeesTable() {
             StringBuilder sb = new StringBuilder();
 
             sb.Append("<div class=\"text-center\"><b>Evidencija članova</b></div>");
             sb.Append("<br>");
             sb.Append("<table class=\"horizontal-center\"><tbody>");
 
+            List<Attendee> attendees = _attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
 
-            using (var attendeeRepository = new AttendeeRepository())
-            {
-                var attendeeService = new AttendeeService(attendeeRepository);
-
-                List<Attendee> attendees = attendeeService.GetAllMeetingAttendees(SelectedMeeting.Id);
-
-                foreach (Attendee attendee in attendees)
-                {
-                    sb.Append("<tr>");
-                    sb.Append($"<td>{attendee.TeamMember.User.Username}</td>");
-                    if (attendee.Attended == true)
-                    {
-                        sb.Append($"<td>Prisustovao</td>");
-                    }
-                    else
-                    {
-                        sb.Append($"<td>Nije prisustovao</td>");
-                    }
-                    sb.Append("</tr>");
+            foreach (Attendee attendee in attendees) {
+                sb.Append("<tr>");
+                sb.Append($"<td>{attendee.TeamMember.User.Username}</td>");
+                if (attendee.Attended == true) {
+                    sb.Append($"<td>Prisustovao</td>");
+                } else {
+                    sb.Append($"<td>Nije prisustovao</td>");
                 }
+                sb.Append("</tr>");
             }
+
 
             sb.Append("</tbody></table>");
 

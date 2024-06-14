@@ -1,7 +1,9 @@
 ﻿using BusinessLogicLayer.Email_classes;
 using BusinessLogicLayer.PDF_generation;
 using BusinessLogicLayer.ServiceInterfaces;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
+using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
 using System;
@@ -15,6 +17,46 @@ using Xunit;
 
 namespace BusinessLogic.UnitTests.PDF_generation {
     public class MeetingReportPdfContentGenerator_Tests {
+
+        [Fact]
+        public void GenerateAttendeesTable_GivenAttendeesExist_ReturnAttendeesTableHtml() {
+            // Arrange
+            var meeting = new Meeting {
+                Id = 1
+             };
+
+            string username1 = "attendee1";
+            string username2 = "attendee2";
+
+            var attendees = new List<Attendee> {
+                new Attendee { TeamMember = new TeamMember{ User = new User{ Username = username1 } }, Attended = true },
+                new Attendee { TeamMember = new TeamMember{ User = new User{ Username = username2 } } }
+            }.AsQueryable();
+
+            var attendeeRepository = A.Fake<IAttendeeRepository>();
+            A.CallTo(() => attendeeRepository.GetAllMeetingAttendees(meeting.Id)).Returns(attendees);
+
+            var attendeeService = new AttendeeService(attendeeRepository);
+
+            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting, attendeeService);
+
+            var method = typeof(MeetingReportPdfContentGenerator).GetMethod(
+              "GenerateAttendeesTable",
+              BindingFlags.NonPublic | BindingFlags.Instance
+          );
+
+            string expectedHtmlContent = "<div class=\"text-center\"><b>Evidencija članova</b></div><br><table class=\"horizontal-center\"><tbody><tr><td>" + username1 + "</td><td>Prisustovao</td></tr><tr><td>" + username2 + "</td><td>Nije prisustovao</td></tr></tbody></table>";
+
+            //Act
+
+            var htmlContent = (string)method.Invoke(meetingReportPdfContentGenerator, null);
+
+
+            //Assert
+            Assert.Equal(expectedHtmlContent, htmlContent);
+        }
+
+
         [Theory]
         [InlineData("Record")]
         [InlineData("Record with multiple words. And sentences.")]
@@ -25,7 +67,10 @@ namespace BusinessLogic.UnitTests.PDF_generation {
                 Record = record
             };
 
-            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting);
+            var attendeeRepository = A.Fake<IAttendeeRepository>();
+            var attendeeService = new AttendeeService(attendeeRepository);
+
+            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting, attendeeService);
 
             var method = typeof(MeetingReportPdfContentGenerator).GetMethod(
                "GenerateReport",
@@ -50,7 +95,10 @@ namespace BusinessLogic.UnitTests.PDF_generation {
                 Record = "Loooooooooooooooooooooooooooooooooooooooooooooooong"
             };
 
-            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting);
+            var attendeeRepository = A.Fake<IAttendeeRepository>();
+            var attendeeService = new AttendeeService(attendeeRepository);
+
+            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting, attendeeService);
 
             var method = typeof(MeetingReportPdfContentGenerator).GetMethod(
                "GenerateReport",
@@ -82,7 +130,10 @@ namespace BusinessLogic.UnitTests.PDF_generation {
                 FinishTime = finishTime
             };
 
-            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting);
+            var attendeeRepository = A.Fake<IAttendeeRepository>();
+            var attendeeService = new AttendeeService(attendeeRepository);
+
+            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting, attendeeService);
 
             var method = typeof(MeetingReportPdfContentGenerator).GetMethod(
                "GenerateBasicInfoContent",
@@ -110,7 +161,10 @@ namespace BusinessLogic.UnitTests.PDF_generation {
                 FinishTime = new DateTime(2000, 1, 1, 13, 0, 0),
             };
 
-            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting);
+            var attendeeRepository = A.Fake<IAttendeeRepository>();
+            var attendeeService = new AttendeeService(attendeeRepository);
+
+            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting, attendeeService);
 
             var method = typeof(MeetingReportPdfContentGenerator).GetMethod(
                "GenerateBasicInfoContent",
@@ -138,7 +192,10 @@ namespace BusinessLogic.UnitTests.PDF_generation {
                 FinishTime = null,
             };
 
-            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting);
+            var attendeeRepository = A.Fake<IAttendeeRepository>();
+            var attendeeService = new AttendeeService(attendeeRepository);
+
+            var meetingReportPdfContentGenerator = new MeetingReportPdfContentGenerator(meeting, attendeeService);
 
             var method = typeof(MeetingReportPdfContentGenerator).GetMethod(
                "GenerateBasicInfoContent",
