@@ -65,18 +65,10 @@ namespace PresentationLayer.ScreenUserControls
 
             if (selectedPath != null)
             {
-                PdfGenerator pdfGenerator = new PdfGenerator(new MeetingReportPdfContentGenerator(selectedMeeting));
-                try
-                {
-                    System.Threading.Tasks.Task.Run(() =>
-                    {
-                        pdfGenerator.GeneratePdf(selectedPath);
-                    });
-
-                }
-                catch (PdfGenerationException ex)
-                {
-                    System.Windows.MessageBox.Show(ex.Info, "Greška kod generiranja PDF izvještaja", MessageBoxButton.OK, MessageBoxImage.Error);
+                using (var attendeeRepository = new AttendeeRepository()) {
+                    var attendeeService = new AttendeeService(attendeeRepository);
+                    PdfGenerator pdfGenerator = new PdfGenerator(new MeetingReportPdfContentGenerator(selectedMeeting, attendeeService));
+                    pdfGenerator.GeneratePdf(selectedPath);
                 }
             }
         }
