@@ -463,7 +463,7 @@ namespace BusinessLogic.IntegrationTests
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Meetings] ([ProjectId] ,[Subject] ,[Description] ,[Record] ,[FinishTime] ,[HoldingTime]) VALUES
-				(1, 'Prvi sastanak','Opis', 'Zapis', '1.1.2024', '1.1.2024'), (2, 'Drugi sastanak','Opis', 'Zapis', NULL , '1.1.2024')";
+				(1, 'Prvi sastanak','Opis', 'Zapis', '1.1.2024', '1.1.2024'), (2, 'Drugi sastanak','Opis', 'Zapis', NULL , '1.1.2024'), (2, 'Treci sastanak','Opis', 'Zapis', NULL , '1.1.2024')";
             ExecuteSqlCommand(sql);
         }
 
@@ -472,7 +472,7 @@ namespace BusinessLogic.IntegrationTests
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Attendees] ([MeetingId] ,[TeamMemberUserId] ,[TeamMemberProjectId] ,[Attended]) VALUES
-				(1, 1, 1, 1)";
+				(1, 1, 1, 1), (1, 2, 1, 0), (3, 1, 1, 1)";
             ExecuteSqlCommand(sql);
         }
 

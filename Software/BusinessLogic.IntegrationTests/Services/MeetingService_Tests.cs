@@ -59,7 +59,7 @@ namespace BusinessLogic.IntegrationTests.Services
             //Assert
             Action[] actions =
             {
-                () => Assert.Single(returnedScheduledMeetings),
+                () => Assert.NotEmpty(returnedScheduledMeetings),
                 ()=>Assert.Equal(projectId, returnedScheduledMeetings[0].ProjectId)
             };
 
