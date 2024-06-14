@@ -114,7 +114,7 @@ namespace BusinessLogic.IntegrationTests.Services
         }
 
         [Fact]
-        public void GetUserByUsername_GivenInvalidUsername_UserIsNull()
+        public void GetUserByUsername_GivenInvalidUsername_ReturnsNull()
         {
             //Arrange
             string username = "krivooo";
@@ -134,6 +134,51 @@ namespace BusinessLogic.IntegrationTests.Services
             {
                 var userService = new UserService(repository);
                 user = userService.GetUserByUsername(username);
+            }
+            return user;
+        }
+
+        [Fact]
+        public void GetUserByEmail_GivenValidEmail_ReturnsUser()
+        {
+            //Arrange
+            string email = "livaja@gmail.com";
+            User user;
+
+            //Act
+            user = GetUserByEmail(email);
+
+            //Assert
+            Action[] actions =
+            {
+                () => Assert.NotNull(user),
+                () => Assert.Equal(email, user.Email)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUserByEmail_GivenInvalidEmail_ReturnsNull()
+        {
+            //Arrange
+            string email = "krivooo@asda.com";
+            User user;
+
+            //Act
+            user = GetUserByEmail(email);
+
+            //Assert
+            Assert.Null(user);
+        }
+
+        private User GetUserByEmail(string email)
+        {
+            User user;
+            using (var repository = new UserRepository())
+            {
+                var userService = new UserService(repository);
+                user = userService.GetUserByEmail(email);
             }
             return user;
         }
