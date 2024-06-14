@@ -405,7 +405,8 @@ namespace BusinessLogic.IntegrationTests
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Users] ([Email] ,[Username] ,[Password] ,[RegistrationDate] ,[OpenProfile]) VALUES 
 				('ivan@gmail.com','Ivan','1234','6.11.2024',1),
-				('livaja@gmail.com','Livaja','1234','6.11.2024',1)";
+				('livaja@gmail.com','Livaja','1234','6.11.2024',1),
+				('korisnik@gmail.com','Korisnik','1234','6.11.2024',1)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoProjects()
@@ -428,7 +429,8 @@ namespace BusinessLogic.IntegrationTests
 				(1, 1, 1, 1),
 				(1, 2, 1, 1),
 				(2, 1, 0, 2),
-				(1, 3, 0, 1)";
+				(1, 3, 0, 1),
+				(3, 2, 1, 2)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoTasks()
@@ -446,7 +448,7 @@ namespace BusinessLogic.IntegrationTests
             string sql = @"
 				USE [RPP2324_T14_DB]
 				INSERT INTO [dbo].[Assignees] ([TaskId] ,[TeamMemberUserId] ,[TeamMemberProjectId]) VALUES 
-				(1, 1, 1)";
+				(1, 1, 1), (1, 2, 1)";
             ExecuteSqlCommand(sql);
         }
         private static void InsertDataIntoProgressComments()

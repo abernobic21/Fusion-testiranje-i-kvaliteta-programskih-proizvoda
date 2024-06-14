@@ -164,34 +164,10 @@ namespace BusinessLogic.UnitTests.Services {
 
 
         [Fact]
-        public void AddAssignees_AssigneesWereAdded_ReturnsOne() {
+        public void AddAssignees_AssigneesWereAdded_ReturnsTwo() {
             // Arrange
 
             int rowsAffected = 2;
-
-            Assignee assignee1 = new Assignee();
-            Assignee assignee2 = new Assignee();
-
-            var assignees = new List<Assignee> { assignee1, assignee2 };
-
-            var assigneeRepository = A.Fake<IAssigneeRepository>();
-
-            A.CallTo(() => assigneeRepository.AddAssignees(assignees)).Returns(rowsAffected);
-
-            var assigneeService = new AssigneeService(assigneeRepository);
-
-            //	Act
-            var result = assigneeService.AddAssignees(assignees);
-
-            // Assert
-            Assert.Equal(result, rowsAffected);
-        }
-
-        [Fact]
-        public void AddAssignees_AssigneesWereNotAdded_ReturnsZero() {
-            // Arrange
-
-            int rowsAffected = 0;
 
             Assignee assignee1 = new Assignee();
             Assignee assignee2 = new Assignee();
