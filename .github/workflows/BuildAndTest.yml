@@ -26,7 +26,7 @@ jobs:
               with:
                 name: Unit tests
                 path: Software/BusinessLogic.UnitTests/TestResults/test-results.trx            
-                reporter: trx
+                reporter: dotnet-trx
             - name: Integration testing
               working-directory: Software/
               run: dotnet test BusinessLogic.IntegrationTests --configuration Release
