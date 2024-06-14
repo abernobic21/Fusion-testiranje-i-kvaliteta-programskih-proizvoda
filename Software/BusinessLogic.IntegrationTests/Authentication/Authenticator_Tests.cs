@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer;
 using EntitiesLayer;
+using System.Reflection;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Authentication
@@ -37,6 +38,24 @@ namespace BusinessLogic.IntegrationTests.Authentication
 
             //Assert
             Assert.Null(Authenticator.LoggedInUser);
+        }
+
+        [Fact]
+        public void SetLoggedInUser_GivenValidUserData_LoggedInUserSet()
+        {
+            //Arrange
+            var user = new User
+            {
+                Id = 1,
+                Username = "Marko"
+            };
+            var methodSetLoggedInUser = typeof(Authenticator).GetMethod("SetLoggedInUser", BindingFlags.NonPublic | BindingFlags.Static);
+
+            //Act
+            methodSetLoggedInUser.Invoke(null, new object[] { user });
+
+            //Assert
+            Assert.NotNull(Authenticator.LoggedInUser);
         }
     }
 }
