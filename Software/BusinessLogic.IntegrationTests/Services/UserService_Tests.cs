@@ -56,6 +56,20 @@ namespace BusinessLogic.IntegrationTests.Services
         }
 
         [Fact]
+        public void GetUsersByUsernameOrEmail_GivenEmptyString_ReturnsEmptyList()
+        {
+            //Arrange
+            string usernameOrEmail = "";
+            List<User> users;
+
+            //Act
+            users = GetUsersByUsernameOrEmail(usernameOrEmail);
+
+            //Assert
+            Assert.Empty(users);
+        }
+
+        [Fact]
         public void GetUsersByUsernameOrEmail_GivenInvalidUsername_ReturnsEmptyList()
         {
             //Arrange
@@ -114,6 +128,22 @@ namespace BusinessLogic.IntegrationTests.Services
             Assert.Multiple(actions);
         }
 
+
+        [Fact]
+        public void GetUserByUsername_GivenEmptyUsername_ReturnsNull()
+        {
+            //Arrange
+            string username = "";
+            User user;
+
+            //Act
+            user = GetUserByUsername(username);
+
+            //Assert
+            Assert.Null(user);
+        }
+
+
         [Fact]
         public void GetUserByUsername_GivenInvalidUsername_ReturnsNull()
         {
@@ -157,6 +187,20 @@ namespace BusinessLogic.IntegrationTests.Services
             };
 
             Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUserByEmail_GivenEmptyEmail_ReturnsNull()
+        {
+            //Arrange
+            string email = "";
+            User user;
+
+            //Act
+            user = GetUserByEmail(email);
+
+            //Assert
+            Assert.Null(user);
         }
 
         [Fact]
