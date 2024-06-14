@@ -30,7 +30,7 @@ namespace BusinessLogicLayer.Validation
 
 			if (password.Length < 8)
 			{
-				score = 0;
+				return 0;
 			}
 			else if (password.Length < 10)
 			{
@@ -48,7 +48,15 @@ namespace BusinessLogicLayer.Validation
 			{
 				score = 8;
 			}
+			
+			if (password.Any(char.IsUpper))
+			{
+				score += 2;
+			}
+			
 			return score;
+
+
 		}
 
 
