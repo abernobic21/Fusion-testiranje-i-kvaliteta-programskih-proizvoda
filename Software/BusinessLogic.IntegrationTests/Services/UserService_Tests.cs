@@ -234,5 +234,72 @@ namespace BusinessLogic.IntegrationTests.Services
             }
             return affectedRows;
         }
+
+        [Fact]
+        public void UpdateUser_GivenValidDataForValidUser_ReturnsTrue()
+        {
+            //Arrange
+            var user = new User
+            {
+                Id = 1,
+                Username = "Luka",
+                Password = "nova123",
+                OpenProfile = true
+            };
+
+            //Act
+            bool successful = UpdateUser(user);
+
+            //Assert
+            Assert.True(successful);
+        }
+
+        [Fact]
+        public void UpdateUser_GivenValidDataForInvalidUser_ReturnsFalse()
+        {
+            //Arrange
+            var user = new User
+            {
+                Id = 555,
+                Username = "Luka",
+                Password = "nova123",
+                OpenProfile = true
+            };
+
+            //Act
+            bool successful = UpdateUser(user);
+
+            //Assert
+            Assert.False(successful);
+        }
+
+        [Fact]
+        public void UpdateUser_GivenInvalidDataForValidUser_ThrowsDbEntityValidationException()
+        {
+            //Arrange
+            var user = new User
+            {
+                Id = 1,
+                Username = "Luka",
+                //bez ostalih atributa
+            };
+
+            //Act
+            Action code = () => UpdateUser(user);
+
+            //Assert
+            Assert.Throws<DbEntityValidationException>(code);
+        }
+
+        private bool UpdateUser(User user)
+        {
+            bool successful;
+            using (var repo = new UserRepository())
+            {
+                var userService = new UserService(repo);
+                successful = userService.UpdateUser(user);
+            }
+            return successful;
+        }
     }
 }
