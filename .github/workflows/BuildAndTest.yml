@@ -20,6 +20,9 @@ jobs:
             - name: Unit testing
               working-directory: Software/
               run: dotnet test BusinessLogic.UnitTests --configuration Release
+            - name: Test Report
+              uses: dorny/test-reporter@v1
+              if: success() || failure()
             - name: Integration testing
               working-directory: Software/
               run: dotnet test BusinessLogic.IntegrationTests --configuration Release
