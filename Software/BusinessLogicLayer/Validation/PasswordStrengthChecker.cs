@@ -19,29 +19,41 @@ namespace BusinessLogicLayer.Validation
 
 		public PasswordStrength CheckStrength(string password)
 		{
-			int score = 0;
+			int score = CalculateScore(password);
 
-			if (password.Length<8)
+			return DeterminePasswordStrength(score);
+		}
+
+		private int CalculateScore(string password)
+		{
+			int score;
+
+			if (password.Length < 8)
 			{
-				return PasswordStrength.VeryWeak;
+				score = 0;
 			}
 			else if (password.Length < 10)
 			{
-				score += 1;
+				score = 1;
 			}
-			else if(password.Length == 10)
+			else if (password.Length == 10)
 			{
-				score += 3;
+				score = 3;
 			}
 			else if (password.Length == 11)
 			{
-				score += 5;
+				score = 5;
 			}
 			else
 			{
-				score += 8;
+				score = 8;
 			}
+			return score;
+		}
 
+
+		private PasswordStrength DeterminePasswordStrength(int score)
+		{
 			if (score < 2)//0-1
 			{
 				return PasswordStrength.VeryWeak;
