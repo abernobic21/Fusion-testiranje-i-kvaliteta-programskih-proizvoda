@@ -92,5 +92,50 @@ namespace BusinessLogic.IntegrationTests.Services
             }
             return users;
         }
+
+        [Fact]
+        public void GetUserByUsername_GivenValidUsername_ReturnsUser()
+        {
+            //Arrange
+            string username = "Livaja";
+            User user;
+
+            //Act
+            user = GetUserByUsername(username);
+
+            //Assert
+            Action[] actions =
+            {
+                () => Assert.NotNull(user),
+                () => Assert.Equal(username, user.Username)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUserByUsername_GivenInvalidUsername_UserIsNull()
+        {
+            //Arrange
+            string username = "krivooo";
+            User user;
+
+            //Act
+            user = GetUserByUsername(username);
+
+            //Assert
+            Assert.Null(user);
+        }
+
+        private User GetUserByUsername(string username)
+        {
+            User user;
+            using (var repository = new UserRepository())
+            {
+                var userService = new UserService(repository);
+                user = userService.GetUserByUsername(username);
+            }
+            return user;
+        }
     }
 }
