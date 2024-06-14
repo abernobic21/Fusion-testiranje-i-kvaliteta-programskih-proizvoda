@@ -1,0 +1,96 @@
+﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
+using EntitiesLayer;
+using System;
+using System.Collections.Generic;
+using Xunit;
+
+namespace BusinessLogic.IntegrationTests.Services
+{
+    public class UserService_Tests
+    {
+        public UserService_Tests()
+        {
+            DatabaseHelper.ResetDatabase();
+        }
+
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenValidUsername_ReturnsUserInList()
+        {
+            //Arrange
+            string username = "Livaja";
+            List<User> users;
+
+            //Act
+            users = GetUsersByUsernameOrEmail(username);
+
+            //Assert
+            Action[] actions =
+            {
+                () => Assert.NotEmpty(users),
+                () => Assert.Equal(username, users[0].Username)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenValidEmail_ReturnsUserInList()
+        {
+            //Arrange
+            string email = "livaja@gmail.com";
+            List<User> users;
+
+            //Act
+            users = GetUsersByUsernameOrEmail(email);
+
+            //Assert
+            Action[] actions =
+            {
+                () => Assert.NotEmpty(users),
+                () => Assert.Equal(email, users[0].Email)
+            };
+
+            Assert.Multiple(actions);
+        }
+
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenInvalidUsername_ReturnsEmptyList()
+        {
+            //Arrange
+            string username = "krivo";
+            List<User> users;
+
+            //Act
+            users = GetUsersByUsernameOrEmail(username);
+
+            //Assert
+            Assert.Empty(users);
+        }
+
+        [Fact]
+        public void GetUsersByUsernameOrEmail_GivenInvalidEmail_ReturnsEmptyList()
+        {
+            //Arrange
+            string email = "asda@asda.com";
+            List<User> users;
+
+            //Act
+            users = GetUsersByUsernameOrEmail(email);
+
+            //Assert
+            Assert.Empty(users);
+        }
+
+        private List<User> GetUsersByUsernameOrEmail(string usernameOrEmail)
+        {
+            List<User> users;
+            using (var repository = new UserRepository())
+            {
+                var userService = new UserService(repository);
+                users = userService.GetUsersByUsernameOrEmail(usernameOrEmail);
+            }
+            return users;
+        }
+    }
+}
