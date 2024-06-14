@@ -1,20 +1,25 @@
 ﻿using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.PDF_generation;
-using FakeItEasy;
+using EntitiesLayer;
 using System;
 using Xunit;
 
-namespace BusinessLogic.UnitTests.PDF_generation
+namespace BusinessLogic.IntegrationTests.PDF_generation
 {
 	public class PdfGenerator_Tests
 	{
+
+		public PdfGenerator_Tests()
+		{
+			DatabaseHelper.ResetDatabase();
+		}
+
 		[Fact]
 
 		public void GeneratePdf_GivenEmptySavePath_ThrowsPdfGenerationException()
 		{
 			//Arrange
-			var contentGenerator = A.Fake<IPdfContentGenerator>();
-			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+			PdfGenerator pdfGenerator = new PdfGenerator(GetContentGenerator());
 			string savePath = "";
 
 			//Act
@@ -30,8 +35,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GeneratePdf_GivenWrongSavePath_ThrowsPdfGenerationException()
 		{
 			//Arrange
-			var contentGenerator = A.Fake<IPdfContentGenerator>();
-			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
+			PdfGenerator pdfGenerator = new PdfGenerator(GetContentGenerator());
 			string savePath = "Z:\\wrong\\path";
 
 			//Act
@@ -46,9 +50,8 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GeneratePdf_GivenContentGeneratorThrowsException_ThrowsPdfGenerationException()
 		{
 			//Arrange
-			var contentGenerator = A.Fake<IPdfContentGenerator>();
-			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
-			A.CallTo(() => contentGenerator.GenerateContent()).Throws<Exception>();
+			MeetingReportPdfContentGenerator meetingReportPdfContent = new MeetingReportPdfContentGenerator(null);
+			PdfGenerator pdfGenerator = new PdfGenerator(meetingReportPdfContent);
 			string savePath = "test.pdf";
 
 			//Act
@@ -62,9 +65,7 @@ namespace BusinessLogic.UnitTests.PDF_generation
 		public void GeneratePdf_GivenValidSavePath_DoesNotThrowException()
 		{
 			//Arrange
-			var contentGenerator = A.Fake<IPdfContentGenerator>();
-			PdfGenerator pdfGenerator = new PdfGenerator(contentGenerator);
-			A.CallTo(() => contentGenerator.GenerateContent()).Returns("<body>Test</body>");
+			PdfGenerator pdfGenerator = new PdfGenerator(GetContentGenerator());
 			string savePath = "test.pdf";
 
 			//Act
@@ -77,6 +78,20 @@ namespace BusinessLogic.UnitTests.PDF_generation
 
 		}
 
+		private MeetingReportPdfContentGenerator GetContentGenerator()
+		{
+			Meeting meeting = new Meeting
+			{
+				Id = 1,
+				Description = "Opis",
+				HoldingTime = DateTime.Now,
+				ProjectId = 1,
+				Subject = "Sastanak",
+				Record = "Izvjestaj",
+				FinishTime = DateTime.Now,
+			};
 
+			return new MeetingReportPdfContentGenerator(meeting);
+		}
 	}
 }
