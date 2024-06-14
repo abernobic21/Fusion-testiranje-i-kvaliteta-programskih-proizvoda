@@ -113,8 +113,8 @@ namespace BusinessLogic.UnitTests.Authentication {
 
             var registrationController = new RegistrationController(passwordEncrypter, null, userService);
 
-            var expectedConfirmationCode = typeof(RegistrationController).GetField("_confirmationCode", BindingFlags.NonPublic | BindingFlags.Instance);
-            expectedConfirmationCode.SetValue(registrationController, "123456");
+            var expectedConfirmationCode = typeof(RegistrationController).GetField("_confirmationCode", BindingFlags.NonPublic | BindingFlags.Static);
+            expectedConfirmationCode.SetValue(null, "123456");
 
             var confirmationCode = "123456";
             var user = new User { 
@@ -140,8 +140,8 @@ namespace BusinessLogic.UnitTests.Authentication {
 
             var registrationController = new RegistrationController(passwordEncrypter, null, userService);
 
-            var expectedConfirmationCode = typeof(RegistrationController).GetField("_confirmationCode", BindingFlags.NonPublic | BindingFlags.Instance);
-            expectedConfirmationCode.SetValue(registrationController, "123456");
+            var expectedConfirmationCode = typeof(RegistrationController).GetField("_confirmationCode", BindingFlags.NonPublic | BindingFlags.Static);
+            expectedConfirmationCode.SetValue(null, "123456");
 
             var confirmationCode = "000000";
             var user = new User {
@@ -167,8 +167,8 @@ namespace BusinessLogic.UnitTests.Authentication {
 
             var registrationController = new RegistrationController(passwordEncrypter, null, userService);
 
-            var expectedConfirmationCode = typeof(RegistrationController).GetField("_confirmationCode", BindingFlags.NonPublic | BindingFlags.Instance);
-            expectedConfirmationCode.SetValue(registrationController, "123456");
+            var expectedConfirmationCode = typeof(RegistrationController).GetField("_confirmationCode", BindingFlags.NonPublic | BindingFlags.Static);
+            expectedConfirmationCode.SetValue(null, "123456");
 
             var confirmationCode = "123456";
             var user = new User {
