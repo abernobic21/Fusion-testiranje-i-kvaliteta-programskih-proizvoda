@@ -19,10 +19,14 @@ jobs:
               run: msbuild.exe Fusion.sln /p:platform="Any CPU" /p:configuration="Release" 
             - name: Unit testing
               working-directory: Software/
-              run: dotnet test BusinessLogic.UnitTests --configuration Release
+              run: dotnet test BusinessLogic.UnitTests --configuration Release --logger "trx;LogFileName=test-results.trx"
             - name: Test Report
               uses: dorny/test-reporter@v1
               if: success() || failure()
+              with:
+                name: Unit tests
+                path: Software/BusinessLogic.UnitTests/TestResults/test-results.trx            
+                reporter: trx
             - name: Integration testing
               working-directory: Software/
               run: dotnet test BusinessLogic.IntegrationTests --configuration Release
