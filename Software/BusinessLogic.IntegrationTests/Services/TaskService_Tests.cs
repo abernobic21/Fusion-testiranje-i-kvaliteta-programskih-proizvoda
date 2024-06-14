@@ -21,7 +21,7 @@ namespace BusinessLogic.IntegrationTests.Services
 		{
 			//Arrange
 			List<Task> returnedTasks;
-			int projectId = 1;
+			int projectId = 2;
 
 			//Act
 			returnedTasks = GetTaskByProjectId(projectId);
