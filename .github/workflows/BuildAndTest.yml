@@ -11,13 +11,15 @@ jobs:
               uses: NuGet/setup-nuget@v2.0.0
             - name: Install MSBuild
               uses: microsoft/setup-msbuild@v2
-            - name: Navigate to solution
-              run: cd Software
             - name: Restore dependencies
+              working-directory: Software/
               run:  nuget restore
             - name: Build solution
-              run: msbuild.exe Fusion.sln /p:platform="Any CPU" /p:configuration="Relase" 
+              working-directory: Software/
+              run: msbuild.exe Fusion.sln /p:platform="Any CPU" /p:configuration="Release" 
             - name: Unit testing
-              run: dotnet test BusinessLogic.UnitTests --configuration Relase
-            - name: Integrastion testing
-              run: dotnet test BusinessLogic.IntegrationTests --configuration Relase
+              working-directory: Software/
+              run: dotnet test BusinessLogic.UnitTests --configuration Release
+            - name: Integration testing
+              working-directory: Software/
+              run: dotnet test BusinessLogic.IntegrationTests --configuration Release
