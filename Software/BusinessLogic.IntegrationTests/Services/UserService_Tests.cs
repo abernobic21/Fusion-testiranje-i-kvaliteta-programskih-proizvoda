@@ -3,6 +3,7 @@ using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using Xunit;
 
 namespace BusinessLogic.IntegrationTests.Services
@@ -181,6 +182,57 @@ namespace BusinessLogic.IntegrationTests.Services
                 user = userService.GetUserByEmail(email);
             }
             return user;
+        }
+
+        [Fact]
+        public void AddUser_GivenValidUserData_ReturnsOneAffectedRow()
+        {
+            //Arrange
+            var user = new User
+            {
+                Id = 3,
+                Username = "novi",
+                Email = "novi@gmail.com",
+                Password = "novi123",
+                RegistrationDate = DateTime.Now,
+                OpenProfile = true
+            };
+            int affectedRows;
+
+            //Act
+            affectedRows = AddUser(user);
+
+            //Assert
+            Assert.Equal(1, affectedRows);
+
+        }
+
+        [Fact]
+        public void AddUser_GivenInvalidUserData_ThrowsDBEntityValidationException()
+        {
+            //Arrange
+            var user = new User
+            {
+                Id = 0
+            };
+
+            //Act
+            Action code = () => AddUser(user);
+
+            //Assert
+            Assert.Throws<DbEntityValidationException>(code);
+
+        }
+
+        private int AddUser(User user)
+        {
+            int affectedRows;
+            using (var repository = new UserRepository())
+            {
+                var userService = new UserService(repository);
+                affectedRows = userService.AddUser(user);
+            }
+            return affectedRows;
         }
     }
 }
