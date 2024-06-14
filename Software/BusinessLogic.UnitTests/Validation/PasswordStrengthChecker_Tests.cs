@@ -38,5 +38,47 @@ namespace BusinessLogic.UnitTests.Validation
 			Assert.Equal(PasswordStrength.VeryWeak, result);
 		}
 
+		[Fact]
+		public void CheckStrength_GivenShortLowercasePassword_ReturnsVeryWeak()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "asretvbt";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.VeryWeak, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenLongerLowerCasePassword_ReturnsWeak()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptddsv";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Weak, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenVeryLongLowercasePassword_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptddsvtn";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
+
 	}
 }
