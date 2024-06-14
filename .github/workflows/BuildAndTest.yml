@@ -1,1 +1,23 @@
+on: 
+    workflow_dispatch:
 
+jobs:
+    buildTest:
+        runs-on: windows-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4.1.7
+            - name: Install Nuget
+              uses: NuGet/setup-nuget@v2.0.0
+            - name: Install MSBuild
+              uses: microsoft/setup-msbuild@v2
+            - name: Navigate to solution
+              run: cd Software
+            - name: Restore dependencies
+              run:  nuget restore
+            - name: Build solution
+              run: msbuild.exe Fusion.sln /p:platform="Any CPU" /p:configuration="Relase" 
+            - name: Unit testing
+              run: dotnet test BusinessLogic.UnitTests --configuration Relase
+            - name: Integrastion testing
+              run: dotnet test BusinessLogic.IntegrationTests --configuration Relase
