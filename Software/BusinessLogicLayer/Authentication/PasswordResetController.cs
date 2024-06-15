@@ -21,8 +21,6 @@ namespace BusinessLogicLayer.Authentication
 
             if (user != null)
             {
-                var resetCode = ConfirmationCodeGenerator.GenerateCode();
-
                 _emailSender.SendEmail(user.Email);
             }
             else
