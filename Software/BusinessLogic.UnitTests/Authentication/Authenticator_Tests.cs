@@ -178,5 +178,27 @@ namespace BusinessLogic.UnitTests.Authentication
             // Assert
             Assert.NotEqual(expectedHash, result);
         }
+
+        [Fact]
+        public void AuthenticateUser_GivenExistentUserWithThreeFailedLoginAttempts_ReturnsFalse() {
+            //Arrange
+            var user = new User {
+                Username = "tester",
+                Password = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b", // "lozinka"
+                RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0),
+                FailedLoginAttempts = 3
+            };
+            string usernameOrEmail = "tester";
+            string password = "lozinka";
+            var userService = A.Fake<IUserService>();
+
+            A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User> { user });
+
+            //Act
+            var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+
+            //Assert
+            Assert.False(result);
+        }
     }
 }
