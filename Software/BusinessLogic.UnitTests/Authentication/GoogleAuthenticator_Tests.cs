@@ -17,11 +17,11 @@ namespace BusinessLogic.UnitTests.Authentication {
             string accountTitle = "Title";
             byte[] secretKey = Encoding.ASCII.GetBytes("secret");
             
-            GoogleAuthenticator googleAuth = new GoogleAuthenticator(issuer, accountTitle, secretKey);
+            GoogleAuthenticator googleAuth = new GoogleAuthenticator();
             string uri;
 
             //Act
-            uri = googleAuth.GenerateGoogleAuthenticatorUri();
+            uri = googleAuth.GenerateGoogleAuthenticatorUri(issuer, accountTitle, secretKey);
 
             //Assert
             Action[] actions =
@@ -45,7 +45,7 @@ namespace BusinessLogic.UnitTests.Authentication {
                 BindingFlags.NonPublic | BindingFlags.Instance
             );
             
-            GoogleAuthenticator googleAuth = new GoogleAuthenticator(issuer, accountTitle, secretKey);
+            GoogleAuthenticator googleAuth = new GoogleAuthenticator();
 
             // Act
             var result = (string)method.Invoke(googleAuth, null);
