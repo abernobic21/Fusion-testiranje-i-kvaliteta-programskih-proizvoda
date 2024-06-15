@@ -62,5 +62,13 @@ namespace DataAccessLayer.EntitiyRepositories
             }
             return SaveChanges();
         }
+
+        public IQueryable<byte[]> GetUserSecretKeyByUserId(int userId)
+        {
+            var query = from user in Entities
+                        where user.Id == userId
+                        select user.SecretKey;
+            return query;
+        }
     }
 }
