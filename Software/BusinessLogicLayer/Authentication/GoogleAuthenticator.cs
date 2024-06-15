@@ -15,9 +15,7 @@
         }
 
         private string ConvertSecretKeyToString() {
-            var secretKeyInBase32 = Google.Authenticator.Base32Encoding.ToString(SecretKey);
-            ;
-            return secretKeyInBase32;
+            return Google.Authenticator.Base32Encoding.ToString(SecretKey);
         }
     }
 }
