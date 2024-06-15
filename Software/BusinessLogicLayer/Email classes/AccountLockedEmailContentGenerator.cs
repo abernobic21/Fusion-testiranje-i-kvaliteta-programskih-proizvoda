@@ -26,7 +26,15 @@ namespace BusinessLogicLayer.Email_classes {
         }
 
         protected override string GenerateFooter() {
-            throw new NotImplementedException();
+            string footer;
+
+            footer = "<footer>";
+            footer += "<br>";
+            footer += "<b>Vaš Fusion.</b>";
+            footer += "<br><br>";
+            footer += "</footer>";
+
+            return footer;
         }
 
         public override MailMessage GenerateEmailContent() {
