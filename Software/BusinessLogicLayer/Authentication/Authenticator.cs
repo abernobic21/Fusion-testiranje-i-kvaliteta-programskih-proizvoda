@@ -26,6 +26,11 @@ namespace BusinessLogicLayer
                 }
 
                 User user = users.First();
+
+                if(user.FailedLoginAttempts >= 3) 
+                    return false;
+                
+
                 if (!IsPasswordValid(user, password))
                 {
                     return false;
