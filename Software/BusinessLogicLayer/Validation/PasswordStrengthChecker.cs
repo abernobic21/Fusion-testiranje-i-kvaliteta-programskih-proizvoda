@@ -35,6 +35,7 @@ namespace BusinessLogicLayer.Validation
 			score += CalculateUpperCaseScore(password);
 			score += CalculateDigitScore(password);
 			score += CalculateSpecialCharacterScore(password);
+			score += CalculateRepeatedCharacterPenalty(password);
 
 			return score;
 
@@ -80,6 +81,18 @@ namespace BusinessLogicLayer.Validation
 		{
 			return RegexValidator.ContainsSpecialCharacters(password) ? 2 : 0;
 
+		}
+
+		private int CalculateRepeatedCharacterPenalty(string password)
+		{
+			for (int i = 0; i < password.Length - 2; i++)
+			{
+				if (password[i] == password[i + 1] && password[i] == password[i + 2])
+				{
+					return -2;
+				}
+			}
+			return 0;
 		}
 
 
