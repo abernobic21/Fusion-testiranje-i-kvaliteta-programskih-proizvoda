@@ -255,7 +255,7 @@ namespace BusinessLogic.UnitTests.Authentication
             string email = "example@email.com";
             var parameter = new object[] { email };
 
-             var method = typeof(Authenticator).GetMethod( "SendAccountBlockedEmail", BindingFlags.NonPublic | BindingFlags.Static);
+             var method = typeof(Authenticator).GetMethod( "SendAccountLockedEmail", BindingFlags.NonPublic | BindingFlags.Static);
 
             // Act
             method.Invoke(null, parameter);

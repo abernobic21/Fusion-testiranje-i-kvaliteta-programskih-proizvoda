@@ -1,7 +1,9 @@
-﻿using BusinessLogicLayer.Encrypting;
+﻿using BusinessLogicLayer.Email_classes;
+using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.ServiceInterfaces;
 using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
+using EmailTest;
 using EntitiesLayer;
 using System.Collections.Generic;
 using System.Linq;
@@ -74,6 +76,10 @@ namespace BusinessLogicLayer
         {
             IPasswordEncrypter passwordEncrypter = new Sha256PasswordEncrypter();
             return passwordEncrypter.Encrypt(password, registrationDate);
+        }
+
+        private static void SendAccountLockedEmail(string email) {
+            
         }
     }
 }
