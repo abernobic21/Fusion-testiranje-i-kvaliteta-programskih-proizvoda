@@ -1,5 +1,6 @@
 ﻿using iText.Layout.Element;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace BusinessLogicLayer.Validation
@@ -8,9 +9,13 @@ namespace BusinessLogicLayer.Validation
 	{
 		public enum PasswordStrength
 		{
+			[Description("Vrlo slaba")]
 			VeryWeak = 0,
+			[Description("Slaba")]
 			Weak,
+			[Description("Srednje jaka")]
 			Moderate,
+			[Description("Jaka")]
 			Strong,
 		}
 

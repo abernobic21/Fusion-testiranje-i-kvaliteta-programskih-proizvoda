@@ -29,7 +29,8 @@
                 <TextBox x:Name="txtEmail" Grid.Row="1" Grid.Column="1" VerticalAlignment="Top" HorizontalAlignment="Left" Width="200" Height="25" FontSize="16" Margin="10,0,0,20"/>
                 
                 <Label x:Name="lblPassword" Content="Lozinka:" Grid.Row="2" Grid.Column="0"  VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="16" Style="{StaticResource AuthorizationLabelFont}" FontWeight="Bold" Margin="0,0,10,0"/>
-                <PasswordBox x:Name="txtPassword" Grid.Row="2"   Grid.Column="1" MaxLength="128" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Height="25" FontSize="16" Margin="10,0,0,20"/>
+                <PasswordBox x:Name="txtPassword" Grid.Row="2"   Grid.Column="1" MaxLength="128" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Height="25" FontSize="16" Margin="10,0,0,40" PasswordChanged="txtPassword_PasswordChanged"/>
+                <Label x:Name="lblPasswordStrength" Content="Upišite lozinku" Grid.Row="2" Grid.Column="1"  VerticalAlignment="Bottom"  FontSize="16" Style="{StaticResource AuthorizationLabelFont}" HorizontalContentAlignment="Center" HorizontalAlignment="Left"  Margin="10,30,0,10" Width="200"/>
                 <Label x:Name="lblPassword2" Content="Ponovi lozinku:" Grid.Row="3" Grid.Column="0"  VerticalAlignment="Top" HorizontalContentAlignment="Right" FontSize="16" Style="{StaticResource AuthorizationLabelFont}" FontWeight="Bold" Margin="0,0,10,0"/>
                 <PasswordBox x:Name="txtPassword2" Grid.Row="3" Grid.Column="1" MaxLength="128"  VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Height="25" FontSize="16" Margin="10,0,0,20" />
 
