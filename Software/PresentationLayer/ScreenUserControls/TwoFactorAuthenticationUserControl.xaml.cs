@@ -16,6 +16,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Net.Sockets;
+using BusinessLogicLayer.Two_factor_authentication;
 
 namespace PresentationLayer.ScreenUserControls {
     /// <summary>
@@ -31,6 +33,21 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void btnSave2fa_Click(object sender, RoutedEventArgs e) {
             HideAllButtons();
+            lbl2faIsActivated.Visibility = Visibility.Visible;
+            
+            using (var userRepository = new UserRepository()) 
+            {
+                SetSecretKey(userRepository);
+            }
+
+        }
+
+        private static void SetSecretKey(UserRepository userRepository) {
+            SecretKeyGenerator secretKeyGenerator = new SecretKeyGenerator();
+            var secretKey = secretKeyGenerator.GenerateSecretKey(20);
+            var userService = new UserService(userRepository);
+            int userId = Authenticator.LoggedInUser.Id;
+            userService.SetUsersSecretKeyByUserId(userId, secretKey);
         }
 
         private void btnCancel_Click(object sender, RoutedEventArgs e) {
@@ -43,11 +60,14 @@ namespace PresentationLayer.ScreenUserControls {
 
         private void UserControl_Loaded(object sender, RoutedEventArgs e) {
             byte[] secretKey;
+            
             using (var userRepository = new UserRepository()) 
             {
                 var userService = new UserService(userRepository);
-                secretKey = userService.GetUserSecretKeyByUserId(Authenticator.LoggedInUser.Id);
+                var userId = Authenticator.LoggedInUser.Id;
+                secretKey = userService.GetUserSecretKeyByUserId(userId);
             }
+
             CheckSecretKeyExistance(secretKey);
         }
 
