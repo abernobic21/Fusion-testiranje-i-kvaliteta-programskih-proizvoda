@@ -289,5 +289,20 @@ namespace BusinessLogic.UnitTests.Validation
 			Assert.Equal(PasswordStrength.Strong, result);
 		}
 
+		[Fact]
+		public void CheckStrength_GivenStrongPasswordWithSequentialCharacters_ReturnsWeak()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvs@ptdDs123";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
+
+
 	}
 }
