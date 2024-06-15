@@ -27,9 +27,13 @@ jobs:
               working-directory: Software/
               run: msbuild.exe Fusion.sln /p:platform="Any CPU" /p:configuration="Release" 
 
+            - name: Create Publish Directory
+              working-directory: Software/
+              run: mkdir -p publish
+        
             - name: Create a setup
               working-directory: Software/
-              run: msbuild Fusion.sln /t:Publish /p:Configuration=Release /p:PublishDir=publish/
+              run: msbuild /t:Publish /p:Configuration=Release /p:PublishDir=publish/
             
             - name: Create zip archive
               uses: TheDoctor0/zip-release@0.7.1
