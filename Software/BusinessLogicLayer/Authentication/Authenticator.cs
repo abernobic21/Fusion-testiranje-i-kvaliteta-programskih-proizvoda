@@ -7,6 +7,12 @@ using System.Linq;
 
 namespace BusinessLogicLayer
 {
+
+    public enum AuthenticatorResult {
+        Success,
+        WrongData,
+        AccountLocked
+    }
     /// <summary>
     /// <Author>Gabriel Vesel</Author>
     /// </summary>
@@ -14,7 +20,7 @@ namespace BusinessLogicLayer
     {
         public static User LoggedInUser = null;
 
-        public static bool AuthenticateUser(string usernameOrEmail, string password, IUserService userService)
+        public static AuthenticatorResult AuthenticateUser(string usernameOrEmail, string password, IUserService userService)
         {
             using (var userRepository = new UserRepository())
             {
@@ -22,21 +28,21 @@ namespace BusinessLogicLayer
 
                 if (users.Count != 1)
                 {
-                    return false;
+                    return AuthenticatorResult.WrongData;
                 }
 
                 User user = users.First();
 
                 if(user.FailedLoginAttempts >= 3) 
-                    return false;
+                    return AuthenticatorResult.AccountLocked;
                 
 
                 if (!IsPasswordValid(user, password))
                 {
-                    return false;
+                    return AuthenticatorResult.WrongData;
                 }
                 SetLoggedInUser(user);
-                return true;
+                return AuthenticatorResult.Success;
             }
         }
 

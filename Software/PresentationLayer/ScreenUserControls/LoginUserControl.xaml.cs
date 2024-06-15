@@ -30,14 +30,17 @@ namespace PresentationLayer.ScreenUserControls
                 {
                     var userService = new UserService(userRepository);
 
-                    bool succcessfulLogin = Authenticator.AuthenticateUser(txtUsername.Text, txtPassword.Password, userService);
-                    if (succcessfulLogin)
+                    AuthenticatorResult authenticatorResult = Authenticator.AuthenticateUser(txtUsername.Text, txtPassword.Password, userService);
+                    if (authenticatorResult == AuthenticatorResult.Success)
                     {
                         MainUserControl mainUserControl = new MainUserControl();
                         ChangeContent(mainUserControl);
 
                     }
-                    else
+                    else if(authenticatorResult == AuthenticatorResult.AccountLocked) {
+                        ChangeMessage(Visibility.Visible, "Račun je zaključan.");
+                    }
+                    else if(authenticatorResult == AuthenticatorResult.WrongData)
                     {
                         ChangeMessage(Visibility.Visible, "Pogrešni podaci");
                     }
