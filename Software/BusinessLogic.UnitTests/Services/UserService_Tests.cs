@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Services;
+using DataAccessLayer.EntitiyRepositories;
 using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
@@ -271,21 +272,63 @@ namespace BusinessLogic.UnitTests.Services
         }
 
         [Fact]
-        public void GetSecretKeyByUserId_GivenValidUserIdAndUserHasSecretKey_ReturnsSecretKey() {
+        public void GetUserSecretKeyByUserId_GivenValidUserIdAndUserHasSecretKey_ReturnsSecretKey() {
             // Arrange
-            var user = new User { Id = 1, Username = "user" };
-            byte[] secretKey = Encoding.ASCII.GetBytes("secret");
+            var secretKey = Encoding.ASCII.GetBytes("secret1");
+            var user = new User { Id = 1, Username = "user", SecretKey = secretKey };
+            List<byte[]> secretKeys = new List<byte[]>
+            {
+                 secretKey
+            };
 
             var userRepository = A.Fake<IUserRepository>();
-            A.CallTo(() => userRepository.GetSecretKeyByUserId(user.Id)).Returns(secretKey);
+            A.CallTo(() => userRepository.GetUserSecretKeyByUserId(user.Id)).Returns(secretKeys.AsQueryable());
 
             var userService = new UserService(userRepository);
 
             // Act
-            var result = userService.GetSecretKeyByUserId(user.Id);
+            var result = userService.GetUserSecretKeyByUserId(user.Id);
 
-            //Arrange
-            Assert.Equal(secretKey, result);
+            // Assert
+            Assert.Equal(user.SecretKey, result);
+        }
+
+        [Fact]
+        public void GetUserSecretKeyByUserId_GivenUserDoesntHaveSecretKey_ReturnsSecretKey() {
+            // Arrange
+            var secretKey = Encoding.ASCII.GetBytes("secret1");
+            var user = new User { Id = 1, Username = "user", SecretKey = null };
+            List<byte[]> secretKeys = new List<byte[]>();
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserSecretKeyByUserId(user.Id)).Returns(secretKeys.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            // Act
+            var result = userService.GetUserSecretKeyByUserId(user.Id);
+
+            // Assert
+            Assert.Equal(user.SecretKey, result);
+        }
+
+        [Fact]
+        public void GetUserSecretKeyByUserId_GivenInvalidUserId_ReturnsSecretKey() {
+            // Arrange
+            var secretKey = Encoding.ASCII.GetBytes("secret1");
+            var user = new User { Id = 0};
+            List<byte[]> secretKeys = new List<byte[]>();
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserSecretKeyByUserId(user.Id)).Returns(secretKeys.AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            // Act
+            var result = userService.GetUserSecretKeyByUserId(user.Id);
+
+            // Assert
+            Assert.Equal(user.SecretKey, result);
         }
     }
 }
