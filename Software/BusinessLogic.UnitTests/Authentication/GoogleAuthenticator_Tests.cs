@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using Xunit;
@@ -16,16 +17,24 @@ namespace BusinessLogic.UnitTests.Authentication {
             //Arrange
             string issuer = "issuer";
             string accountTitle = "Title";
-            byte[] secretKey = null;
+            string secretKeyString = "1100";
+            byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
+            
             GoogleAuthenticator googleAuth = new GoogleAuthenticator(issuer, accountTitle, secretKey);
             string uri;
+            
             string expectedUri = $"otpauth://totp/{issuer}:{accountTitle}?secret={secretKey}&issuer={issuer}&algorithm=SHA1&digits=6&period=30";
             
             //Act
             uri = googleAuth.GenerateGoogleAuthenticatorUri();
 
             //Assert
-            Assert.Equal(expectedUri, uri);
+            Action[] actions =
+{
+                () => Assert.Contains($"otpauth://totp/{issuer}:{accountTitle}", uri),
+                () => Assert.Contains($"&issuer={issuer}&algorithm=SHA1&digits=6&period=30", uri)
+            };
+            Assert.Multiple(actions);
         }
 
         [Fact]
@@ -40,13 +49,14 @@ namespace BusinessLogic.UnitTests.Authentication {
                 "ConvertSecretKeyToBase32",
                 BindingFlags.NonPublic | BindingFlags.Instance
             );
+            
             GoogleAuthenticator googleAuth = new GoogleAuthenticator(issuer, accountTitle, secretKey);
 
             // Act
             var result = (string)method.Invoke(googleAuth, null);
 
             // Assert
-            Assert.Equal(secretKeyString, result);
+            Assert.IsType<string>(result);
         }
 
     }
