@@ -1,4 +1,5 @@
-﻿using EntitiesLayer;
+﻿using BusinessLogicLayer.Two_factor_authentication;
+using EntitiesLayer;
 using System;
 using System.Collections.Generic;
 using System.Linq;
