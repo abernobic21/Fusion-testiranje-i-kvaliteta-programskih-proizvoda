@@ -5,20 +5,24 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:PresentationLayer.ScreenUserControls"
              mc:Ignorable="d" 
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             Loaded="UserControl_Loaded">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
+
         <Label Content="Dvofaktorska autentikacija" Style="{StaticResource NormalFontStyle}" FontSize="32" Margin="50,0,50,0" />
         <Image Width="150" Height="150" Grid.Row="1"/>
+        <Label x:Name="lbl2faIsActivated" Content="Imate aktiviranu dvofaktorsku autentikaciju!" Style="{StaticResource NormalFontStyle}" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="1"/>
+
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Grid.Row="2">
             <Button x:Name="btnActivate2fa" Click="btnActivate2fa_Click" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource AuthorizationButtonStyle}" Content="Uključi 2FA" Width="100" Height="40" Margin="15,10,10,10" FontSize="16"/>
             <Button x:Name="btnCancel" Visibility="Collapsed" Click="btnCancel_Click" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource AuthorizationButtonStyle}" Content="Odustani" Width="100" Height="40" Margin="15,10,10,10" FontSize="16"/>
             <Button x:Name="btnSave2fa" Visibility="Collapsed" Click="btnSave2fa_Click" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource AuthorizationButtonStyle}" Content="Spremi" Width="100" Height="40" Margin="15,10,10,10" FontSize="16"/>
-
         </StackPanel>
+        
     </Grid>
 </UserControl>
