@@ -5,6 +5,7 @@ using FakeItEasy;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.Services
@@ -267,6 +268,24 @@ namespace BusinessLogic.UnitTests.Services
 
             //Arrange
             Assert.Equal(0, result);
+        }
+
+        [Fact]
+        public void GetSecretKeyByUserId_GivenValidUserIdAndUserHasSecretKey_ReturnsSecretKey() {
+            // Arrange
+            var user = new User { Id = 1, Username = "user" };
+            byte[] secretKey = Encoding.ASCII.GetBytes("secret");
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetSecretKeyByUserId(user.Id)).Returns(secretKey);
+
+            var userService = new UserService(userRepository);
+
+            // Act
+            var result = userService.GetSecretKeyByUserId(user.Id);
+
+            //Arrange
+            Assert.Equal(secretKey, result);
         }
     }
 }
