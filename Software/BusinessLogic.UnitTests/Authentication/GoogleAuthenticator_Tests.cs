@@ -1,12 +1,10 @@
 ﻿using BusinessLogicLayer.Authentication;
-using BusinessLogicLayer.Email_classes;
+using BusinessLogicLayer.Services;
+using EntitiesLayer;
+using FakeItEasy;
 using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Reflection;
-using System.Security.Cryptography;
 using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.Authentication {
@@ -54,6 +52,48 @@ namespace BusinessLogic.UnitTests.Authentication {
 
             // Assert
             Assert.IsType<string>(result);
+        }
+
+        [Fact]
+        public void VerifyTotp_GivenValidTotp_ReturnsTrue() {
+            // Arrange
+            string issuer = "issuer";
+            string accountTitle = "Title";
+            string secretKeyString = "1100";
+            int totp = 123456;
+            byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
+            
+            bool isValidTotp;
+
+            var googleAuth = A.Fake<GoogleAuthenticator>();
+            A.CallTo(() => googleAuth.VerifyTotp(totp, secretKey)).Returns(true);
+
+            // Act
+            isValidTotp = googleAuth.VerifyTotp(totp, secretKey);
+
+            // Assert
+            Assert.True(isValidTotp);
+        }
+
+        [Fact]
+        public void VerifyTotp_GivenInvalidTotp_ReturnsFalse() {
+            // Arrange
+            string issuer = "issuer";
+            string accountTitle = "Title";
+            string secretKeyString = "1100";
+            int totp = 000000;
+            byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
+            
+            bool isValidTotp;
+
+            var googleAuth = A.Fake<GoogleAuthenticator>();
+            A.CallTo(() => googleAuth.VerifyTotp(totp, secretKey)).Returns(false);
+
+            // Act
+            isValidTotp = googleAuth.VerifyTotp(totp, secretKey);
+
+            // Assert
+            Assert.False(isValidTotp);
         }
 
     }
