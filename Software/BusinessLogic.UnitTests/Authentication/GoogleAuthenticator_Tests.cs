@@ -23,7 +23,7 @@ namespace BusinessLogic.UnitTests.Authentication {
 
             //Assert
             Action[] actions =
-{
+            {
                 () => Assert.Contains($"otpauth://totp/{issuer}:{accountTitle}", uri),
                 () => Assert.Contains($"&issuer={issuer}&algorithm=SHA1&digits=6&period=30", uri)
             };

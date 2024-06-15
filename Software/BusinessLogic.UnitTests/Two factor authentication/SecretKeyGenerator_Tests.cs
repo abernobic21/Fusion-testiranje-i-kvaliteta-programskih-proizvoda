@@ -1,20 +1,17 @@
 ﻿using BusinessLogicLayer.Two_factor_authentication;
-using EntitiesLayer;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Xunit;
 
 namespace BusinessLogic.UnitTests.Two_factor_authentication {
     public class SecretKeyGenerator_Tests {
 
-        [Fact]
-        public void GenerateSecretKey_GivenKeyLength_ReturnsKey() {
+        [Theory]
+        [InlineData(1)]
+        [InlineData(5)]
+        [InlineData(20)]
+        public void GenerateSecretKey_GivenKeyLength_ReturnsKey(int lengthOfKey) {
            //Arrange
             SecretKeyGenerator keyGenerator = new SecretKeyGenerator();
-            int lengthOfKey = 20;
             byte[] secretKey;
 
             //Act
@@ -22,7 +19,7 @@ namespace BusinessLogic.UnitTests.Two_factor_authentication {
 
             //Assert
             Action[] actions =
-{
+            {
                 () => Assert.NotNull(secretKey),
                 () => Assert.IsType<Byte[]>(secretKey)
             };

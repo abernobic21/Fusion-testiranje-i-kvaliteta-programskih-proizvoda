@@ -17,7 +17,6 @@ namespace PresentationLayer.ScreenUserControls {
     /// </summary>
     public partial class TwoFactorAuthenticationUserControl : UserControl {
 
-        private bool userHasActivated2fa;
         private byte[] secretKey;
 
         public TwoFactorAuthenticationUserControl() {

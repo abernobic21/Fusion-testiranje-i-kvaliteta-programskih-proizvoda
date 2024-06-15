@@ -1,5 +1,4 @@
 ﻿using BusinessLogicLayer.Services;
-using DataAccessLayer.EntitiyRepositories;
 using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
@@ -296,7 +295,6 @@ namespace BusinessLogic.UnitTests.Services
         [Fact]
         public void GetUserSecretKeyByUserId_GivenUserDoesntHaveSecretKey_ReturnsSecretKey() {
             // Arrange
-            var secretKey = Encoding.ASCII.GetBytes("secret1");
             var user = new User { Id = 1, Username = "user", SecretKey = null };
             List<byte[]> secretKeys = new List<byte[]>();
 
@@ -315,7 +313,6 @@ namespace BusinessLogic.UnitTests.Services
         [Fact]
         public void GetUserSecretKeyByUserId_GivenInvalidUserId_ReturnsSecretKey() {
             // Arrange
-            var secretKey = Encoding.ASCII.GetBytes("secret1");
             var user = new User { Id = 0};
             List<byte[]> secretKeys = new List<byte[]>();
 
