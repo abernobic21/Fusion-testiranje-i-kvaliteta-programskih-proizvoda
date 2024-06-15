@@ -49,5 +49,24 @@ namespace BusinessLogic.UnitTests.Email_classes {
             // Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GenerateFooter_GivenMessageWasGenerated_ReturnsExpectedFooter() {
+            // Arrange
+            string expectedResult = "<footer>" +
+                                    "<br>" +
+                                    "<b>Vaš Fusion.</b>" +
+                                    "<br><br>" +
+                                    "</footer>";
+
+            var method = typeof(AccountLockedEmailContentGenerator).GetMethod("GenerateFooter", BindingFlags.NonPublic | BindingFlags.Instance);
+            var emailContentGenerator = new AccountLockedEmailContentGenerator();
+
+            // Act
+            var result = (string)method.Invoke(emailContentGenerator, null);
+
+            // Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }
