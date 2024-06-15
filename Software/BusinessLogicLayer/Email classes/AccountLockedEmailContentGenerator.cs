@@ -38,7 +38,17 @@ namespace BusinessLogicLayer.Email_classes {
         }
 
         public override MailMessage GenerateEmailContent() {
-            throw new NotImplementedException();
+            MailMessage message = new MailMessage();
+
+            message.Subject = "Blokirani račun";
+
+            string messageBody = "<html> <body>" + GenerateHeader() + GenerateBody() + GenerateFooter() + " </body></html>";
+
+            message.IsBodyHtml = true;
+            message.Body = messageBody;
+
+
+            return message;
         }
     }
 

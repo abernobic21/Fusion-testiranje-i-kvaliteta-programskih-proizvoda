@@ -74,17 +74,23 @@ namespace BusinessLogic.UnitTests.Email_classes {
         public void GenerateEmailContent_GivenConfirmationCode_ReturnsEmailContent() {
             //Arrange
             string expectedEmailContent = "<html> <body>" +
-                      "<header><h1> Vaš korisnički račun je blokiran </h1></header>" +
+                      "<header> <h1> Vaš korisnički račun je blokiran </h1></header>" +
                       "Zbog više neuspješnih pokušaja prijave Vaš račun je blokran. Za aktivaciju računa kontaktirajte <a href='mailto:fusion.project.management.app@gmail.com'>fusion.project.management.app@gmail.com</a>." +
                       "<footer><br><b>Vaš Fusion.</b><br><br></footer> " +
                       "</body></html>";
             var emailContentGenerator = new AccountLockedEmailContentGenerator();
 
             //Act
-            var result = emailContentGenerator.GenerateEmailContent().Body;
+            var result = emailContentGenerator.GenerateEmailContent();
 
             //Assert
-            Assert.Equal(expectedEmailContent, result);
+            Action[] actions = {
+                () => Assert.Equal("Blokirani račun",result.Subject),
+                () => Assert.Equal(expectedEmailContent, result.Body),
+                () => Assert.True(result.IsBodyHtml)
+            };
+
+            Assert.Multiple(actions);
         }
     }
 }
