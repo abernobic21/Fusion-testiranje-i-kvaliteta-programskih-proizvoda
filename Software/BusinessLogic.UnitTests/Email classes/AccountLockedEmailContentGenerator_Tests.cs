@@ -37,7 +37,7 @@ namespace BusinessLogic.UnitTests.Email_classes {
         [Fact]
         public void GenerateBody_GivenConfirmationCode_ReturnsExpectedBody() {
             // Arrange
-            string expectedResult = $"Zbog više neuspješnih pokušaja prijave Vaš račun je blokran. Za aktivaciju računa kontaktirajte <a href='mailto:fusion.project.management.app@gmail.com'>fusion.project.management.app@gmail.com</a>.";
+            string expectedResult = "Zbog više neuspješnih pokušaja prijave Vaš račun je blokran. Za aktivaciju računa kontaktirajte <a href='mailto:fusion.project.management.app@gmail.com'>fusion.project.management.app@gmail.com</a>.";
 
             var method = typeof(AccountLockedEmailContentGenerator).GetMethod("GenerateBody", BindingFlags.NonPublic | BindingFlags.Instance
                                                          );
@@ -67,6 +67,24 @@ namespace BusinessLogic.UnitTests.Email_classes {
 
             // Assert
             Assert.Equal(expectedResult, result);
+        }
+
+        [Fact]
+
+        public void GenerateEmailContent_GivenConfirmationCode_ReturnsEmailContent() {
+            //Arrange
+            string expectedEmailContent = "<html> <body>" +
+                      "<header><h1> Vaš korisnički račun je blokiran </h1></header>" +
+                      "Zbog više neuspješnih pokušaja prijave Vaš račun je blokran. Za aktivaciju računa kontaktirajte <a href='mailto:fusion.project.management.app@gmail.com'>fusion.project.management.app@gmail.com</a>." +
+                      "<footer><br><b>Vaš Fusion.</b><br><br></footer> " +
+                      "</body></html>";
+            var emailContentGenerator = new AccountLockedEmailContentGenerator();
+
+            //Act
+            var result = emailContentGenerator.GenerateEmailContent().Body;
+
+            //Assert
+            Assert.Equal(expectedEmailContent, result);
         }
     }
 }
