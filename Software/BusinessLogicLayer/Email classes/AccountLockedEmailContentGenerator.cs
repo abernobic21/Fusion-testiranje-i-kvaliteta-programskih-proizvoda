@@ -22,7 +22,7 @@ namespace BusinessLogicLayer.Email_classes {
         }
 
         protected override string GenerateBody() {
-            throw new NotImplementedException();
+            return "Zbog više neuspješnih pokušaja prijave Vaš račun je blokran. Za aktivaciju računa kontaktirajte <a href='mailto:fusion.project.management.app@gmail.com'>fusion.project.management.app@gmail.com</a>.";
         }
 
         protected override string GenerateFooter() {
