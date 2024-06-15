@@ -276,31 +276,48 @@ namespace BusinessLogic.UnitTests.Validation
 		}
 
 		[Fact]
-		public void CheckStrength_GivenStrongPasswordWithRepeatedCharacters_ReturnsWeak()
+		public void CheckStrength_GivenModeratePasswordWithRepeatedCharacters_ReturnsWeak()
 		{
 			// Arrange
 			var passwordStrengthChecker = new PasswordStrengthChecker();
-			string password = "rvs@@@dDsvt2";
+			string password = "rs@@@dD2";
 
 			// Act
 			var result = passwordStrengthChecker.CheckStrength(password);
 
 			// Assert
-			Assert.Equal(PasswordStrength.Strong, result);
+			Assert.Equal(PasswordStrength.Weak, result);
 		}
 
 		[Fact]
-		public void CheckStrength_GivenStrongPasswordWithSequentialCharacters_ReturnsWeak()
+		public void CheckStrength_GivenModeratePasswordWithSequentialCharacters_ReturnsWeak()
 		{
 			// Arrange
 			var passwordStrengthChecker = new PasswordStrengthChecker();
-			string password = "rvs@ptdDs123";
+			string password = "s@pDs123";
 
 			// Act
 			var result = passwordStrengthChecker.CheckStrength(password);
 
 			// Assert
-			Assert.Equal(PasswordStrength.Strong, result);
+			Assert.Equal(PasswordStrength.Weak, result);
+		}
+
+		[Theory]
+		[InlineData("1admin@B")]
+		[InlineData("bpassword@")]
+		[InlineData("Ap@sswords")]
+		[InlineData("@qwertyS1")]
+		public void CheckStrength_GivenStrongPasswordWithCommonPattern_ReturnsWeak(string password)
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Weak, result);
 		}
 
 

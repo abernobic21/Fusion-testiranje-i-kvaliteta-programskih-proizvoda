@@ -1,9 +1,6 @@
-﻿using Org.BouncyCastle.Utilities.Collections;
-using System;
+﻿using iText.Layout.Element;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace BusinessLogicLayer.Validation
 {
@@ -38,6 +35,7 @@ namespace BusinessLogicLayer.Validation
 
 			score += CalculateRepeatedCharacterPenalty(password);
 			score += CalculateSequentialCharacterPenalty(password);
+			score += CalculateCommonPatternsPenalty(password);
 
 			return score;
 
@@ -63,7 +61,7 @@ namespace BusinessLogicLayer.Validation
 			}
 			else
 			{
-				return 8;
+				return 20;
 			}
 		}	
 
@@ -104,6 +102,20 @@ namespace BusinessLogicLayer.Validation
 				if (password[i + 1] == password[i] + 1 && password[i + 2] == password[i] + 2)
 				{
 					return -2;
+				}
+			}
+			return 0;
+		}
+
+		private int CalculateCommonPatternsPenalty(string password)
+		{
+			List<string> patterns = new List<string> {  "admin", "qwerty", "password", "p@ssword" };
+
+			foreach(var pattern in patterns)
+			{
+				if (password.Contains(pattern))
+				{
+					return -3;
 				}
 			}
 			return 0;
