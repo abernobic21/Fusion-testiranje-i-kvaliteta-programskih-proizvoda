@@ -383,7 +383,7 @@ namespace BusinessLogic.IntegrationTests
 					[RegistrationDate] [datetime] NOT NULL,
 					[OpenProfile] [bit] NOT NULL,
 					[SecretKey] [varbinary](max),
-					[FailedLoginAttempts] [nvarchar](3) DEFAULT 0
+					[FailedLoginAttempts] [int] DEFAULT 0
 				PRIMARY KEY CLUSTERED 
 				(
 					[Id] ASC
