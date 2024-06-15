@@ -45,6 +45,9 @@ namespace BusinessLogicLayer
                     user.FailedLoginAttempts++;
                     userService.UpdateUser(user);
 
+                    if(user.FailedLoginAttempts == 3)
+                        SendAccountLockedEmail(user.Email);
+
                     return AuthenticatorResult.WrongData;
                 }
                 SetLoggedInUser(user);
@@ -79,7 +82,9 @@ namespace BusinessLogicLayer
         }
 
         private static void SendAccountLockedEmail(string email) {
-            
+            AccountLockedEmailContentGenerator accountLockedEmailContentGenerator = new AccountLockedEmailContentGenerator();
+            EmailSender emailSender = new EmailSender(accountLockedEmailContentGenerator);
+            emailSender.SendEmail(email);
         }
     }
 }
