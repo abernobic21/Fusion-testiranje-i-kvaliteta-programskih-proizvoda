@@ -136,6 +136,7 @@
     <Compile Include="Email classes\EmailSender.cs" />
     <Compile Include="Email classes\IEmailContentGenerator.cs" />
     <Compile Include="Email classes\ProjectTeamEmailContentGenerator.cs" />
+    <Compile Include="Email classes\ResetPasswordEmailContentGenerator.cs" />
     <Compile Include="Exceptions\FusionException.cs" />
     <Compile Include="Exceptions\ValidationException.cs" />
     <Compile Include="Exceptions\EmailException.cs" />
