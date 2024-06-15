@@ -382,6 +382,7 @@ namespace BusinessLogic.IntegrationTests
 					[Password] [nvarchar](500) NOT NULL,
 					[RegistrationDate] [datetime] NOT NULL,
 					[OpenProfile] [bit] NOT NULL,
+					[SecretKey] [varbinary](max),
 				PRIMARY KEY CLUSTERED 
 				(
 					[Id] ASC

@@ -30,6 +30,8 @@ namespace EntitiesLayer
 
         public DateTime RegistrationDate { get; set; }
 
+        public byte[] SecretKey { get; set; }
+
         public bool OpenProfile { get; set; }
 
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
