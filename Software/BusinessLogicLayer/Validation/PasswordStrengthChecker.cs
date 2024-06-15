@@ -33,14 +33,19 @@ namespace BusinessLogicLayer.Validation
 
 			int score = CalculateLengthScore(password.Length);
 			score += CalculateUpperCaseScore(password);
-	
+			score += CalculateDigitScore(password);
+
 			return score;
 
 
 		}
 		private int CalculateLengthScore(int length)
 		{
-			if (length < 10)
+			if (length < 9)
+			{
+				return 0;
+			}
+			else if (length == 9)
 			{
 				return 1;
 			}
@@ -61,6 +66,12 @@ namespace BusinessLogicLayer.Validation
 		private int CalculateUpperCaseScore(string password)
 		{
 			return password.Any(char.IsUpper) ? 2 : 0;
+
+		}
+
+		private int CalculateDigitScore(string password)
+		{
+			return password.Any(char.IsNumber) ? 2 : 0;
 
 		}
 

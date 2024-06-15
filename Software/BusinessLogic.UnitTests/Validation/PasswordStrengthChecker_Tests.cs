@@ -122,7 +122,89 @@ namespace BusinessLogic.UnitTests.Validation
 			Assert.Equal(PasswordStrength.Strong, result);
 		}
 
+		[Fact]
+		public void CheckStrength_GivenShortPasswordWithNumber_ReturnsWeak()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "asre2vbt";
 
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Weak, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenLongerPasswordWithNumber_ReturnsModerate()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptd2sv";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Moderate, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenVeryLongPasswordWithNumber_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptd2svtn";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenShortPasswordWithNumberAndUppercaseLetter_ReturnsWeak()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "asreDvb2";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Weak, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenLongerPasswordWithNumberAndUppercaseLetter_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptdDs2";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenVeryLongPasswordWithNumberAndUppercaseLetter_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptdDsvt2";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
 
 
 	}
