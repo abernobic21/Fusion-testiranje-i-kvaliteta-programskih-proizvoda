@@ -18,7 +18,6 @@ namespace PresentationLayer.ScreenUserControls
     /// </summary>
     public partial class ForgotPasswordUserControl : UserControl
     {
-        private PasswordResetController _passwordResetController;
         private EmailSender _emailSender;
         private string _generatedResetCode;
         private User currentUser;
@@ -28,7 +27,7 @@ namespace PresentationLayer.ScreenUserControls
         {
             InitializeComponent();
             _generatedResetCode = ConfirmationCodeGenerator.GenerateCode();
-            ResetPasswordEmailContentGenerator resetPasswordEmailContentGenerator = new ResetPasswordEmailContentGenerator(_generatedResetCode);
+            var resetPasswordEmailContentGenerator = new ResetPasswordEmailContentGenerator(_generatedResetCode);
             _emailSender = new EmailSender(resetPasswordEmailContentGenerator);
         }
 
@@ -124,7 +123,7 @@ namespace PresentationLayer.ScreenUserControls
         private void btnCancel_Click(object sender, RoutedEventArgs e)
         {
             LoginUserControl loginUserControl = new LoginUserControl();
-            ChangeContent(loginUserControl);
+            ChangeContent(new LoginUserControl());
         }
 
         private void btnSendCodeToEmail_Click(object sender, RoutedEventArgs e)
@@ -153,7 +152,7 @@ namespace PresentationLayer.ScreenUserControls
             }
             else
             {
-                ChangeMessage(Visibility.Visible, "Unesite email adresu!");
+                ChangeMessage(Visibility.Visible, "Unesite e-mail adresu.");
             }
         }
 
