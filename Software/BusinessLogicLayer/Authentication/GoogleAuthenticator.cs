@@ -6,5 +6,17 @@ using System.Threading.Tasks;
 
 namespace BusinessLogicLayer.Authentication {
     public class GoogleAuthenticator {
+        private readonly string Issuer;
+        private readonly string AccountTitle;
+        private readonly byte[] SecretKey;
+        public GoogleAuthenticator(string issuer, string accTitle, byte[] secretKey) {
+            Issuer = issuer;
+            AccountTitle = accTitle;
+            SecretKey = secretKey;
+        }
+
+        public string GenerateGoogleAuthenticatorUri() {
+            return $"otpauth://totp/{Issuer}:{AccountTitle}?secret={SecretKey}&issuer={Issuer}&algorithm=SHA1&digits=6&period=30";
+        }
     }
 }
