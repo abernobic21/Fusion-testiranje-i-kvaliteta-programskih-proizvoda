@@ -248,5 +248,25 @@ namespace BusinessLogic.UnitTests.Services
             //Arrange
             Assert.Equal(1, result);
         }
+
+        [Fact]
+        public void SetUsersSecretKeyByUserId_GivenInvalidUserId_Returns0() {
+            // Arrange
+            var user = new User { Id = 0, Username = "user" };
+            string secretKeyString = "1100";
+            byte[] secretKey = System.Text.Encoding.ASCII.GetBytes(secretKeyString);
+            var rowsAffected = 0;
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.SetUsersSecretKeyByUserId(user.Id, secretKey)).Returns(rowsAffected);
+
+            var userService = new UserService(userRepository);
+
+            // Act
+            var result = userService.SetUsersSecretKeyByUserId(user.Id, secretKey);
+
+            //Arrange
+            Assert.Equal(0, result);
+        }
     }
 }
