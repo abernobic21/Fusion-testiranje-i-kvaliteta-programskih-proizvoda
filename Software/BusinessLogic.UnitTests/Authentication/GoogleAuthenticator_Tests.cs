@@ -35,41 +35,37 @@ namespace BusinessLogic.UnitTests.Authentication {
         [Fact]
         public void ConvertSecretKeyToBase32_GivenSecretKey_ReturnsKeyInBase32() {
             // Arrange
-            string issuer = "issuer";
-            string accountTitle = "Title";
             string secretKeyString = "1100";
-            byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
+            byte[] secretKey = System.Text.Encoding.ASCII.GetBytes(secretKeyString);
 
-            var method = typeof(GoogleAuthenticator).GetMethod(
+            GoogleAuthenticator googleAuth = new GoogleAuthenticator();
+            MethodInfo method = typeof(GoogleAuthenticator).GetMethod(
                 "ConvertSecretKeyToBase32",
                 BindingFlags.NonPublic | BindingFlags.Instance
             );
-            
-            GoogleAuthenticator googleAuth = new GoogleAuthenticator();
 
             // Act
-            var result = (string)method.Invoke(googleAuth, null);
+            var result = (string)method.Invoke(googleAuth, new object[] { secretKey });
 
             // Assert
+            Assert.NotNull(result);
             Assert.IsType<string>(result);
         }
 
         [Fact]
         public void VerifyTotp_GivenValidTotp_ReturnsTrue() {
             // Arrange
-            string issuer = "issuer";
-            string accountTitle = "Title";
             string secretKeyString = "1100";
-            int totp = 123456;
+            string totp = "123456";
             byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
             
             bool isValidTotp;
 
             var googleAuth = A.Fake<GoogleAuthenticator>();
-            A.CallTo(() => googleAuth.VerifyTotp(totp, secretKey)).Returns(true);
+            A.CallTo(() => googleAuth.VerifyTotp(secretKey, totp)).Returns(true);
 
             // Act
-            isValidTotp = googleAuth.VerifyTotp(totp, secretKey);
+            isValidTotp = googleAuth.VerifyTotp(secretKey, totp);
 
             // Assert
             Assert.True(isValidTotp);
@@ -78,19 +74,17 @@ namespace BusinessLogic.UnitTests.Authentication {
         [Fact]
         public void VerifyTotp_GivenInvalidTotp_ReturnsFalse() {
             // Arrange
-            string issuer = "issuer";
-            string accountTitle = "Title";
             string secretKeyString = "1100";
-            int totp = 000000;
+            string totp = "123456";
             byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
             
             bool isValidTotp;
 
             var googleAuth = A.Fake<GoogleAuthenticator>();
-            A.CallTo(() => googleAuth.VerifyTotp(totp, secretKey)).Returns(false);
+            A.CallTo(() => googleAuth.VerifyTotp(secretKey, totp)).Returns(false);
 
             // Act
-            isValidTotp = googleAuth.VerifyTotp(totp, secretKey);
+            isValidTotp = googleAuth.VerifyTotp(secretKey, totp);
 
             // Assert
             Assert.False(isValidTotp);
