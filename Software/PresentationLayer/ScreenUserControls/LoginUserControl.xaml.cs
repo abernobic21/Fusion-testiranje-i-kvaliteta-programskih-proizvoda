@@ -76,5 +76,11 @@ namespace PresentationLayer.ScreenUserControls
         {
 
         }
+
+        private void hlForgotPassword_Click(object sender, RoutedEventArgs e)
+        {
+            ForgotPasswordUserControl forgotPasswordUserControl = new ForgotPasswordUserControl();
+            ChangeContent(forgotPasswordUserControl);
+        }
     }
 }

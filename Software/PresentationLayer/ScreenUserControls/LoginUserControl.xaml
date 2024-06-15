@@ -32,7 +32,9 @@
                 <Button x:Name="btnLogin" Click="btnLogin_Click" Grid.Column="1" Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource AuthorizationButtonStyle}" Content="Prijavi se" Width="100" Height="40" Margin="15,10,10,10" FontSize="16"/>
 
             </Grid>
-
+            <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" FontSize="16" Padding="0,10,0,10" >
+                <Hyperlink Click="hlForgotPassword_Click" Foreground="LightGray">Zaboravili ste lozinku?</Hyperlink>
+            </TextBlock>
             <Label x:Name="lblMessage" Visibility="Hidden" HorizontalAlignment="Center" DockPanel.Dock="Top" FontSize="16" Style="{StaticResource AuthorizationLabelFont}" Margin="0,0,0,10"/>
 
         </DockPanel>
