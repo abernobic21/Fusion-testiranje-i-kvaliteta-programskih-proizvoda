@@ -95,6 +95,24 @@ namespace BusinessLogic.UnitTests.Services
         }
 
         [Fact]
+        public void GetUserByUsername_GivenEmptyUsername_ReturnsNull()
+        {
+            // Arrange
+            string username = "";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByUsername(username)).Returns(Enumerable.Empty<User>().AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            // Act
+            var result = userService.GetUserByUsername(username);
+
+            // Assert
+            Assert.Null(result);
+        }
+
+        [Fact]
         public void GetUserByUsername_GivenValidUsername_ReturnsUser()
         {
             string username = "tester";
@@ -125,6 +143,24 @@ namespace BusinessLogic.UnitTests.Services
 
             //	Act
             var result = userService.GetUserByUsername(email);
+
+            // Assert
+            Assert.Null(result);
+        }
+
+        [Fact]
+        public void GetUserByEmail_GivenEmptyEmail_ReturnsNull()
+        {
+            // Arrange
+            string email = "";
+
+            var userRepository = A.Fake<IUserRepository>();
+            A.CallTo(() => userRepository.GetUserByEmail(email)).Returns(Enumerable.Empty<User>().AsQueryable());
+
+            var userService = new UserService(userRepository);
+
+            // Act
+            var result = userService.GetUserByEmail(email);
 
             // Assert
             Assert.Null(result);
@@ -163,7 +199,7 @@ namespace BusinessLogic.UnitTests.Services
 
             // Act
 
-            var result = userRepository.Add(user);
+            var result = userService.AddUser(user);
 
             //Arrange
             Assert.Equal(1, result);
@@ -183,7 +219,7 @@ namespace BusinessLogic.UnitTests.Services
 
             // Act
 
-            var result = userRepository.Add(user);
+            var result = userService.AddUser(user);
 
             //Arrange
             Assert.Equal(0, result);
@@ -203,10 +239,10 @@ namespace BusinessLogic.UnitTests.Services
 
             // Act
 
-            var result = userRepository.Update(user);
+            bool successful = userService.UpdateUser(user);
 
             //Arrange
-            Assert.Equal(0, result);
+            Assert.False(successful);
         }
 
         [Fact]
@@ -223,10 +259,10 @@ namespace BusinessLogic.UnitTests.Services
 
             // Act
 
-            var result = userRepository.Update(user);
+            bool successful = userService.UpdateUser(user);
 
             //Arrange
-            Assert.Equal(1, result);
+            Assert.True(successful);
         }
     }
 }

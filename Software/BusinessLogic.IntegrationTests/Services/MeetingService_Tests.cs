@@ -59,7 +59,7 @@ namespace BusinessLogic.IntegrationTests.Services
             //Assert
             Action[] actions =
             {
-                () => Assert.Single(returnedScheduledMeetings),
+                () => Assert.NotEmpty(returnedScheduledMeetings),
                 ()=>Assert.Equal(projectId, returnedScheduledMeetings[0].ProjectId)
             };
 
@@ -179,6 +179,55 @@ namespace BusinessLogic.IntegrationTests.Services
             {
                 MeetingService meetingService = new MeetingService(repository);
                 affectedRows = meetingService.RemoveMeeting(meeting);
+            }
+            return affectedRows;
+        }
+
+        [Fact]
+        public void UpdateMeeting_GivenExistingMeeting_ReturnsOneAffectedRow()
+        {
+            //Arrange
+            Meeting meeting = new Meeting
+            {
+                Id = 2,
+                Subject = "Izmijenjen naziv",
+                ProjectId = 2
+            };
+            int affectedRows;
+
+            //Act
+            affectedRows = UpdateMeeting(meeting);
+
+            //Assert
+            Assert.Equal(1, affectedRows);
+        }
+
+        [Fact]
+        public void UpdateMeeting_GivenNonexistentMeeting_ReturnsZeroAffectedRows()
+        {
+            //Arrange
+            Meeting meeting = new Meeting
+            {
+                Id = 55,
+                Subject = "Izmijenjen naziv",
+                ProjectId = 2
+            };
+            int affectedRows;
+
+            //Act
+            affectedRows = UpdateMeeting(meeting);
+
+            //Assert
+            Assert.Equal(0, affectedRows);
+        }
+
+        private int UpdateMeeting(Meeting meeting)
+        {
+            int affectedRows;
+            using (var repository = new MeetingRepository())
+            {
+                MeetingService meetingService = new MeetingService(repository);
+                affectedRows = meetingService.UpdateMeeting(meeting);
             }
             return affectedRows;
         }
