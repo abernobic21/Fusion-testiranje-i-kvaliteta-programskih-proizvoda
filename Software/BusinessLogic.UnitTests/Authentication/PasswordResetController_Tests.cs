@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer.Authentication;
+using BusinessLogicLayer.Exceptions;
 using BusinessLogicLayer.ServiceInterfaces;
 using EmailTest;
 using EntitiesLayer;
@@ -51,6 +52,17 @@ namespace BusinessLogic.UnitTests.Authentication
 
             // Assert
             A.CallTo(() => _fakeEmailSender.SendEmail(userEmail)).MustHaveHappenedOnceExactly();
+        }
+
+        [Fact]
+        public void SendResetCodeByEmail_UserDoesNotExist_ThrowsUserNotFoundException()
+        {
+            // Arrange
+            string userEmail = "nonexistent@example.com";
+            A.CallTo(() => _fakeUserService.GetUserByEmail(userEmail)).Returns(null);
+
+            // Act & Assert
+            Assert.Throws<EmailException>(() => _passwordResetController.SendResetCodeByEmail(userEmail));
         }
     }
 }
