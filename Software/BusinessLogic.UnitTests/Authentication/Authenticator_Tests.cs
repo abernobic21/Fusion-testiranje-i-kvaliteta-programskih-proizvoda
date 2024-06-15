@@ -12,7 +12,7 @@ namespace BusinessLogic.UnitTests.Authentication
     public class Authenticator_Tests
     {
         [Fact]
-        public void AuthenticateUser_GivenNonexistentUser_ReturnsFalse()
+        public void AuthenticateUser_GivenNonexistentUser_ReturnsWrongData()
         {
             //Arrange
             string usernameOrEmail = "Nonexistent";
@@ -22,14 +22,14 @@ namespace BusinessLogic.UnitTests.Authentication
             A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User>());
 
             //Act
-            var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+            AuthenticatorResult result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
 
             //Assert
-            Assert.False(result);
+            Assert.Equal(result, AuthenticatorResult.WrongData);
         }
 
         [Fact]
-        public void AuthenticateUser_GivenExistentUser_ReturnsTrue()
+        public void AuthenticateUser_GivenExistentUser_ReturnsSuccess()
         {
             //Arrange
             var user = new User
@@ -48,7 +48,7 @@ namespace BusinessLogic.UnitTests.Authentication
             var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
 
             //Assert
-            Assert.True(result);
+            Assert.Equal(result, AuthenticatorResult.Success);
         }
 
         [Fact]
@@ -180,7 +180,7 @@ namespace BusinessLogic.UnitTests.Authentication
         }
 
         [Fact]
-        public void AuthenticateUser_GivenExistentUserWithThreeFailedLoginAttempts_ReturnsFalse() {
+        public void AuthenticateUser_GivenExistentUserWithThreeFailedLoginAttempts_ReturnsAccountLocked() {
             //Arrange
             var user = new User {
                 Username = "tester",
@@ -198,7 +198,7 @@ namespace BusinessLogic.UnitTests.Authentication
             var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
 
             //Assert
-            Assert.False(result);
+            Assert.Equal(result, AuthenticatorResult.AccountLocked);
         }
     }
 }
