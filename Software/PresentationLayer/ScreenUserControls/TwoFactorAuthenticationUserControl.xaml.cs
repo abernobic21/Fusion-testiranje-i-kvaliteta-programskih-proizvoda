@@ -60,6 +60,7 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnActivate2fa_Click(object sender, RoutedEventArgs e) {
             GenerateQRCode();
             ShowCancelAndSaveButtons();
+            imgQRCode.Visibility = Visibility.Visible;
         }
 
         private void GenerateQRCode() {
