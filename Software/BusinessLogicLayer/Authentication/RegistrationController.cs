@@ -49,6 +49,7 @@ namespace BusinessLogicLayer.Authentication
 			user.RegistrationDate = DateTime.Now;
 			user.Password = _passwordEncrypter.Encrypt(user.Password, user.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
 			user.OpenProfile = true;
+			user.FailedLoginAttempts = 0;
 
 			if (_userService.AddUser(user) == 1) {
 				return true;
