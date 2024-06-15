@@ -40,6 +40,8 @@ namespace BusinessLogicLayer
 
                 if (!IsPasswordValid(user, password))
                 {
+                    user.FailedLoginAttempts++;
+                    userService.UpdateUser(user);
 
                     return AuthenticatorResult.WrongData;
                 }
