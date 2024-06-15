@@ -223,5 +223,28 @@ namespace BusinessLogic.UnitTests.Authentication
             //Assert
             Assert.Equal(expectedFailedLoginAttempts, Authenticator.LoggedInUser.FailedLoginAttempts);
         }
+
+        [Fact]
+        public void AuthenticateUser_GivenExistentUserWithTwoFailedLoginAttemptsFailsLoginTwoTimes_ReturnAccountLocked() {
+            //Arrange
+            var user = new User {
+                Username = "tester",
+                Password = "wrong", // "lozinka"
+                RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0),
+                FailedLoginAttempts = 2
+            };
+            string usernameOrEmail = "tester";
+            string password = "lozinka";
+            var userService = A.Fake<IUserService>();
+
+            A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User> { user });
+
+            //Act
+            Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+            var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+
+            //Assert
+            Assert.Equal(AuthenticatorResult.AccountLocked, result);
+        }
     }
 }
