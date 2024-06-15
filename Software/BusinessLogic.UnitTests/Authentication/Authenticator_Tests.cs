@@ -230,7 +230,8 @@ namespace BusinessLogic.UnitTests.Authentication
             //Arrange
             var user = new User {
                 Username = "tester",
-                Password = "wrong", // "lozinka"
+                Password = "wrong", // "lozinka",
+                Email = "example@gmail.com",
                 RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0),
                 FailedLoginAttempts = 2
             };
