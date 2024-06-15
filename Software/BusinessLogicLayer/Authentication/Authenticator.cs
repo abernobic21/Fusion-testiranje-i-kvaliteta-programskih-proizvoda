@@ -1,5 +1,6 @@
 ﻿using BusinessLogicLayer.Encrypting;
 using BusinessLogicLayer.ServiceInterfaces;
+using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
 using EntitiesLayer;
 using System.Collections.Generic;
@@ -39,9 +40,14 @@ namespace BusinessLogicLayer
 
                 if (!IsPasswordValid(user, password))
                 {
+
                     return AuthenticatorResult.WrongData;
                 }
                 SetLoggedInUser(user);
+
+                user.FailedLoginAttempts = 0;
+                userService.UpdateUser(user);
+
                 return AuthenticatorResult.Success;
             }
         }
