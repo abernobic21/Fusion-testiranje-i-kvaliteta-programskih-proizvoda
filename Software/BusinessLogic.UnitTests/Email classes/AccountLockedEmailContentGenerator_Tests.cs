@@ -33,5 +33,21 @@ namespace BusinessLogic.UnitTests.Email_classes {
             // Assert
             Assert.Equal(expectedResult, result);
         }
+
+        [Fact]
+        public void GenerateBody_GivenConfirmationCode_ReturnsExpectedBody() {
+            // Arrange
+            string expectedResult = $"Zbog više neuspješnih pokušaja prijave Vaš račun je blokran. Za aktivaciju računa kontaktirajte <a href='mailto:fusion.project.management.app@gmail.com'>fusion.project.management.app@gmail.com</a>.";
+
+            var method = typeof(AccountLockedEmailContentGenerator).GetMethod("GenerateBody", BindingFlags.NonPublic | BindingFlags.Instance
+                                                         );
+            var emailContentGenerator = new AccountLockedEmailContentGenerator();
+
+            // Act
+            var result = (string)method.Invoke(emailContentGenerator, null);
+
+            // Assert
+            Assert.Equal(expectedResult, result);
+        }
     }
 }
