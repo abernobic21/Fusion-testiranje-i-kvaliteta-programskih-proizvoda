@@ -17,14 +17,11 @@ namespace BusinessLogic.UnitTests.Authentication {
             //Arrange
             string issuer = "issuer";
             string accountTitle = "Title";
-            string secretKeyString = "1100";
-            byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
+            byte[] secretKey = Encoding.ASCII.GetBytes("secret");
             
             GoogleAuthenticator googleAuth = new GoogleAuthenticator(issuer, accountTitle, secretKey);
             string uri;
-            
-            string expectedUri = $"otpauth://totp/{issuer}:{accountTitle}?secret={secretKey}&issuer={issuer}&algorithm=SHA1&digits=6&period=30";
-            
+
             //Act
             uri = googleAuth.GenerateGoogleAuthenticatorUri();
 
@@ -38,7 +35,7 @@ namespace BusinessLogic.UnitTests.Authentication {
         }
 
         [Fact]
-        public void ConvertSecretKeyToString_GivenSecretKey_ReturnsKeyInBase32() {
+        public void ConvertSecretKeyToBase32_GivenSecretKey_ReturnsKeyInBase32() {
             // Arrange
             string issuer = "issuer";
             string accountTitle = "Title";
