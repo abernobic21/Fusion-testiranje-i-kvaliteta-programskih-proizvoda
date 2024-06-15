@@ -46,5 +46,9 @@ namespace PresentationLayer.ScreenUserControls {
         private void btnFinishedProjects_Click(object sender, RoutedEventArgs e) {
             contentControl.Content = new FinishedProjectsUserControl();
         }
+
+        private void btnTwoFactorAuth_Click(object sender, RoutedEventArgs e) {
+            contentControl.Content = new TwoFactorAuthenticationUserControl();
+        }
     }
 }

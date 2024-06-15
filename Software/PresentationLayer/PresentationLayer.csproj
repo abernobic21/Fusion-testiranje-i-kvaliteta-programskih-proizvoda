@@ -148,6 +148,9 @@
     <Compile Include="ScreenUserControls\TaskDetailsUserControl.xaml.cs">
       <DependentUpon>TaskDetailsUserControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ScreenUserControls\TwoFactorAuthenticationUserControl.xaml.cs">
+      <DependentUpon>TwoFactorAuthenticationUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ScreenUserControls\UpdateProjectUserControl.xaml.cs">
       <DependentUpon>UpdateProjectUserControl.xaml</DependentUpon>
     </Compile>
@@ -254,6 +257,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="ScreenUserControls\TaskDetailsUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ScreenUserControls\TwoFactorAuthenticationUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
