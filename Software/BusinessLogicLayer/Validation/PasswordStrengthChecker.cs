@@ -26,39 +26,43 @@ namespace BusinessLogicLayer.Validation
 
 		private int CalculateScore(string password)
 		{
-			int score;
-
 			if (password.Length < 8)
 			{
 				return 0;
 			}
-			else if (password.Length < 10)
-			{
-				score = 1;
-			}
-			else if (password.Length == 10)
-			{
-				score = 3;
-			}
-			else if (password.Length == 11)
-			{
-				score = 5;
-			}
-			else
-			{
-				score = 8;
-			}
-			
-			if (password.Any(char.IsUpper))
-			{
-				score += 2;
-			}
-			
+
+			int score = CalculateLengthScore(password.Length);
+			score += CalculateUpperCaseScore(password);
+	
 			return score;
 
 
 		}
+		private int CalculateLengthScore(int length)
+		{
+			if (length < 10)
+			{
+				return 1;
+			}
+			else if (length == 10)
+			{
+				return 3;
+			}
+			else if (length == 11)
+			{
+				return 5;
+			}
+			else
+			{
+				return 8;
+			}
+		}	
 
+		private int CalculateUpperCaseScore(string password)
+		{
+			return password.Any(char.IsUpper) ? 2 : 0;
+
+		}
 
 		private PasswordStrength DeterminePasswordStrength(int score)
 		{
