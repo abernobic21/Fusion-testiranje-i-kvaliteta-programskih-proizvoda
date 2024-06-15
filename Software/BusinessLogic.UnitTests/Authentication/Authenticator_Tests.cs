@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Email_classes;
 using BusinessLogicLayer.ServiceInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
@@ -245,6 +246,19 @@ namespace BusinessLogic.UnitTests.Authentication
 
             //Assert
             Assert.Equal(AuthenticatorResult.AccountLocked, result);
+        }
+
+
+        [Fact]
+        public void SendAccountLockedEmail_GivenAccountIsLocked_MethodExists() {
+            //Arrange
+            string email = "example@email.com";
+            var parameter = new object[] { email };
+
+             var method = typeof(Authenticator).GetMethod( "SendAccountBlockedEmail", BindingFlags.NonPublic | BindingFlags.Static);
+
+            // Act
+            method.Invoke(null, parameter);
         }
     }
 }
