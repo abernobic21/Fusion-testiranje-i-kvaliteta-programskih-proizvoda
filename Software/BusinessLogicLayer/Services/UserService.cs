@@ -56,5 +56,10 @@ namespace BusinessLogicLayer.Services
 
 			return isSuccessful;
 		}
-	}
+
+        public int SetUsersSecretKeyByUserId(int userId, byte[] secretKey) 
+		{
+            return _userRepository.SetUsersSecretKeyByUserId(userId, secretKey);
+        }
+    }
 }

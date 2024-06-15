@@ -233,16 +233,17 @@ namespace BusinessLogic.UnitTests.Services
         public void SetUsersSecretKeyByUserId_GivenValidSecretKeyAndUserId_Returns1() {
             // Arrange
             var user = new User { Id = 1, Username = "user" };
-            var secretKey = "secret";
+            string secretKeyString = "1100";
+            byte[] secretKey = System.Text.Encoding.ASCII.GetBytes(secretKeyString);
             var rowsAffected = 1;
 
             var userRepository = A.Fake<IUserRepository>();
-            A.CallTo(() => userRepository.SetUserSecretKeyByUserId(user.Id, secretKey)).Returns(rowsAffected);
+            A.CallTo(() => userRepository.SetUsersSecretKeyByUserId(user.Id, secretKey)).Returns(rowsAffected);
 
             var userService = new UserService(userRepository);
 
             // Act
-            var result = userRepository.SetUserSecretKeyByUserId(user.Id, secretKey);
+            var result = userService.SetUsersSecretKeyByUserId(user.Id, secretKey);
 
             //Arrange
             Assert.Equal(1, result);

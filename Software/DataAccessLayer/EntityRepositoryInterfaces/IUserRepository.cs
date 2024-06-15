@@ -9,6 +9,7 @@ namespace DataAccessLayer.EntityRepositoryInterfaces
         IQueryable<User> GetUserByEmail(string email);
         IQueryable<User> GetUserByNameOrEmail(string usernameOrEmail);
         IQueryable<User> GetUserByUsername(string username);
+        int SetUsersSecretKeyByUserId(int userId, byte[] secretKey);
         int Update(User entity);
     }
 }

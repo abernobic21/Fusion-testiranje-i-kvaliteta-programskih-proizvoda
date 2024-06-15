@@ -1,5 +1,6 @@
 ﻿using DataAccessLayer.EntityRepositoryInterfaces;
 using EntitiesLayer;
+using System;
 using System.Linq;
 
 namespace DataAccessLayer.EntitiyRepositories
@@ -51,6 +52,15 @@ namespace DataAccessLayer.EntitiyRepositories
                         where user.Email == email
                         select user;
             return query;
+        }
+
+        public int SetUsersSecretKeyByUserId(int userId, byte[] secretKey) 
+        {
+            var user = Context.Users.FirstOrDefault(u => u.Id == userId);
+            if (user != null) {
+                user.SecretKey = secretKey;
+            }
+            return SaveChanges();
         }
     }
 }
