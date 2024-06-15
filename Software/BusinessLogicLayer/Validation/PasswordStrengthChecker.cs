@@ -34,6 +34,7 @@ namespace BusinessLogicLayer.Validation
 			int score = CalculateLengthScore(password.Length);
 			score += CalculateUpperCaseScore(password);
 			score += CalculateDigitScore(password);
+			score += CalculateSpecialCharacterScore(password);
 
 			return score;
 
@@ -74,6 +75,13 @@ namespace BusinessLogicLayer.Validation
 			return password.Any(char.IsNumber) ? 2 : 0;
 
 		}
+
+		private int CalculateSpecialCharacterScore(string password)
+		{
+			return RegexValidator.ContainsSpecialCharacters(password) ? 2 : 0;
+
+		}
+
 
 		private PasswordStrength DeterminePasswordStrength(int score)
 		{

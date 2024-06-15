@@ -205,7 +205,75 @@ namespace BusinessLogic.UnitTests.Validation
 			// Assert
 			Assert.Equal(PasswordStrength.Strong, result);
 		}
+		[Fact]
+		public void CheckStrength_GivenShortPasswordWithSpecialCharacter_ReturnsWeak()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "asre@vbt";
 
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Weak, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenLongerPasswordSpecialCharacter_ReturnsModerate()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptd@sv";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Moderate, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenVeryLongPasswordWithSpecialCharacter_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvsaptd@svtn";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenLongerPasswordWithNumberAndUppercaseLetterAndSpecialCharacter_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvs@ptdDs2";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
+
+		[Fact]
+		public void CheckStrength_GivenVeryLongPasswordWithNumberAndUppercaseLetterAndSpecialCharacter_ReturnsStrong()
+		{
+			// Arrange
+			var passwordStrengthChecker = new PasswordStrengthChecker();
+			string password = "rvs@ptdDsvt2";
+
+			// Act
+			var result = passwordStrengthChecker.CheckStrength(password);
+
+			// Assert
+			Assert.Equal(PasswordStrength.Strong, result);
+		}
 
 	}
 }
