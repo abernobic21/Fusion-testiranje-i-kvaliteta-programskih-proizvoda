@@ -16,7 +16,8 @@ namespace BusinessLogicLayer.Authentication {
         }
 
         public string GenerateGoogleAuthenticatorUri() {
-            return $"otpauth://totp/{Issuer}:{AccountTitle}?secret={SecretKey}&issuer={Issuer}&algorithm=SHA1&digits=6&period=30";
+            string secretKeyInBase32 = ConvertSecretKeyToString();
+            return $"otpauth://totp/{Issuer}:{AccountTitle}?secret={secretKeyInBase32}&issuer={Issuer}&algorithm=SHA1&digits=6&period=30";
         }
     }
 }
