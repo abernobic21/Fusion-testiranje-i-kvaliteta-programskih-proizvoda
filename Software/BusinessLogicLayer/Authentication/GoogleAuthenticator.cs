@@ -2,7 +2,7 @@
 using System.Net.Sockets;
 
 namespace BusinessLogicLayer.Authentication {
-    public class GoogleAuthenticator {
+    public class GoogleAuthenticator : IGoogleAuthenticator {
 
         public string GenerateGoogleAuthenticatorUri(string issuer, string accTitle, byte[] secretKey) {
             string secretKeyInBase32 = ConvertSecretKeyToBase32(secretKey);
@@ -16,7 +16,7 @@ namespace BusinessLogicLayer.Authentication {
         }
 
         private string ConvertSecretKeyToBase32(byte[] secretKey) {
-            return Google.Authenticator.Base32Encoding.ToString(secretKey);
+            return Base32Encoding.ToString(secretKey);
         }
     }
 }

@@ -1,6 +1,4 @@
 ﻿using BusinessLogicLayer.Authentication;
-using BusinessLogicLayer.Services;
-using EntitiesLayer;
 using FakeItEasy;
 using System;
 using System.Reflection;
@@ -36,7 +34,7 @@ namespace BusinessLogic.UnitTests.Authentication {
         public void ConvertSecretKeyToBase32_GivenSecretKey_ReturnsKeyInBase32() {
             // Arrange
             string secretKeyString = "1100";
-            byte[] secretKey = System.Text.Encoding.ASCII.GetBytes(secretKeyString);
+            byte[] secretKey = Encoding.ASCII.GetBytes(secretKeyString);
 
             GoogleAuthenticator googleAuth = new GoogleAuthenticator();
             MethodInfo method = typeof(GoogleAuthenticator).GetMethod(
@@ -61,7 +59,7 @@ namespace BusinessLogic.UnitTests.Authentication {
             
             bool isValidTotp;
 
-            var googleAuth = A.Fake<GoogleAuthenticator>();
+            var googleAuth = A.Fake<IGoogleAuthenticator>();
             A.CallTo(() => googleAuth.VerifyTotp(secretKey, totp)).Returns(true);
 
             // Act
@@ -80,7 +78,7 @@ namespace BusinessLogic.UnitTests.Authentication {
             
             bool isValidTotp;
 
-            var googleAuth = A.Fake<GoogleAuthenticator>();
+            var googleAuth = A.Fake<IGoogleAuthenticator>();
             A.CallTo(() => googleAuth.VerifyTotp(secretKey, totp)).Returns(false);
 
             // Act
