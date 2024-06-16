@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace BusinessLogicLayer.Validation
 {
-	public class PasswordStrengthChecker
+	public static class PasswordStrengthChecker
 	{
 		public enum PasswordStrength
 		{
@@ -19,14 +19,14 @@ namespace BusinessLogicLayer.Validation
 			Strong,
 		}
 
-		public PasswordStrength CheckStrength(string password)
+		public static PasswordStrength CheckStrength(string password)
 		{
 			int score = CalculateScore(password);
 
 			return DeterminePasswordStrength(score);
 		}
 
-		private int CalculateScore(string password)
+		private static int CalculateScore(string password)
 		{
 			if (password.Length < 8)
 			{
@@ -46,7 +46,7 @@ namespace BusinessLogicLayer.Validation
 
 
 		}
-		private int CalculateLengthScore(int length)
+		private static int CalculateLengthScore(int length)
 		{
 			if (length < 9)
 			{
@@ -70,25 +70,25 @@ namespace BusinessLogicLayer.Validation
 			}
 		}	
 
-		private int CalculateUpperCaseScore(string password)
+		private static int CalculateUpperCaseScore(string password)
 		{
 			return password.Any(char.IsUpper) ? 2 : 0;
 
 		}
 
-		private int CalculateDigitScore(string password)
+		private static int CalculateDigitScore(string password)
 		{
 			return password.Any(char.IsNumber) ? 2 : 0;
 
 		}
 
-		private int CalculateSpecialCharacterScore(string password)
+		private static int CalculateSpecialCharacterScore(string password)
 		{
 			return RegexValidator.ContainsSpecialCharacters(password) ? 2 : 0;
 
 		}
 
-		private int CalculateRepeatedCharacterPenalty(string password)
+		private static int CalculateRepeatedCharacterPenalty(string password)
 		{
 			for (int i = 0; i < password.Length - 2; i++)
 			{
@@ -100,7 +100,7 @@ namespace BusinessLogicLayer.Validation
 			return 0;
 		}
 
-		private int CalculateSequentialCharacterPenalty(string password)
+		private static int CalculateSequentialCharacterPenalty(string password)
 		{
 			for (int i = 0; i < password.Length - 2; i++)
 			{
@@ -112,7 +112,7 @@ namespace BusinessLogicLayer.Validation
 			return 0;
 		}
 
-		private int CalculateCommonPatternsPenalty(string password)
+		private static int CalculateCommonPatternsPenalty(string password)
 		{
 			List<string> patterns = new List<string> {  "admin", "qwerty", "password", "p@ssword" };
 
@@ -127,7 +127,7 @@ namespace BusinessLogicLayer.Validation
 		}
 
 
-		private PasswordStrength DeterminePasswordStrength(int score)
+		private  static PasswordStrength DeterminePasswordStrength(int score)
 		{
 			if (score < 2)//0-1
 			{
