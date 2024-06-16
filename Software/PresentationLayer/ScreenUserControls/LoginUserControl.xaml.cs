@@ -1,6 +1,8 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Authentication;
 using BusinessLogicLayer.Services;
 using DataAccessLayer.EntitiyRepositories;
+using System;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -19,6 +21,11 @@ namespace PresentationLayer.ScreenUserControls
         }
 
 
+        private void UserControl_Loaded(object sender, RoutedEventArgs e) 
+        {
+            HideTotpUIElements();
+        }
+
         private void btnLogin_Click(object sender, RoutedEventArgs e)
         {
 
@@ -33,9 +40,15 @@ namespace PresentationLayer.ScreenUserControls
                     bool succcessfulLogin = Authenticator.AuthenticateUser(txtUsername.Text, txtPassword.Password, userService);
                     if (succcessfulLogin)
                     {
-                        MainUserControl mainUserControl = new MainUserControl();
-                        ChangeContent(mainUserControl);
-
+                        if (Authenticator.LoggedInUser.SecretKey == null) 
+                        {
+                            MainUserControl mainUserControl = new MainUserControl();
+                            ChangeContent(mainUserControl);
+                        }
+                        else 
+                        {
+                            LoginWithTotp();
+                        }
                     }
                     else
                     {
@@ -47,6 +60,56 @@ namespace PresentationLayer.ScreenUserControls
             {
                 ChangeMessage(Visibility.Visible, "Oba polja moraju biti popunjena.");
             }
+        }
+
+        private void LoginWithTotp() 
+        {
+            HideLoginUIElements();
+            DisplayTotpUIElements();
+        }
+
+        private void DisplayLoginUIElements() 
+        {
+            lblUsername.Visibility = Visibility.Visible;
+            lblPassword.Visibility = Visibility.Visible;
+
+            txtUsername.Visibility = Visibility.Visible;
+            txtPassword.Visibility = Visibility.Visible;
+
+            btnLogin.Visibility = Visibility.Visible;
+            btnRegister.Visibility = Visibility.Visible;
+        }
+
+        private void HideLoginUIElements() 
+        {
+            lblUsername.Visibility = Visibility.Collapsed;
+            lblPassword.Visibility = Visibility.Collapsed;
+            
+            txtUsername.Visibility = Visibility.Collapsed;
+            txtPassword.Visibility = Visibility.Collapsed;
+
+            btnLogin.Visibility = Visibility.Collapsed;
+            btnRegister.Visibility = Visibility.Collapsed;
+        }
+
+        private void DisplayTotpUIElements() 
+        {
+            lblTotp.Visibility = Visibility.Visible;
+
+            txtTotp.Visibility = Visibility.Visible;
+
+            btnCancelTotp.Visibility = Visibility.Visible;
+            btnLogin2fa.Visibility = Visibility.Visible;
+        }
+
+        private void HideTotpUIElements() 
+        {
+            lblTotp.Visibility = Visibility.Collapsed;
+
+            txtTotp.Visibility = Visibility.Collapsed;
+
+            btnCancelTotp.Visibility = Visibility.Collapsed;
+            btnLogin2fa.Visibility = Visibility.Collapsed;
         }
 
         private bool ValidateData()
@@ -72,9 +135,29 @@ namespace PresentationLayer.ScreenUserControls
             lblMessage.Content = content;
         }
 
-        private void UserControl_Loaded(object sender, RoutedEventArgs e)
-        {
+        private void btnCancelTotp_Click(object sender, RoutedEventArgs e) {
+            HideTotpUIElements();
+            DisplayLoginUIElements();
+            ChangeMessage(Visibility.Collapsed, "");
+        }
 
+        private void btnLogin2fa_Click(object sender, RoutedEventArgs e) 
+        {
+            GoogleAuthenticator googleAuthenticator = new GoogleAuthenticator();
+
+            var enteredTotp = txtTotp.Text;
+            var secretKey = Authenticator.LoggedInUser.SecretKey;
+            var isCorrectTotp = googleAuthenticator.VerifyTotp(secretKey, enteredTotp);
+
+            if (isCorrectTotp) 
+            {
+                MainUserControl mainUserControl = new MainUserControl();
+                ChangeContent(mainUserControl);
+            }
+            else 
+            {
+                ChangeMessage(Visibility.Visible, "Krivi TOTP!");
+            }
         }
     }
 }
