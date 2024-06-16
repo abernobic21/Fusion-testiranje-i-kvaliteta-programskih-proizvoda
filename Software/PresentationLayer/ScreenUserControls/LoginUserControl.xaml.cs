@@ -65,54 +65,11 @@ namespace PresentationLayer.ScreenUserControls
             }
         }
 
-        private void LoginWithTotp() 
-        {
+        private void LoginWithTotp() {
+
+            ClearLoginTextBoxes();
             HideLoginUIElements();
             DisplayTotpUIElements();
-        }
-
-        private void DisplayLoginUIElements() 
-        {
-            lblUsername.Visibility = Visibility.Visible;
-            lblPassword.Visibility = Visibility.Visible;
-
-            txtUsername.Visibility = Visibility.Visible;
-            txtPassword.Visibility = Visibility.Visible;
-
-            btnLogin.Visibility = Visibility.Visible;
-            btnRegister.Visibility = Visibility.Visible;
-        }
-
-        private void HideLoginUIElements() 
-        {
-            lblUsername.Visibility = Visibility.Collapsed;
-            lblPassword.Visibility = Visibility.Collapsed;
-            
-            txtUsername.Visibility = Visibility.Collapsed;
-            txtPassword.Visibility = Visibility.Collapsed;
-
-            btnLogin.Visibility = Visibility.Collapsed;
-            btnRegister.Visibility = Visibility.Collapsed;
-        }
-
-        private void DisplayTotpUIElements() 
-        {
-            lblTotp.Visibility = Visibility.Visible;
-
-            txtTotp.Visibility = Visibility.Visible;
-
-            btnCancelTotp.Visibility = Visibility.Visible;
-            btnLogin2fa.Visibility = Visibility.Visible;
-        }
-
-        private void HideTotpUIElements() 
-        {
-            lblTotp.Visibility = Visibility.Collapsed;
-
-            txtTotp.Visibility = Visibility.Collapsed;
-
-            btnCancelTotp.Visibility = Visibility.Collapsed;
-            btnLogin2fa.Visibility = Visibility.Collapsed;
         }
 
         private bool ValidateData()
@@ -142,6 +99,7 @@ namespace PresentationLayer.ScreenUserControls
             HideTotpUIElements();
             DisplayLoginUIElements();
             ChangeMessage(Visibility.Collapsed, "");
+            txtTotp.Text = "";
         }
 
         private void btnLogin2fa_Click(object sender, RoutedEventArgs e) 
@@ -167,6 +125,52 @@ namespace PresentationLayer.ScreenUserControls
         {
             ForgotPasswordUserControl forgotPasswordUserControl = new ForgotPasswordUserControl();
             ChangeContent(forgotPasswordUserControl);
+        }
+
+        private void DisplayLoginUIElements() {
+            lblUsername.Visibility = Visibility.Visible;
+            lblPassword.Visibility = Visibility.Visible;
+
+            txtUsername.Visibility = Visibility.Visible;
+            txtPassword.Visibility = Visibility.Visible;
+
+            btnLogin.Visibility = Visibility.Visible;
+            btnRegister.Visibility = Visibility.Visible;
+        }
+
+        private void HideLoginUIElements() {
+            lblUsername.Visibility = Visibility.Collapsed;
+            lblPassword.Visibility = Visibility.Collapsed;
+
+            txtUsername.Visibility = Visibility.Collapsed;
+            txtPassword.Visibility = Visibility.Collapsed;
+
+            btnLogin.Visibility = Visibility.Collapsed;
+            btnRegister.Visibility = Visibility.Collapsed;
+        }
+
+        private void DisplayTotpUIElements() {
+            lblTotp.Visibility = Visibility.Visible;
+
+            txtTotp.Visibility = Visibility.Visible;
+
+            btnCancelTotp.Visibility = Visibility.Visible;
+            btnLogin2fa.Visibility = Visibility.Visible;
+        }
+
+        private void HideTotpUIElements() {
+            lblTotp.Visibility = Visibility.Collapsed;
+
+            txtTotp.Visibility = Visibility.Collapsed;
+
+            btnCancelTotp.Visibility = Visibility.Collapsed;
+            btnLogin2fa.Visibility = Visibility.Collapsed;
+        }
+
+
+        private void ClearLoginTextBoxes() {
+            txtUsername.Text = "";
+            txtPassword.Password = "";
         }
     }
 }

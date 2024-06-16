@@ -137,7 +137,8 @@ namespace PresentationLayer.ScreenUserControls
 			btnRegister.Visibility = Visibility.Hidden;
 			lblWarning.Visibility = Visibility.Hidden;
 			btnCancel.Visibility = Visibility.Hidden;
-		}
+			lblPasswordStrength.Visibility = Visibility.Hidden;
+        }
 
 		private void ShowConfirmationCodeForm()
 		{
