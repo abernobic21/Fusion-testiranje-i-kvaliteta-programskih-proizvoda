@@ -24,7 +24,6 @@ namespace PresentationLayer.ScreenUserControls
 	{
 		private RegistrationController registrationUserController;
 		private User user;
-		private PasswordStrengthChecker passwordStrengthChecker = new PasswordStrengthChecker();
 		public RegistrationUserControl()
 		{
 			InitializeComponent();
@@ -212,7 +211,7 @@ namespace PresentationLayer.ScreenUserControls
 				lblPasswordStrength.Content = "";
 				return;
 			}
-			var passwordStrength = passwordStrengthChecker.CheckStrength(txtPassword.Password);
+			var passwordStrength = PasswordStrengthChecker.CheckStrength(txtPassword.Password);
 			lblPasswordStrength.Content = GetPasswordStrengthDescription(passwordStrength);
 			ChangePasswordStrengthColor(passwordStrength);
 		}
