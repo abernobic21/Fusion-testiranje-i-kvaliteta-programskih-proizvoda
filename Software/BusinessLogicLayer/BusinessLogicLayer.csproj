@@ -186,6 +186,7 @@
     <Compile Include="Authentication\GoogleAuthenticator.cs" />
     <Compile Include="Two factor authentication\SecretKeyGenerator.cs" />
     <Compile Include="ValidationInterfaces\IUserDataValidator.cs" />
+    <Compile Include="Validation\PasswordStrengthChecker.cs" />
     <Compile Include="Validation\RegexValidator.cs" />
     <Compile Include="Validation\UserDataValidator.cs" />
   </ItemGroup>
