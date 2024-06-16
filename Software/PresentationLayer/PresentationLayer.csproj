@@ -113,6 +113,9 @@
     <Compile Include="ScreenUserControls\FinishedProjectsUserControl.xaml.cs">
       <DependentUpon>FinishedProjectsUserControl.xaml</DependentUpon>
     </Compile>
+    <Compile Include="ScreenUserControls\ForgotPasswordUserControl.xaml.cs">
+      <DependentUpon>ForgotPasswordUserControl.xaml</DependentUpon>
+    </Compile>
     <Compile Include="ScreenUserControls\InvitationUserControl.xaml.cs">
       <DependentUpon>InvitationUserControl.xaml</DependentUpon>
     </Compile>
@@ -209,6 +212,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="ScreenUserControls\FinishedProjectsUserControl.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="ScreenUserControls\ForgotPasswordUserControl.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

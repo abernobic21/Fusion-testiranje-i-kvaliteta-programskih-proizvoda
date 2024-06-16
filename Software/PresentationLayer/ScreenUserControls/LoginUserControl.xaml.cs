@@ -159,5 +159,11 @@ namespace PresentationLayer.ScreenUserControls
                 ChangeMessage(Visibility.Visible, "Krivi TOTP!");
             }
         }
+
+        private void hlForgotPassword_Click(object sender, RoutedEventArgs e)
+        {
+            ForgotPasswordUserControl forgotPasswordUserControl = new ForgotPasswordUserControl();
+            ChangeContent(forgotPasswordUserControl);
+        }
     }
 }

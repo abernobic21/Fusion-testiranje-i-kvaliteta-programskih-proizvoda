@@ -143,11 +143,13 @@
   <ItemGroup>
     <Compile Include="Authentication\Authenticator.cs" />
     <Compile Include="Authentication\ConfirmationCodeGenerator.cs" />
+    <Compile Include="Authentication\PasswordResetController.cs" />
     <Compile Include="Authentication\IGoogleAuthenticator.cs" />
     <Compile Include="Email classes\EmailContentGenerator.cs" />
     <Compile Include="Email classes\EmailSender.cs" />
     <Compile Include="Email classes\IEmailContentGenerator.cs" />
     <Compile Include="Email classes\ProjectTeamEmailContentGenerator.cs" />
+    <Compile Include="Email classes\ResetPasswordEmailContentGenerator.cs" />
     <Compile Include="Exceptions\FusionException.cs" />
     <Compile Include="Exceptions\ValidationException.cs" />
     <Compile Include="Exceptions\EmailException.cs" />
