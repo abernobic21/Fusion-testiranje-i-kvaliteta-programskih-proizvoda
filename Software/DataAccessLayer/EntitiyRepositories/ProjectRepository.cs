@@ -113,8 +113,6 @@ namespace DataAccessLayer.EntitiyRepositories {
                              Name = p.Name,
                              Description = p.Description,
                              StartDate = p.StartDate
-
-
                          };
             return quuery;
         }

@@ -28,8 +28,14 @@
                 <Label x:Name="lblPassword" Content="Lozinka:" Grid.Row="1" Grid.Column="0"  VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="16" Style="{StaticResource AuthorizationLabelFont}" FontWeight="Bold" Margin="0,0,10,0"/>
                 <PasswordBox x:Name="txtPassword" Grid.Row="1" Grid.Column="1" MaxLength="128" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Height="25" FontSize="16" Padding="1" Margin="10,0,0,20"/>
 
+                <Label x:Name="lblTotp" Content="TOTP:" Visibility="Collapsed" Grid.Row="1" Grid.Column="0"  VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="16" Style="{StaticResource AuthorizationLabelFont}" FontWeight="Bold" Margin="0,0,10,0"/>
+                <TextBox x:Name="txtTotp" Visibility="Collapsed" Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Left" Width="200" Height="25" FontSize="16" Padding="1" Margin="10,0,0,20"/>
+
                 <Button x:Name="btnRegister" Click="btnRegister_Click" Grid.Column="0" Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Right" Style="{StaticResource AuthorizationButtonStyle}" Content="Registracija" Width="100" Height="40" Margin="10,10,15,10" FontSize="16"/>
                 <Button x:Name="btnLogin" Click="btnLogin_Click" Grid.Column="1" Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource AuthorizationButtonStyle}" Content="Prijavi se" Width="100" Height="40" Margin="15,10,10,10" FontSize="16"/>
+
+                <Button x:Name="btnCancelTotp" Click="btnCancelTotp_Click" Visibility="Collapsed" Grid.Column="0" Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Right" Style="{StaticResource AuthorizationButtonStyle}" Content="Odustani" Width="100" Height="40" Margin="10,10,15,10" FontSize="16"/>
+                <Button x:Name="btnLogin2fa" Click="btnLogin2fa_Click" Visibility="Collapsed" Grid.Column="1" Grid.Row="5" VerticalAlignment="Top" HorizontalAlignment="Left" Style="{StaticResource AuthorizationButtonStyle}" Content="Prijavi se" Width="100" Height="40" Margin="15,10,10,10" FontSize="16"/>
 
             </Grid>
             <TextBlock DockPanel.Dock="Top" HorizontalAlignment="Center" FontSize="16" Padding="0,10,0,10" >

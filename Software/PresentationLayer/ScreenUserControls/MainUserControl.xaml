@@ -14,6 +14,7 @@
             <Button x:Name="btnMeetings" Content="Nadolazeći sastanci" Style="{StaticResource ButtonStyle}" Width="200" FontSize="16" Height="50"  BorderThickness="1.25" Click="btnMeetings_Click"/>
             <Button x:Name="btnProfile" Content="Moj profil" Style="{StaticResource ButtonStyle}" Width="200" Height="50" FontSize="16"   BorderThickness="1.25" Click="btnProfile_Click"/>
             <Button x:Name="btnCalls" Content="Pozivi" Style="{StaticResource ButtonStyle}" Width="200" Height="50" FontSize="16" BorderThickness="1.25" Click="btnCalls_Click"/>
+            <Button x:Name="btnTwoFactorAuth" Content="2FA" Style="{StaticResource ButtonStyle}" Width="200" Height="50" FontSize="16" BorderThickness="1.25" Click="btnTwoFactorAuth_Click"/>
             <Button x:Name="btnExit" Content="Izlaz" Style="{StaticResource ButtonStyle}" Width="200" Height="50" FontSize="16" BorderThickness="1.25" Click="btnExit_Click"/>
             </StackPanel>
             <ContentControl x:Name="contentControl"/>
