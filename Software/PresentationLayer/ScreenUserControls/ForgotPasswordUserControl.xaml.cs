@@ -45,23 +45,28 @@ namespace PresentationLayer.ScreenUserControls
                 bool inputPasswordIsValid = ValidatePassword();
                 if (inputPasswordIsValid)
                 {
-                    using (var userRepository = new UserRepository())
-                    {
-                        var userService = new UserService(userRepository);
-                        string newPassword = encrypter.Encrypt(txtPassword.Password, currentUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
-                        currentUser.Password = newPassword;
+                    ChangeUsersPassword();
+                }
+            }
+        }
 
-                        bool updateSuccessful = userService.UpdateUser(currentUser);
-                        if (updateSuccessful)
-                        {
-                            MessageBox.Show("Uspješna promjena!", "Obavijest", MessageBoxButton.OK, MessageBoxImage.Information);
-                            ChangeContent(new LoginUserControl());
-                        }
-                        else
-                        {
-                            ChangeMessage(Visibility.Visible, "Greške kod promjene lozinke!");
-                        }
-                    }
+        private void ChangeUsersPassword()
+        {
+            using (var userRepository = new UserRepository())
+            {
+                var userService = new UserService(userRepository);
+                string newPassword = encrypter.Encrypt(txtPassword.Password, currentUser.RegistrationDate.ToString("yyyy-MM-dd HH:mm:ss"));
+                currentUser.Password = newPassword;
+
+                bool updateSuccessful = userService.UpdateUser(currentUser);
+                if (updateSuccessful)
+                {
+                    MessageBox.Show("Uspješna promjena!", "Obavijest", MessageBoxButton.OK, MessageBoxImage.Information);
+                    ChangeContent(new LoginUserControl());
+                }
+                else
+                {
+                    ChangeMessage(Visibility.Visible, "Greške kod promjene lozinke!");
                 }
             }
         }
