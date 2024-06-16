@@ -1,4 +1,5 @@
 ﻿using BusinessLogicLayer;
+using BusinessLogicLayer.Email_classes;
 using BusinessLogicLayer.ServiceInterfaces;
 using EntitiesLayer;
 using FakeItEasy;
@@ -12,7 +13,7 @@ namespace BusinessLogic.UnitTests.Authentication
     public class Authenticator_Tests
     {
         [Fact]
-        public void AuthenticateUser_GivenNonexistentUser_ReturnsFalse()
+        public void AuthenticateUser_GivenNonexistentUser_ReturnsWrongData()
         {
             //Arrange
             string usernameOrEmail = "Nonexistent";
@@ -22,14 +23,14 @@ namespace BusinessLogic.UnitTests.Authentication
             A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User>());
 
             //Act
-            var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+            AuthenticatorResult result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
 
             //Assert
-            Assert.False(result);
+            Assert.Equal(result, AuthenticatorResult.WrongData);
         }
 
         [Fact]
-        public void AuthenticateUser_GivenExistentUser_ReturnsTrue()
+        public void AuthenticateUser_GivenExistentUser_ReturnsSuccess()
         {
             //Arrange
             var user = new User
@@ -48,7 +49,7 @@ namespace BusinessLogic.UnitTests.Authentication
             var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
 
             //Assert
-            Assert.True(result);
+            Assert.Equal(result, AuthenticatorResult.Success);
         }
 
         [Fact]
@@ -177,6 +178,88 @@ namespace BusinessLogic.UnitTests.Authentication
 
             // Assert
             Assert.NotEqual(expectedHash, result);
+        }
+
+        [Fact]
+        public void AuthenticateUser_GivenExistentUserWithThreeFailedLoginAttempts_ReturnsAccountLocked() {
+            //Arrange
+            var user = new User {
+                Username = "tester",
+                Password = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b", // "lozinka"
+                RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0),
+                FailedLoginAttempts = 3
+            };
+            string usernameOrEmail = "tester";
+            string password = "lozinka";
+            var userService = A.Fake<IUserService>();
+
+            A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User> { user });
+
+            //Act
+            var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+
+            //Assert
+            Assert.Equal(result, AuthenticatorResult.AccountLocked);
+        }
+
+        [Fact]
+        public void AuthenticateUser_GivenExistentUserWithTwoFailedLoginAttempts_UserHasZeroFailedLogginAttempts() {
+            //Arrange
+            int expectedFailedLoginAttempts = 0;
+            var user = new User {
+                Username = "tester",
+                Password = "49786503864f42816981d13acacde5513f0b3d994fa03bf6fbd0446acda0187b", // "lozinka"
+                RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0),
+                FailedLoginAttempts = 2
+            };
+            string usernameOrEmail = "tester";
+            string password = "lozinka";
+            var userService = A.Fake<IUserService>();
+
+            A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User> { user });
+
+            //Act
+            Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+
+            //Assert
+            Assert.Equal(expectedFailedLoginAttempts, Authenticator.LoggedInUser.FailedLoginAttempts);
+        }
+
+        [Fact]
+        public void AuthenticateUser_GivenExistentUserWithTwoFailedLoginAttemptsFailsLoginTwoTimes_ReturnAccountLocked() {
+            //Arrange
+            var user = new User {
+                Username = "tester",
+                Password = "wrong", // "lozinka",
+                Email = "example@gmail.com",
+                RegistrationDate = new DateTime(2023, 6, 11, 12, 0, 0),
+                FailedLoginAttempts = 2
+            };
+            string usernameOrEmail = "tester";
+            string password = "lozinka";
+            var userService = A.Fake<IUserService>();
+
+            A.CallTo(() => userService.GetUsersByUsernameOrEmail(usernameOrEmail)).Returns(new List<User> { user });
+
+            //Act
+            Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+            var result = Authenticator.AuthenticateUser(usernameOrEmail, password, userService);
+
+            //Assert
+            Assert.Equal(AuthenticatorResult.AccountLocked, result);
+        }
+
+
+        [Fact]
+        public void SendAccountLockedEmail_GivenAccountIsLocked_MethodExists() {
+            //Arrange
+            string email = "example@email.com";
+            var parameter = new object[] { email };
+
+             var method = typeof(Authenticator).GetMethod( "SendAccountLockedEmail", BindingFlags.NonPublic | BindingFlags.Static);
+
+            // Act
+            method.Invoke(null, parameter);
         }
     }
 }
