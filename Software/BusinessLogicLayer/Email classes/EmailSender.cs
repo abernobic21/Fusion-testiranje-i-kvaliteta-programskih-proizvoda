@@ -13,13 +13,14 @@ namespace EmailTest
 
         public IEmailContentGenerator EmailContentGenerator { get; set; }
 
-        public EmailSender(IEmailContentGenerator emailContentGenerator) {
-            
+        public EmailSender(IEmailContentGenerator emailContentGenerator)
+        {
+
             FromMailAdress = "fusion.project.management.app@gmail.com";
             EmailContentGenerator = emailContentGenerator;
 
         }
-        public void SendEmail(string toMailAdress)
+        public virtual void SendEmail(string toMailAdress)
         {
 
             try
@@ -39,7 +40,8 @@ namespace EmailTest
 
                 smtp.Send(message);
             }
-            catch {
+            catch
+            {
                 throw new EmailException("Greška kod slanja maila. Provjerite internet vezu i probajte ponovno.");
             }
         }
