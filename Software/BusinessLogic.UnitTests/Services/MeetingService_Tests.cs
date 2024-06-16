@@ -25,7 +25,7 @@ namespace BusinessLogic.UnitTests.Services
 
             // Act
 
-            var result = meetingRepository.Add(meeting);
+            var result = meetingService.AddMeeting(meeting);
 
             //Arrange
             Assert.Equal(1, result);
@@ -45,7 +45,7 @@ namespace BusinessLogic.UnitTests.Services
 
             // Act
 
-            var result = meetingRepository.Add(meeting);
+            var result = meetingService.AddMeeting(meeting);
 
             //Arrange
             Assert.Equal(0, result);
